@@ -289,9 +289,9 @@ class GalaxyEngine:
         with open(file_path, "r", encoding="utf-8", errors="ignore") as f:
             raw_content = f.read()
 
-        # Split CSS, JS, and HTML
-        css_match = STYLE_PATTERN.search(raw_content)
-        css_content = css_match.group(1).strip() if css_match else ""
+        # Split CSS, JS, and HTML (collect all <style> and inline <script> blocks)
+        css_matches = [m.strip() for m in STYLE_PATTERN.findall(raw_content) if m.strip()]
+        css_content = "\n\n".join(css_matches)
         script_pattern = re.compile(r"<script\b[^>]*>(.*?)</script>", re.DOTALL | re.IGNORECASE)
         js_matches = [m.strip() for m in script_pattern.findall(raw_content) if m.strip()]
         js_content = "\n\n".join(js_matches)
