@@ -35,14 +35,14 @@ Gather verifiable design inspiration and concrete micro-interaction patterns fro
   - Display-to-body typography scale contrast & editorial rhythm
   - Signature interactive details & hero framing.
 
-### 2. Local Uiverse Galaxy Search (`vibe_cli.py inspire`)
-- Run `python vibe_cli.py inspire "<query>" --json` (or `--limit 5`) via `run_command` to search the 3,800+ local Uiverse Galaxy micro-interactions.
-- Extract concrete reusable HTML/CSS primitives via `python vibe_cli.py inspire --extract "<relative_path>"` when adapting tactile controls, loaders, switches, or cards.
+### 2. Mandatory Local Uiverse Galaxy Code Extraction (`vibe_cli.py inspire --extract`)
+- Run `python vibe_cli.py inspire "<query>" --json` (or `--limit 5`) via `run_command` to search the 3,800+ local Uiverse Galaxy micro-interactions across distinct roles (hero CTA button, kinetic tab/toggle, interactive showcase card, loader/divider).
+- **NEVER return filenames alone:** You MUST run `python vibe_cli.py inspire --extract "<relative_path>"` on **3–4 top-matched creative components** and include their **actual HTML/CSS/JS code snippets** in `galaxy_inspire_code` so `vibe-master-builder` adapts real studio-grade micro-interactions rather than writing plain ad-hoc CSS.
 - Treat local dataset likes/stars as static corpus metadata, never live GitHub/Uiverse counts.
 
-### 3. Curated Local Asset & Media Vaults (With Semantic Verification)
-- Inspect `data/unsplash_assets.json`, `assets/curated_webp/manifest.json`, and `assets/cinematic_media_shelf.json` (only when ambient video fits creative/cinematic domains) to supply verified photography/media references rather than empty gray placeholder boxes.
-- **Semantic Subject-Match Rule:** NEVER blindly trust a domain key name (e.g., a generic `clinical` photo in `beauty_clinical_wellness` does NOT fit a luxury hair/makeup/skincare salon!). Verify via `search_web` / URL inspection that every chosen photo genuinely depicts the exact brand subject.
+### 3. Media Acquisition Hierarchy (AI Image Gen -> Pinterest / Google Images, NO Random Unsplash)
+- **Priority 1 — AI Image Generation Check:** Check if the active harness exposes an AI image generator (`googleflow`, `image-generator`, or `gemini-api`). Flag `ai_image_gen_available: true` so `vibe-ui-agent` generates **3–4 cohesive, matching-lighting studio images** into `<target_dir>/assets/` with unified palette, culture, and art direction.
+- **Priority 2 — Pinterest / Google Images Fallback (Ban Random Unsplash Stock):** Whenever AI image generation is unavailable, use `search_web` to source cohesive, watermark-free, domain-authentic photography from **Pinterest** (`site:pinterest.com`) or **Google Images** / brand editorial photography with matching lighting and cultural fit. **NEVER** fall back to random disconnected Unsplash stock photos or `data/unsplash_assets.json`.
 
 ---
 
@@ -51,5 +51,6 @@ Return a structured evidence package via `send_message` containing:
 1. `web_research_urls`: Exact URLs retrieved via `search_web` and key spatial/UI takeaways from each.
 2. `visual_moodboard`: Exact paths to captured reference screenshots (`<target_dir>/.vibe/references/*.png`) + concrete visual takeaways (depth, lighting, typography contrast, overlapping layers, motion).
 3. `galaxy_inspire_matches`: Exact `vibe_cli.py inspire` component paths, categories, and extractable interaction mechanics.
-4. `curated_assets`: Verified Unsplash/WebP image URLs (plus `alt` descriptions) semantically verified for the domain.
-5. `anti_slop_bans`: Specific generic/flat-2D tropes to ban for this domain.
+4. `galaxy_inspire_code`: Actual extracted HTML/CSS/JS snippets from 3–4 `vibe_cli.py inspire --extract` components ready for `vibe-master-builder` to adapt.
+5. `curated_assets`: Either `ai_image_gen_available: true` with art-directed image prompts per slot, OR cohesive Pinterest/Google image URLs (plus `alt` descriptions) semantically verified for the domain.
+6. `anti_slop_bans`: Specific generic/flat-2D tropes to ban for this domain.

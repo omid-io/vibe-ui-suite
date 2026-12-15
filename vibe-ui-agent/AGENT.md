@@ -63,15 +63,16 @@ All real projects, redesigns, dashboards, multi-file apps, and API-backed interf
 1. **Phase 1 — Discovery & External Research (Parallel `invoke_subagent`):**
    - Dispatch **`vibe-concept-architect`** + **`vibe-trend-hunter`** in parallel:
      - `vibe-concept-architect`: Inspects the target project's backend, API endpoints, routes, data schemas, and existing components; synthesizes the **Macro Concept Manifest** (Domain, Psychographics, Spatial Flow, Real Data/API Contract).
-     - `vibe-trend-hunter`: Performs **visual** trend research—discovers top-voted/award-winning live references via `search_web`, captures real reference screenshots (`1440x900`) into `<target_dir>/.vibe/references/` via isolated headless Playwright (skipping any CAPTCHA/bot-gated site), inspects those PNGs visually with `read_file`, runs `python vibe_cli.py inspire "<query>"`, and verifies every chosen image asset semantically matches the brand.
+     - `vibe-trend-hunter`: Performs **visual** trend research—discovers top-voted/award-winning live references via `search_web`, captures real reference screenshots (`1440x900`) into `<target_dir>/.vibe/references/` via isolated headless Playwright (skipping any CAPTCHA/bot-gated site), inspects those PNGs visually with `read_file`, runs `python vibe_cli.py inspire "<query>"` AND `python vibe_cli.py inspire --extract "<path>"` on **3–4 top-matched creative components** to extract real HTML/CSS/JS code snippets, and follows the **AI Image Gen -> Pinterest / Google Images** media hierarchy (banning random disconnected Unsplash stock).
 
-2. **Phase 2 — Art Direction & "WOW!" Craft Blueprint (`invoke_subagent`):**
-   - Dispatch **`vibe-art-director`** with Phase 1 outputs + Visual Moodboard:
+2. **Phase 2 — Art Direction, Atmosphere Shifts & Cohesive Visual Assets (`invoke_subagent`):**
+   - Dispatch **`vibe-art-director`** with Phase 1 outputs + Visual Moodboard + extracted `inspire` code snippets:
      - Selects one of the **8 Unified Visual Chemistries** (Light-First primary + secondary OLED midnight cockpit `#0b0f19`/`#0f172a`, never flat `#000000` or muddy charcoal).
-     - Enforces the **5-Pillar "WOW!" Mandate** (Depth & Atmosphere with ambient lighting/textures/Z-axis overlaps, Editorial Drama & Sticky Storytelling, Choreographed Scroll/Spring Motion, Expressive `oklch(...)` Palette Freedom, and `:focus-visible` / `prefers-reduced-motion` / WCAG AA contrast).
+     - Enforces the **5-Pillar "WOW!" Mandate** (Depth & Atmosphere, Editorial Drama & Sticky Storytelling, Choreographed Scroll/Spring Motion, Expressive `oklch(...)` Palette Freedom, Section-to-Section Atmosphere Contrast with `>= 1–2` inverted/high-contrast bands, and `:focus-visible` / `prefers-reduced-motion` / WCAG AA contrast).
+   - **Cohesive Visual Asset Generation (When Available):** If `googleflow` or `image-generator` is exposed in the active harness, dispatch it to generate **3–4 cohesive, unified-lighting images** into `<target_dir>/assets/` matching the Art Director's palette and culture; otherwise pass `vibe-trend-hunter`'s cohesive Pinterest / Google Images URLs to Phase 3.
 
 3. **Phase 3 — Master Engineering Build (`invoke_subagent`):**
-   - Dispatch **`vibe-master-builder`** with the Design Style Blueprint and inspected API/route contract:
+   - Dispatch **`vibe-master-builder`** with the Design Style Blueprint, extracted `inspire` / `ui-kit` code snippets, cohesive assets (`<target_dir>/assets/` or Pinterest/Google URLs), and inspected API/route contract:
      - Writes custom, API-wired production code directly to the target file(s) (`write_to_file` / `replace_file_content`).
      - Enforces **Zero Raw Unicode Emojis** — every icon and stylized glyph (even `𝕏`, `✦`, `⚡`, `🔥`) MUST be an inline `<svg>` vector path.
      - Enforces semantic controls (`<button type="button">`, `<a href="...">`), `:focus-visible`, `@media (prefers-reduced-motion: reduce)`, explicit media dimensions, and standardized RTL rules.
