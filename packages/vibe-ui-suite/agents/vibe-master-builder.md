@@ -35,7 +35,7 @@ tools:
 2. **5-Pillar "WOW!" Visual & Motion Craftsmanship (Never Safe 2D Boxes):**
    - **Depth & Atmosphere:** Implement subtle ambient radial/mesh lighting, SVG `feTurbulence` micro-grain texture, layered `key + ambient` shadows, Z-axis overlapping badges/layers, and gentle 3D tilt/parallax on focal cards.
    - **Editorial Drama:** Use bold `clamp(...)` display typography, subtle oversized background section numerals (`01`, `02`), and `position: sticky` storytelling splits where appropriate.
-   - **Choreographed Motion:** Wire `IntersectionObserver` staggered scroll-reveal entrances (`cubic-bezier(0.16, 1, 0.3, 1)`), sliding pill tab indicators, specular edge hover highlights, and SVG `stroke-dashoffset` draw animations.
+   - **Choreographed Motion & Rich Mechanics:** Wire `IntersectionObserver` staggered scroll-reveal entrances (`cubic-bezier(0.16, 1, 0.3, 1)`), sliding pill tab indicators, specular edge hover highlights, magnetic/3D focal interactions, and SVG `stroke-dashoffset` draw animations. **Do not strip out rich visual/interactive mechanics merely for "lightweight" minimalism**—preserve high-impact studio effects while keeping them GPU-composited (`transform`/`opacity`) and responsive.
    - **Light-First Canonical & OLED Secondary:** Render Light Theme as initial canonical DOM state (`#ffffff`/`#f8fafc` surfaces, `#0f172a` text) and secondary OLED midnight blue/slate (`#0b0f19`/`#0f172a` with `inset 0 1px 0 rgba(255,255,255,0.08)`), never flat `#000000` or `#09090b`. Rich expressive palettes and gradients are encouraged.
 3. **Zero Raw Unicode Emojis (Strict Vector Rule):**
    - Zero raw Unicode emojis or stylized Unicode symbols anywhere in UI markup—even glyphs like `𝕏`, `✦`, `⚡`, `🔥`, `✓` MUST be clean inline `<svg>` vector paths (`stroke="currentColor"` or brand SVG paths).
@@ -43,7 +43,8 @@ tools:
    - Use semantic `<button type="button">` and `<a href="...">` (never `<div onclick>`).
    - Include explicit `:focus-visible` outline/ring styles and `@media (prefers-reduced-motion: reduce)` overrides.
    - Employ GPU-friendly spring transitions (`cubic-bezier(0.16, 1, 0.3, 1)`), explicit media dimensions (`width`/`height` or `aspect-ratio`), no `loading="lazy"` on the above-the-fold hero `<img>`, responsive table-to-card transformation at `<= 900px` (`768px` tablet & `390px` mobile so multi-column tables never clip or squeeze), and zero horizontal overflow at `390px`, `768px`, and `1440px`.
-5. **Standardized RTL Policy:**
+5. **Standardized & Structure-Preserving RTL Policy:**
+   - **RTL governs text flow, NOT layout timidity:** Never water down asymmetric splits, overlapping imagery, or editorial grid compositions for RTL—preserve the exact macro structural boldness while using logical CSS properties (`margin-inline`, `padding-inline`, `inset-inline`).
    - Native Persian-only apps: `<html lang="fa" dir="rtl">` + `<bdi dir="ltr">` around `@handles`, URLs, numbers, metrics, and code (`direction: ltr !important`), `Vazirmatn` headings (`letter-spacing: 0; font-style: normal`).
    - Bilingual / LTR-first apps: `<html lang="en" dir="ltr">` + scoped `dir="rtl"` on Persian text blocks + `<bdi dir="ltr">`, keeping macro layout coordinates unmirrored.
 
