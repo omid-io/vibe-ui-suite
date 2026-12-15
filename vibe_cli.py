@@ -53,7 +53,11 @@ def cmd_inspire(args):
             print(comp["html"])
             print("-" * 60)
             print("/* CSS Styles */")
-            print(comp["css"][:500] + ("\n... [truncated]" if len(comp["css"]) > 500 else ""))
+            print(comp["css"])
+            if comp.get("js"):
+                print("-" * 60)
+                print("// JS Interactions")
+                print(comp["js"])
             print("-" * 60)
         return
 

@@ -289,10 +289,13 @@ class GalaxyEngine:
         with open(file_path, "r", encoding="utf-8", errors="ignore") as f:
             raw_content = f.read()
 
-        # Split CSS and HTML
+        # Split CSS, JS, and HTML
         css_match = STYLE_PATTERN.search(raw_content)
         css_content = css_match.group(1).strip() if css_match else ""
-        html_content = STYLE_PATTERN.sub("", raw_content).strip()
+        script_pattern = re.compile(r"<script\b[^>]*>(.*?)</script>", re.DOTALL | re.IGNORECASE)
+        js_matches = [m.strip() for m in script_pattern.findall(raw_content) if m.strip()]
+        js_content = "\n\n".join(js_matches)
+        html_content = script_pattern.sub("", STYLE_PATTERN.sub("", raw_content)).strip()
 
         return {
             "name": item["name"],
@@ -303,6 +306,7 @@ class GalaxyEngine:
             "title": item["title"],
             "html": html_content,
             "css": css_content,
+            "js": js_content,
             "raw": raw_content
         }
 
