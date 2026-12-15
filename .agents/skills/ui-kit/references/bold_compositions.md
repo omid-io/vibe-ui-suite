@@ -212,3 +212,11 @@ Every section, heading, media frame, and interactive card MUST participate in en
 2. **Photo-Backdrop + Floating UI Overlay Card:** Use an atmospheric photo or soft mesh gradient as the card backdrop (`overflow: hidden; border-radius: 1.5rem`) and float a crisp tinted-glass mini-widget (live booking status, rating chip, or interactive preview) over the lower corner instead of a bare image + caption.
 3. **Featured Dark Spotlight Bento Card (inside Light Theme):** Within a Light-First Bento grid, elevate ONE focal card (e.g., VIP concierge highlight or flagship testimonial) with a deep obsidian/emerald radial spotlight (`#0b0f19` -> `#0f172a` + subtle top specular `inset 0 1px 0 rgba(255,255,255,0.12)`) surrounded by crisp light-surface cards.
 4. **Tactile 3D-Bevel Primary CTA:** Pair a saturated gradient fill with `box-shadow: inset 0 1px 0 rgba(255,255,255,0.25), inset 0 -3px 6px -3px rgba(0,0,0,0.22), 0 10px 28px -8px color-mix(in oklch, var(--brand-primary) 45%, transparent)` and `active:scale-[0.98]`.
+
+---
+
+## 11. Orior-Inspired Scroll Storytelling & Polarity Patterns
+
+1. **Scroll-Activated Anatomical Callout Pins (`data-composition="callout-hero"`):** Anchor a centered focal portrait/product visual against a clean paper backdrop and reveal floating crisp pill callouts connected by `1px` hairline pointers and circular anchor dots on scroll (`IntersectionObserver`).
+2. **Polarity-Inverting Sticky Navbar:** Track light-to-dark section boundaries with `IntersectionObserver` so the fixed top navbar smoothly inverts its text and pill CTA polarity (`dark ink on light` <-> `light ink on dark`) without losing contrast.
+3. **Sticky Morphing Rail (`01 -> 02`):** Pair a `position: sticky` narrative stage with a thin vertical progress rail along the edge that fills progressively on scroll as Step `01` morphs cleanly into Step `02`.
