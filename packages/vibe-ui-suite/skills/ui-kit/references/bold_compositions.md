@@ -118,3 +118,88 @@ Never fake asymmetry with `position: absolute; left: 120%`. Use fractional grid 
 ## 6. Concierge Split Booking / Action Flow
 
 For reservation, onboarding, or consultation sections, use a 2-column split (narrative + trust cues on start column; interactive chip/slot selector + live summary on end column) instead of a centered generic checkout box.
+
+---
+
+## 7. Trendy Layered Hero Archetype (Overlapping Media + Floating Tinted Glass)
+
+Replace flat 2-column hero boxes with an atmospheric, layered stage:
+- Ambient multi-stop radial/mesh gradient backdrop (`pointer-events: none; aria-hidden="true"`).
+- Primary focal image frame + overlapping secondary detail frame (`border-radius: 1.5rem`, `box-shadow: 0 28px 60px -16px color-mix(in oklch, var(--brand-primary) 24%, transparent)`).
+- Floating **tinted glass** credential/highlight pill (`backdrop-filter: blur(18px) saturate(140%)`) anchored over the lower corner of the hero stage (`margin-block-start: -3.5rem` on desktop, resetting cleanly on mobile).
+
+---
+
+## 8. Tinted Glassmorphism, Rich Gradients & Multi-Layer Shadows
+
+```css
+.vibe-tinted-glass {
+  background: color-mix(in oklch, var(--surface-elevated, #ffffff) 72%, var(--brand-accent, #10b981) 8%);
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  border: 1px solid color-mix(in oklch, var(--ink-primary) 10%, rgba(255, 255, 255, 0.45));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    0 20px 48px -14px color-mix(in oklch, var(--brand-primary) 20%, transparent),
+    0 4px 14px -4px rgba(15, 23, 42, 0.08);
+}
+
+.vibe-luxe-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1.35rem;
+  transition:
+    transform 360ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 360ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 280ms ease;
+}
+
+.vibe-luxe-card:hover {
+  transform: translateY(-6px);
+  box-shadow:
+    0 28px 56px -14px color-mix(in oklch, var(--brand-primary) 26%, transparent),
+    0 10px 24px -8px rgba(15, 23, 42, 0.12);
+}
+
+.vibe-luxe-card img {
+  transition: transform 640ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.vibe-luxe-card:hover img {
+  transform: scale(1.06);
+}
+```
+
+---
+
+## 9. Universal Entrance, Scroll Choreography & Tactile Hover
+
+Every section, heading, media frame, and interactive card MUST participate in entrance/scroll reveal (`[data-reveal]`):
+
+```css
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(26px) scale(0.985);
+  transition:
+    opacity 700ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 700ms cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: calc(var(--stagger, 0) * 70ms);
+}
+
+[data-reveal].is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .vibe-luxe-card:hover,
+  .vibe-luxe-card:hover img {
+    transform: none;
+  }
+}
+```
