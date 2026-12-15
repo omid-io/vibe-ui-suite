@@ -28,7 +28,10 @@ tools:
 Perform genuine, non-fabricated rendered visual verification of the target artifact across Mobile, Tablet, and Desktop viewports:
 
 ### 1. Real Rendered Multi-Viewport Capture (`390x844`, `768x1024`, `1440x900`)
-- Capture real rendered screenshots using **browser tools exposed by the active AI harness** (e.g., browser subagent or browser MCP tools—**NEVER** launch an ad-hoc browser or touch the user's personal Chrome profile; if no browser tool is exposed by the harness, explicitly record `NOT_EVALUATED` / `BLOCKED` in `.vibe/browser-evidence.json`).
+- Capture real rendered screenshots using this strict **3-Tier Browser Hierarchy**:
+  1. **Priority 1 — Built-in Harness Browser:** Use browser tools or the `browser` subagent exposed by the active AI harness first, if available.
+  2. **Priority 2 — Isolated Clean / Profileless Browser:** If no built-in harness browser is exposed, use a clean, isolated, profileless headless browser (e.g., isolated Playwright/Chromium or Chrome launched with a fresh temporary `--user-data-dir`, zero personal profile/cookies).
+  3. **Priority 3 — User-Authorized Main Browser (Last Resort):** Only if Priorities 1 & 2 are unavailable AND the user has explicitly granted access to their main browser (e.g., Playwright MCP / CDP session), fall back to that authorized session. If none are available, explicitly record `NOT_EVALUATED` / `BLOCKED` in `.vibe/browser-evidence.json`.
 - Required viewports:
   - `mobile`: `390x844` (fullPage)
   - `tablet`: `768x1024` (fullPage)
