@@ -59,7 +59,7 @@ DOMAIN_MACRO_ARCHETYPES: Dict[str, str] = {
     "general_modern_saas": "classic_structured_saas",
 }
 
-# Curated Domain Canonical Brands
+# Curated Domain Canonical Brands (en, fa) to eliminate raw user prompt leakage into brand names.
 
 def _resolve_domain_for_prompt(domain_id: str, prompt: str) -> str:
     """Separate salon/studio requests from clinical dermatology and medical care."""
@@ -82,7 +82,6 @@ def _resolve_domain_for_prompt(domain_id: str, prompt: str) -> str:
         return "beauty_salon_studio"
     return domain
 
- (en, fa) to eliminate raw user prompt leakage into brand names
 DOMAIN_CANONICAL_BRANDS: Dict[str, Dict[str, str]] = {
     "food_restaurant_cafe": {"en": "L'Artisan Bistro", "fa": "کافه رستوران نارنج"},
     "fintech_banking": {"en": "Aura Wealth", "fa": "مدیریت سرمایه آئورا"},
