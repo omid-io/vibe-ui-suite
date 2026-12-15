@@ -28,14 +28,15 @@ def main() -> int:
 
         long_css = ".btn-second { " + ("box-shadow: 0 0 12px oklch(0.7 0.2 150); " * 25) + "}"
         sample_html = f"""<!-- From Uiverse.io by TestAuthor - Tags: luxury, button -->
+<script type="importmap">{{"imports":{{"motion":"https://cdn.example.com/motion.js"}}}}</script>
 <button class="btn-first">Reserve</button>
-<style>
+<style media="(min-width: 768px)">
 .btn-first {{ color: red; }}
 </style>
 <style>
 {long_css}
 </style>
-<script type="module" src="https://cdn.example.com/motion.js"></script>
+<script src=/assets/motion.js defer integrity="sha384-abc" crossorigin="anonymous"></script>
 <script>console.log("init-1");</script>
 <script>console.log("init-2");</script>
 <script type="application/ld+json">{{"@context":"https://schema.org"}}</script>
@@ -47,11 +48,20 @@ def main() -> int:
         comp = engine.get_component("Buttons/test_luxury_btn.html")
         _check(comp is not None, "Expected component to be extracted")
         _check(".btn-first" in comp["css"] and ".btn-second" in comp["css"], "Expected all <style> blocks to be extracted")
+        _check(comp["style_blocks"][0]["media"] == "(min-width: 768px)", "Expected style media attribute to be preserved")
         _check(len(comp["css"]) > 500, "Expected full CSS > 500 chars without truncation")
         _check("init-1" in comp["js"] and "init-2" in comp["js"], "Expected all inline <script> blocks in js field")
         _check(
-            len(comp["external_scripts"]) == 1 and comp["external_scripts"][0]["src"] == "https://cdn.example.com/motion.js",
-            "Expected external <script src> to be preserved in external_scripts",
+            len(comp["external_scripts"]) == 1
+            and comp["external_scripts"][0]["src"] == "/assets/motion.js"
+            and comp["external_scripts"][0].get("defer") is True
+            and comp["external_scripts"][0].get("integrity") == "sha384-abc"
+            and comp["external_scripts"][0].get("crossorigin") == "anonymous",
+            "Expected unquoted external <script src> and flags (defer, integrity, crossorigin) to be preserved",
+        )
+        _check(
+            'type="importmap"' in comp["html"] and comp["html"].index('type="importmap"') < comp["html"].index("<button"),
+            "Expected <script type='importmap'> to stay in-place before <button>",
         )
         _check(
             'application/ld+json' in comp["html"],

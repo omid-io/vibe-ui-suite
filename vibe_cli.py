@@ -308,7 +308,7 @@ def cmd_assets(args):
 
 
 def cmd_swarm(args):
-    """Executes the full 5-station Foreman Multi-Agent Swarm pipeline."""
+    """Executes the deterministic Local Prototype Engine (static marketing prototypes & CI smoke tests; use @vibe-ui-agent in your AI harness for the full 6-agent LLM swarm)."""
     orchestrator = ForemanSwarmOrchestrator(workspace_root=Path.cwd())
     prompt = args.prompt or "Modern high-converting web interface"
     is_json = bool(getattr(args, "json", False))
@@ -341,8 +341,8 @@ def main():
     parser.add_argument("--version", action="version", version="Vibe UI Suite v6.6.0")
     subparsers = parser.add_subparsers(dest="command", help="Command to run")
 
-    # swarm (Foreman Multi-Agent Swarm)
-    p_swarm = subparsers.add_parser("swarm", help="Run the full Foreman Multi-Agent Swarm and prepare a harness-native browser evidence request")
+    # swarm (Local Prototype Engine)
+    p_swarm = subparsers.add_parser("swarm", help="Run the deterministic Local Prototype Engine (static prototypes & CI; use @vibe-ui-agent for the full 6-agent LLM swarm)")
     p_swarm.add_argument("prompt", nargs="?", default="", help="User design prompt or goal")
     p_swarm.add_argument("-o", "--output", help="Target output file path")
     p_swarm.add_argument("-s", "--style", help="Style chemistry override")

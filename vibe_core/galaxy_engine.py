@@ -7,6 +7,7 @@ Provides sub-10ms search over local micro-interactions, buttons, loaders, cards,
 import json
 import re
 import time
+from html.parser import HTMLParser
 from pathlib import Path
 from typing import Dict, List, Optional, Any
 
@@ -289,30 +290,10 @@ class GalaxyEngine:
         with open(file_path, "r", encoding="utf-8", errors="ignore") as f:
             raw_content = f.read()
 
-        # Split CSS, JS, and HTML (collect all <style> and inline/external <script> blocks)
-        css_matches = [m.strip() for m in STYLE_PATTERN.findall(raw_content) if m.strip()]
-        css_content = "\n\n".join(css_matches)
-        script_pattern = re.compile(r"<script\b([^>]*)>(.*?)</script>", re.DOTALL | re.IGNORECASE)
-        js_matches = []
-        external_scripts = []
-        preserved_non_js_scripts = []
-        for attrs, body in script_pattern.findall(raw_content):
-            src_m = re.search(r'\bsrc\s*=\s*["\']([^"\']+)["\']', attrs, re.IGNORECASE)
-            type_m = re.search(r'\btype\s*=\s*["\']([^"\']+)["\']', attrs, re.IGNORECASE)
-            script_type = (type_m.group(1).strip().lower() if type_m else "")
-            if script_type and script_type not in {"text/javascript", "application/javascript", "module"}:
-                preserved_non_js_scripts.append(f"<script{attrs}>{body}</script>")
-                continue
-            if src_m:
-                external_scripts.append({"src": src_m.group(1), "type": script_type or "classic"})
-            if body.strip():
-                js_matches.append(body.strip())
-
-        js_content = "\n\n".join(js_matches)
-        html_without_styles = STYLE_PATTERN.sub("", raw_content)
-        html_content = script_pattern.sub("", html_without_styles).strip()
-        if preserved_non_js_scripts:
-            html_content = (html_content + "\n" + "\n".join(preserved_non_js_scripts)).strip()
+        # Split CSS, JS, and HTML via HTMLParser (preserves unquoted attrs, script flags, and non-JS scripts in place)
+        parser = _ComponentExtractorParser()
+        parser.feed(raw_content)
+        parser.close()
 
         return {
             "name": item["name"],
@@ -321,12 +302,141 @@ class GalaxyEngine:
             "tags": item["tags"],
             "relative_path": item["relative_path"],
             "title": item["title"],
-            "html": html_content,
-            "css": css_content,
-            "js": js_content,
-            "external_scripts": external_scripts,
+            "html": "".join(parser.html_parts).strip(),
+            "css": "\n\n".join(parser.css_blocks),
+            "style_blocks": parser.style_blocks,
+            "js": "\n\n".join(parser.js_blocks),
+            "external_scripts": parser.external_scripts,
             "raw": raw_content
         }
+
+
+class _ComponentExtractorParser(HTMLParser):
+    """HTMLParser that splits <style> and JS <script> blocks while preserving non-JS scripts in place."""
+
+    JS_SCRIPT_TYPES = {"", "text/javascript", "application/javascript", "module"}
+
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=False)
+        self.html_parts: List[str] = []
+        self.css_blocks: List[str] = []
+        self.style_blocks: List[Dict[str, Optional[str]]] = []
+        self.js_blocks: List[str] = []
+        self.external_scripts: List[Dict[str, Any]] = []
+        self._in_style = False
+        self._style_attrs: Dict[str, Optional[str]] = {}
+        self._style_buf: List[str] = []
+        self._in_script = False
+        self._script_is_js = True
+        self._script_raw_start = ""
+        self._script_attrs: Dict[str, Optional[str]] = {}
+        self._script_buf: List[str] = []
+
+    def handle_starttag(self, tag: str, attrs: List[tuple[str, Optional[str]]]) -> None:
+        tag_l = tag.lower()
+        attr_map = {k.lower(): v for k, v in attrs}
+        if tag_l == "style" and not self._in_style and not self._in_script:
+            self._in_style = True
+            self._style_attrs = attr_map
+            self._style_buf = []
+            return
+        if tag_l == "script" and not self._in_script and not self._in_style:
+            self._in_script = True
+            self._script_attrs = attr_map
+            self._script_buf = []
+            stype = (attr_map.get("type") or "").strip().lower()
+            self._script_is_js = stype in self.JS_SCRIPT_TYPES
+            self._script_raw_start = self.get_starttag_text() or f"<{tag}>"
+            if not self._script_is_js:
+                self.html_parts.append(self._script_raw_start)
+            return
+        self.html_parts.append(self.get_starttag_text() or f"<{tag}>")
+
+    def handle_startendtag(self, tag: str, attrs: List[tuple[str, Optional[str]]]) -> None:
+        tag_l = tag.lower()
+        if tag_l == "script":
+            attr_map = {k.lower(): v for k, v in attrs}
+            stype = (attr_map.get("type") or "").strip().lower()
+            if stype in self.JS_SCRIPT_TYPES and "src" in attr_map:
+                self._record_external_script(attr_map)
+                return
+        self.html_parts.append(self.get_starttag_text() or f"<{tag} />")
+
+    def handle_endtag(self, tag: str) -> None:
+        tag_l = tag.lower()
+        if tag_l == "style" and self._in_style:
+            css_text = "".join(self._style_buf).strip()
+            if css_text:
+                self.css_blocks.append(css_text)
+                self.style_blocks.append({
+                    "media": self._style_attrs.get("media"),
+                    "css": css_text,
+                })
+            self._in_style = False
+            self._style_buf = []
+            return
+        if tag_l == "script" and self._in_script:
+            body_text = "".join(self._script_buf).strip()
+            if self._script_is_js:
+                if "src" in self._script_attrs:
+                    self._record_external_script(self._script_attrs)
+                if body_text:
+                    self.js_blocks.append(body_text)
+            else:
+                self.html_parts.append(f"</{tag}>")
+            self._in_script = False
+            self._script_buf = []
+            return
+        self.html_parts.append(f"</{tag}>")
+
+    def _record_external_script(self, attr_map: Dict[str, Optional[str]]) -> None:
+        entry: Dict[str, Any] = {
+            "src": attr_map.get("src") or "",
+            "type": (attr_map.get("type") or "classic").strip().lower(),
+        }
+        for flag in ("async", "defer"):
+            if flag in attr_map:
+                entry[flag] = True
+        for key in ("integrity", "crossorigin", "referrerpolicy", "nonce"):
+            if attr_map.get(key) is not None:
+                entry[key] = attr_map[key]
+        self.external_scripts.append(entry)
+
+    def handle_data(self, data: str) -> None:
+        if self._in_style:
+            self._style_buf.append(data)
+        elif self._in_script:
+            if self._script_is_js:
+                self._script_buf.append(data)
+            else:
+                self.html_parts.append(data)
+        else:
+            self.html_parts.append(data)
+
+    def handle_comment(self, data: str) -> None:
+        if not self._in_style and not (self._in_script and self._script_is_js):
+            self.html_parts.append(f"<!--{data}-->")
+
+    def handle_decl(self, decl: str) -> None:
+        self.html_parts.append(f"<!{decl}>")
+
+    def handle_entityref(self, name: str) -> None:
+        txt = f"&{name};"
+        if self._in_style:
+            self._style_buf.append(txt)
+        elif self._in_script and self._script_is_js:
+            self._script_buf.append(txt)
+        else:
+            self.html_parts.append(txt)
+
+    def handle_charref(self, name: str) -> None:
+        txt = f"&#{name};"
+        if self._in_style:
+            self._style_buf.append(txt)
+        elif self._in_script and self._script_is_js:
+            self._script_buf.append(txt)
+        else:
+            self.html_parts.append(txt)
 
 
 if __name__ == "__main__":

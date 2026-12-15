@@ -99,11 +99,12 @@ flowchart TD
     P6 -- "تأیید نهایی (PASS)" --> Delivery(["✨ تحویل کد آماده پروداکشن + اسکرین‌شات ویوپورت‌های دوگانه"])
 ```
 
-### ⚡ اجرای تک‌خطی سوارم (Swarm Quickstart)
-اجرای بی‌درنگ کل سوارم از طریق ترمینال، Cursor، Claude Code یا Antigravity:
+### ⚡ اجرای دوگانه: موتور پروتوتایپ محلی در برابر سوارم کامل ۶ ایجنتی
+- **طراحی کامل و اپلیکیشن‌های واقعی:** در Antigravity، Cursor یا Claude Code ایجنت **`@vibe-ui-agent`** را صدا بزنید تا **سوارم ۶ ایجنتی LLM** (`vibe-concept-architect` ← `vibe-trend-hunter` ← `vibe-art-director` ← `vibe-master-builder` ← `vibe-tech-auditor` و `vibe-visual-auditor`) به‌صورت کامل اجرا شود.
+- **پروتوتایپ‌های استاتیک سریع و تست‌های CI (موتور قطعی محلی):**
 
 ```bash
-# اجرای مستقیم با npx بدون نیاز به نصب
+# اجرای مستقیم موتور قطعی محلی با npx (بدون اجرای ساب‌ایجنت‌های LLM)
 npx vibe-ui-suite swarm "Modern Dark Luxury Real Estate Showcase"
 
 # یا از طریق پایتون CLI
@@ -111,13 +112,13 @@ python vibe_cli.py swarm "High-velocity AI developer platform" -o landing.html
 ```
 
 ### 🏛️ نقش‌های تخصصی درون سوارم (`agents/`)
-تمام ایجنت‌ها به عنوان مشخصات مستقل و پرتابل در پوشه `agents/` تعریف شده‌اند:
+تمام ۷ مشخصات ایجنت (ارکستراتور + ۶ ایجنت متخصص) به صورت مستقل و پرتابل در پوشه `agents/` تعریف شده‌اند:
 - **`vibe-ui-agent`**: ارکستراتور کل سوارم. وظیفه هدایت و پیشبرد فازها را بر عهده دارد و طبق قانون قطعی **Zero Direct Code Writing** هرگز مستقیماً در چت کد نمی‌نویسد.
-- **`vibe-concept-architect`** (فاز ۱): حلال پرامپت‌های تنبل با تشخیص دقیق دامنه محصول، روانشناسی مخاطب و کهن‌الگوی چیدمان.
-- **`vibe-trend-hunter`** (فاز ۲): رتبه‌بندی داده‌های محلی بنچمارک‌های GitHub با BM25 و جستجوی ۳,۸۰۰ المان تعاملی Galaxy به‌صورت آفلاین؛ مقادیر ستاره‌ها دادهٔ ذخیره‌شده‌اند، نه آمار زندهٔ GitHub.
-- **`vibe-art-director`** (فاز ۳): تدوینگر سند الزام‌آور `Design Style Blueprint` بر پایه پالت‌های مدرن OKLCH و سلسله‌مراتب فونت.
-- **`vibe-master-builder`** (فاز ۴): تنها نویسنده کد، مجری کامپوننت‌های بدون درز HTML / React 19 TSX با فیزیک فنر.
-- **`vibe-visual-auditor` و `vibe-tech-auditor`** (فاز ۵): بازرسان سخت‌گیر کیفیت با بررسی کنتراست ریاضی، سرریز ۰ پیکسل موبایل و هماهنگی فضایی.
+- **`vibe-concept-architect`** (فاز ۱): حلال پرامپت‌های تنبل با تشخیص دقیق دامنه محصول، روانشناسی مخاطب و قرارداد API/داده.
+- **`vibe-trend-hunter`** (فاز ۱): جستجوی بصری وب، استخراج کد کامل کامپوننت‌های `vibe_cli.py inspire --extract --json` و انتخاب رسانه هماهنگ.
+- **`vibe-art-director`** (فاز ۲): تدوینگر سند الزام‌آور `Design Style Blueprint` بر پایه شیمی‌های بصری، توکن‌های OKLCH، بودجه کانتینر و سلسله‌مراتب فونت.
+- **`vibe-master-builder`** (فاز ۳): تنها نویسنده کد، مجری کامپوننت‌های بدون درز HTML / React 19 TSX با الگوهای `bold_compositions.md` و فیزیک فنر.
+- **`vibe-tech-auditor`** و **`vibe-visual-auditor`** (فاز ۴): بازرسان سخت‌گیر فنی و بصری (`inspect`، `critique`، چک سینتکس، بررسی اسکرین‌شات‌های `390px`/`768px`/`1440px` و اعتبارسنجی `browser-evidence`).
 
 ### 🌐 قابلیت حمل همه‌جانبه (Multi-Harness Portability)
 این پلتفرم برای تمامی محیط‌های اصلی هوش مصنوعی با قابلیت شناسایی بومی بازطراحی شده است:

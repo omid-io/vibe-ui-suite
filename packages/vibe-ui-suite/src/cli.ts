@@ -42,7 +42,7 @@ function printHelp() {
   vibe-ui <command> [options]
 
 \x1b[1mCOMMANDS:\x1b[0m
-  \x1b[32mswarm [prompt]\x1b[0m     Run the Foreman Multi-Agent Swarm with harness-native browser evidence
+  \x1b[32mswarm [prompt]\x1b[0m     Run Local Prototype Engine (static/CI; use @vibe-ui-agent in your AI harness for the 6-agent LLM swarm)
   \x1b[32mrun [prompt]\x1b[0m       Alias for swarm command
   \x1b[32minit\x1b[0m               Initialize Vibe UI contracts, 11 paradigm tokens & AI rules in current project
   \x1b[32msync\x1b[0m               Synchronize existing AI contracts to canonical v${VERSION} master rules
@@ -157,6 +157,64 @@ When receiving UI design or redesign prompts (especially lazy prompts: "design t
    - NEVER report these hygiene baselines as headline accomplishments or key deliverables in chat summaries.
    - Chat summaries MUST lead with architectural layout transformations, aesthetic paradigm chosen, and visual before/after evidence.
 `;
+
+function findSourceAgentsDir(): string | null {
+  const candidates = [
+    path.resolve(__dirname, '..', 'agents'),
+    path.resolve(__dirname, 'agents'),
+    path.resolve(__dirname, '..', '..', '..', 'agents'),
+    path.resolve(process.cwd(), 'agents'),
+  ];
+  for (const c of candidates) {
+    if (fs.existsSync(c) && fs.existsSync(path.join(c, 'vibe-ui-agent.md'))) {
+      return c;
+    }
+  }
+  return null;
+}
+
+function installAgents(targetProjectDir: string, options: CliOptions): { installed: string[]; skipped: string[] } {
+  const srcAgentsDir = findSourceAgentsDir();
+  const installed: string[] = [];
+  const skipped: string[] = [];
+
+  if (!srcAgentsDir) {
+    console.log('  \x1b[33m[warn]\x1b[0m Could not locate Vibe UI agents directory to install.');
+    return { installed, skipped };
+  }
+
+  const agentFiles = fs.readdirSync(srcAgentsDir).filter((f) => f.startsWith('vibe-') && f.endsWith('.md'));
+  const targets = [
+    path.join(targetProjectDir, '.claude', 'agents'),
+    path.join(targetProjectDir, '.agents', 'plugins', 'vibe-ui', 'agents'),
+  ];
+
+  if (options.dryRun) {
+    for (const destDir of targets) {
+      console.log(`  \x1b[34m[dry-run]\x1b[0m Would install ${agentFiles.length} Vibe UI agents to: ${path.relative(process.cwd(), destDir)}`);
+    }
+    return { installed, skipped };
+  }
+
+  for (const destDir of targets) {
+    if (!fs.existsSync(destDir)) {
+      fs.mkdirSync(destDir, { recursive: true });
+    }
+    const relDir = path.relative(targetProjectDir, destDir).replace(/\\/g, '/');
+    for (const fileName of agentFiles) {
+      const srcFile = path.join(srcAgentsDir, fileName);
+      const destFile = path.join(destDir, fileName);
+      if (fs.existsSync(destFile) && !options.force) {
+        skipped.push(`${relDir}/${fileName}`);
+        continue;
+      }
+      fs.copyFileSync(srcFile, destFile);
+      installed.push(`${relDir}/${fileName}`);
+    }
+  }
+
+  return { installed, skipped };
+}
 
 function findSourceSkillsDir(): string | null {
   const candidates = [
@@ -434,6 +492,17 @@ async function handleInit(options: CliOptions) {
   }
   if (skillRes.skipped.length > 0) {
     skillRes.skipped.forEach((s) => console.log(`  \x1b[33m[skip]\x1b[0m Skill ${s} already installed (use --force to overwrite)`));
+  }
+
+  // 6. Install Vibe UI Subagent Definitions (.claude/agents/ & .agents/plugins/vibe-ui/agents/)
+  console.log('\n\x1b[36mInstalling Vibe UI Swarm Agents (.claude/agents/ & .agents/plugins/vibe-ui/agents/):\x1b[0m');
+  const agentRes = installAgents(cwd, options);
+  if (agentRes.installed.length > 0) {
+    console.log(`  \x1b[32m✔\x1b[0m Installed ${agentRes.installed.length} agent definition(s) across harness paths.`);
+    createdFiles.push(...agentRes.installed);
+  }
+  if (agentRes.skipped.length > 0) {
+    console.log(`  \x1b[33m[skip]\x1b[0m ${agentRes.skipped.length} agent file(s) already present (use --force to overwrite)`);
   }
 
   console.log('\n\x1b[32m✔ Initialized successfully!\x1b[0m');
