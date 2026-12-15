@@ -25,7 +25,32 @@ class PhysicalCritic:
     def audit_physical_layout(self, html_content: str, viewports: Optional[List[Dict[str,int]]] = None, page: Any = None) -> Dict[str, Any]:
         """Detect obvious CSS risks without pretending to measure rendered geometry."""
         viewports = viewports or self.STANDARD_VIEWPORTS
-        fixed_widths = [int(v) for v in re.findall(r"(?<![a-zA-Z-])width\s*:\s*(\d{3,})px", html_content, re.I)]
+        # Catch both authored CSS and Tailwind arbitrary-width utilities.
+        # Class-only detection matters because generated components rarely inline CSS widths.
+        fixed_widths = [
+            float(value)
+            for value in re.findall(
+                r"(?<![a-zA-Z-])(?:min-)?width\s*:\s*(\d+(?:\.\d+)?)px",
+                html_content,
+                re.I,
+            )
+        ]
+        fixed_widths.extend(
+            float(value)
+            for value in re.findall(
+                r"(?:^|[\\s\\\"'])((?:w|min-w)-\\[(\\d+(?:\\.\\d+)?)px\\])(?=$|[\\s\\\"'])",
+                html_content,
+                re.I,
+            )
+        )
+        fixed_widths.extend(
+            float(value) * 16
+            for value in re.findall(
+                r"(?:^|[\\s\\\"'])((?:w|min-w)-\\[(\\d+(?:\\.\\d+)?)rem\\])(?=$|[\\s\\\"'])",
+                html_content,
+                re.I,
+            )
+        )
         has_blowout = any(width > 430 for width in fixed_widths)
         has_small_target = bool(re.search(r"(?:min-height|height)\s*:\s*(?:[0-3]?\d|4[0-3])px", html_content, re.I))
         defects = []
