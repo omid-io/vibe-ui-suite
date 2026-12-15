@@ -12,6 +12,7 @@ Features:
 
 from typing import Dict, Any, Optional
 from pathlib import Path
+from html import escape as html_escape
 import json
 import re
 from vibe_core.genome import DesignGenomeEngine
@@ -1293,10 +1294,14 @@ export default {component_name};
 
         hero_image_html = ""
         if hero_image_url:
+            safe_hero_url = html_escape(str(hero_image_url), quote=True)
+            safe_hero_alt = html_escape(str(hero_image_caption), quote=True)
+            safe_hero_caption = html_escape(str(hero_image_caption))
+            safe_hero_asset_id = html_escape(str(hero_asset.get("asset_id") or ""), quote=True)
             hero_image_html = f'''
           <figure class="{hero_media_classes}">
-            <img src="{hero_image_url}" data-asset-id="{hero_asset.get("asset_id") or ""}" alt="{hero_image_caption}" class="w-full h-full object-cover" loading="eager" fetchpriority="high" decoding="async" />
-            <figcaption class="absolute bottom-2 start-3 end-3 text-[11px] font-mono text-white/95"><bdi>{hero_image_caption}</bdi></figcaption>
+            <img src="{safe_hero_url}" data-asset-id="{safe_hero_asset_id}" alt="{safe_hero_alt}" class="w-full h-full object-cover" loading="eager" fetchpriority="high" decoding="async" />
+            <figcaption class="absolute bottom-2 start-3 end-3 text-[11px] font-mono text-white/95"><bdi>{safe_hero_caption}</bdi></figcaption>
           </figure>'''
 
         # Context-aware aside titlebar (DevOps / Terminal gets console header, all other domains get elegant business badge)
