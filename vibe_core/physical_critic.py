@@ -25,12 +25,13 @@ class PhysicalCritic:
     def audit_physical_layout(self, html_content: str, viewports: Optional[List[Dict[str,int]]] = None, page: Any = None) -> Dict[str, Any]:
         """Detect obvious CSS risks without pretending to measure rendered geometry."""
         viewports = viewports or self.STANDARD_VIEWPORTS
+
         # Catch both authored CSS and Tailwind arbitrary-width utilities.
         # Class-only detection matters because generated components rarely inline CSS widths.
         fixed_widths = [
             float(value)
             for value in re.findall(
-                r"(?<![a-zA-Z-])(?:min-)?width\s*:\s*(\d+(?:\.\d+)?)px",
+                r"""(?<![a-zA-Z-])(?:min-)?width\s*:\s*(\d+(?:\.\d+)?)px""",
                 html_content,
                 re.I,
             )
@@ -38,7 +39,7 @@ class PhysicalCritic:
         fixed_widths.extend(
             float(value)
             for value in re.findall(
-                r"(?:^|[\\s\\\"'])((?:w|min-w)-\\[(\\d+(?:\\.\\d+)?)px\\])(?=$|[\\s\\\"'])",
+                r"""(?:^|[\s"'])(?:w|min-w)-\[(\d+(?:\.\d+)?)px\](?=$|[\s"'])""",
                 html_content,
                 re.I,
             )
@@ -46,7 +47,7 @@ class PhysicalCritic:
         fixed_widths.extend(
             float(value) * 16
             for value in re.findall(
-                r"(?:^|[\\s\\\"'])((?:w|min-w)-\\[(\\d+(?:\\.\\d+)?)rem\\])(?=$|[\\s\\\"'])",
+                r"""(?:^|[\s"'])(?:w|min-w)-\[(\d+(?:\.\d+)?)rem\](?=$|[\s"'])""",
                 html_content,
                 re.I,
             )
