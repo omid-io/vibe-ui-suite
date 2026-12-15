@@ -36,6 +36,19 @@ jobs:
       - name: Run Vibe UI Automated Verification (Machine-Readable JSON Mode)
         run: python evals/run_evals.py --json
 
+      - name: Run Existing Python Regression Suites
+        run: |
+          python scripts/test_critic_refiner.py
+          python scripts/test_visual_critic.py
+          python scripts/test_asset_director.py
+          python scripts/test_domain_registry.py
+
+      - name: Run Visual Quality Phase 0/1 Regression Tests
+        run: python scripts/test_visual_quality_phase1.py
+
+      - name: Validate Version and Package Synchronization
+        run: python scripts/validate_versions.py
+
       - name: Run BM25 & Design Intelligence Engine Self-Tests
         run: python vibe_core/search_engine.py
 

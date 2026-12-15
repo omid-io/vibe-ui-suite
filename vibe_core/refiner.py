@@ -395,15 +395,10 @@ class AutoRefiner:
                             if not re.search(r"(?:p-[6-9]|py-[6-9]|py-1[0-6]|p-10|p-12)", patched_html):
                                 patched_html = re.sub(r'(<section\b[^>]*class="[^"]*)(")', r'\1 p-8 sm:p-12\2', patched_html, count=1)
 
-                    # 12. Flat monolithic layout
-                    elif d_type == "flat_monolithic_layout":
-                        if not re.search(r"(?:grid-cols-12|col-span-7|col-span-5|col-span-8|col-span-4)", patched_html):
-                            patched_html = re.sub(
-                                r'(<div\b[^>]*class="[^"]*)\b(flex\s+flex-col|grid-cols-1)\b([^"]*")',
-                                r'\1grid grid-cols-1 lg:grid-cols-12 gap-8\3',
-                                patched_html,
-                                count=1
-                            )
+                    # 12. Structural composition findings are not auto-flattened.
+                    # Static repair cannot infer art direction; defer to the LLM healer.
+                    elif d_type in {"flat_monolithic_layout", "homogeneous_card_fatigue", "repeated_media_assets"}:
+                        pass
 
                     # 13. Excessive compositing blur
                     elif d_type == "excessive_compositing_blur":

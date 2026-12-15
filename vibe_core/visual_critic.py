@@ -12,6 +12,9 @@ Evaluates rendered UI interfaces beyond static DOM syntax to guarantee:
 import re
 from typing import Dict, Any, List, Optional
 
+from vibe_core.critic import _count_repetitive_card_groups, _count_duplicate_image_assets
+
+
 class VisualCritic:
     """
     Evaluates visual and aesthetic quality of rendered interfaces across 7 dimensions.
@@ -105,7 +108,12 @@ class VisualCritic:
         prescriptions = []
 
         has_h1 = bool(re.search(r"<h1\b", content, re.IGNORECASE))
-        has_display_size = bool(re.search(r"text-(3xl|4xl|5xl|6xl|7xl|8xl)", content))
+        # CSS clamp()/min()/max() display scales are first-class typography.
+        has_display_size = bool(
+            re.search(r"text-(?:3xl|4xl|5xl|6xl|7xl|8xl)", content)
+            or re.search(r"font-size\s*:\s*(?:clamp|min|max)\s*\(", content, re.IGNORECASE)
+            or re.search(r"text-\[(?:clamp|min|max)\(", content, re.IGNORECASE)
+        )
         has_tight_tracking = "tracking-tight" in content or "font-black" in content
 
         if not has_h1:
@@ -133,7 +141,7 @@ class VisualCritic:
         if has_tight_tracking:
             score += 0.6
 
-        return max(1.0, min(10.0, score)), defects, prescriptions
+        return max(0.0, min(10.0, score)), defects, prescriptions
 
     def _evaluate_cta_prominence(self, content: str) -> tuple[float, List[Dict[str, Any]], List[str]]:
         score = 7.0
@@ -170,7 +178,7 @@ class VisualCritic:
             })
             prescriptions.append("Add active:scale-95 or active:translate-y-[2px] for tactile spring response")
 
-        return max(1.0, min(10.0, score)), defects, prescriptions
+        return max(0.0, min(10.0, score)), defects, prescriptions
 
     def _evaluate_typography(self, content: str) -> tuple[float, List[Dict[str, Any]], List[str]]:
         score = 7.0
@@ -198,7 +206,7 @@ class VisualCritic:
         if has_numerical_clarity:
             score += 0.6
 
-        return max(1.0, min(10.0, score)), defects, prescriptions
+        return max(0.0, min(10.0, score)), defects, prescriptions
 
     def _evaluate_spacing(self, content: str) -> tuple[float, List[Dict[str, Any]], List[str]]:
         score = 7.0
@@ -222,7 +230,7 @@ class VisualCritic:
         if has_multi_tier_gap:
             score += 1.4
 
-        return max(1.0, min(10.0, score)), defects, prescriptions
+        return max(0.0, min(10.0, score)), defects, prescriptions
 
     def _evaluate_composition(self, content: str, decision: Dict[str, Any]) -> tuple[float, List[Dict[str, Any]], List[str]]:
         score = 7.0
@@ -230,23 +238,30 @@ class VisualCritic:
         prescriptions = []
 
         has_asymmetric_grid = bool(re.search(r"(?:grid-cols-12|col-span-7|col-span-5|col-span-8|col-span-4|grid-cols-1\s+(?:sm|md|lg):grid-cols-[23])", content))
-        has_media_container = "aspect-" in content or "data-origin=\"synthetic_demo\"" in content
+        has_declared_primitive = bool(re.search(
+            r'data-composition=["\'](?:editorial-index-list|full-bleed|asymmetric-split|dense_telemetry_hud|editorial_asymmetric_spread|conversion_stepper_funnel|creative_canvas_showcase|split_laboratory_studio|classic_structured_saas)["\']|vibe-(?:full-bleed|editorial-index|asymmetric-split)',
+            content,
+            re.IGNORECASE
+        ))
+        has_semantic_flow = len(re.findall(r"<section\b", content, re.IGNORECASE)) >= 2
+        has_media_container = "aspect-" in content or 'data-origin="synthetic_demo"' in content
 
-        if not has_asymmetric_grid:
-            score -= 2.5
+        # Editorial and semantic section flows count as real composition; a 12-column grid is not mandatory.
+        if not (has_asymmetric_grid or has_declared_primitive or has_semantic_flow):
+            score -= 1.5
             defects.append({
                 "severity": "P1",
                 "type": "flat_monolithic_layout",
-                "message": "Layout lacks structured multi-column or asymmetric grid rhythm"
+                "message": "Layout lacks a declared composition primitive or a meaningful multi-section flow"
             })
-            prescriptions.append("Employ asymmetric bento grid or split-column rhythm (grid grid-cols-1 lg:grid-cols-12)")
+            prescriptions.append("Choose editorial-index-list, full-bleed, asymmetric-split, or a domain-native composition. Do not default to uniform cards.")
         else:
-            score += 1.6
+            score += 1.4
 
         if has_media_container:
             score += 1.4
 
-        return max(1.0, min(10.0, score)), defects, prescriptions
+        return max(0.0, min(10.0, score)), defects, prescriptions
 
     def _evaluate_distinctiveness(self, content: str, decision: Dict[str, Any]) -> tuple[float, List[Dict[str, Any]], List[str]]:
         score = 7.8
@@ -278,7 +293,26 @@ class VisualCritic:
         if has_compiled_chemistry:
             score += 1.8
 
-        return max(1.0, min(10.0, score)), defects, prescriptions
+        repeated_cards = _count_repetitive_card_groups(content)
+        duplicate_images = _count_duplicate_image_assets(content)
+        if repeated_cards >= 4:
+            score -= min(3.5, 1.5 + (repeated_cards - 4) * 0.5)
+            defects.append({
+                "severity": "P1",
+                "type": "homogeneous_card_fatigue",
+                "message": f"Detected {repeated_cards} visually identical sibling cards without meaningful cadence."
+            })
+            prescriptions.append("Replace the repeated card run with an unboxed editorial index, a full-bleed feature, or an asymmetric split. Preserve approved art direction.")
+        if duplicate_images:
+            score -= min(3.0, duplicate_images * 1.5)
+            defects.append({
+                "severity": "P1",
+                "type": "repeated_media_assets",
+                "message": f"Detected {duplicate_images} repeated image asset identity/URL occurrence(s)."
+            })
+            prescriptions.append("Use distinct verified assets for each role; omit unavailable media slots rather than reusing the hero image.")
+
+        return max(0.0, min(10.0, score)), defects, prescriptions
 
     def _evaluate_polish(self, content: str) -> tuple[float, List[Dict[str, Any]], List[str]]:
         score = 7.5
@@ -286,14 +320,14 @@ class VisualCritic:
         prescriptions = []
 
         blur_count = len(re.findall(r"backdrop-blur-(?:sm|md|lg|xl|2xl)", content))
-        if blur_count > 3:
+        if blur_count > 2:
             score -= 2.5
             defects.append({
                 "severity": "P1",
                 "type": "excessive_compositing_blur",
-                "message": f"Detected {blur_count} backdrop-blur layers, exceeding GPU budget of 3"
+                "message": f"Detected {blur_count} backdrop-blur layers, exceeding the configured budget of 2"
             })
-            prescriptions.append("Reduce layered glassmorphism; cap backdrop blur to max 3 layers to prevent GPU fill-rate on mobile viewports")
+            prescriptions.append("Reduce layered glassmorphism to at most 2 layers; preserve the selected composition.")
         else:
             score += 1.0
 
@@ -301,4 +335,4 @@ class VisualCritic:
         if has_subtle_borders:
             score += 1.5
 
-        return max(1.0, min(10.0, score)), defects, prescriptions
+        return max(0.0, min(10.0, score)), defects, prescriptions

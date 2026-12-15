@@ -69,6 +69,110 @@ def _calculate_contrast_ratio(lum1: float, lum2: float) -> float:
     darker = min(lum1, lum2)
     return (lighter + 0.05) / (darker + 0.05)
 
+
+_CARD_STYLE_TOKEN_RE = re.compile(
+    r"^(?:rounded(?:-[\w\[\]#()./%-]+)?|border(?:-[\w\[\]#()./%-]+)?|"
+    r"shadow(?:-[\w\[\]#()./%-]+)?|bg-[\w\[\]#()./%-]+|"
+    r"p-[\w\[\]#()./%-]+|px-[\w\[\]#()./%-]+|py-[\w\[\]#()./%-]+)$"
+)
+
+
+def _count_repetitive_card_groups(html_content: str) -> int:
+    """Return the largest run of visually identical sibling surface cards."""
+    if not _BS4_AVAILABLE:
+        tags = re.findall(r"<(?:article|li|div)\b[^>]*class=[\"']([^\"']+)[\"'][^>]*>", html_content, re.IGNORECASE)
+        signatures: Dict[Tuple[str, ...], int] = {}
+        for raw in tags:
+            signature = tuple(sorted(t for t in raw.split() if _CARD_STYLE_TOKEN_RE.match(t)))
+            if any(t.startswith(("bg-", "border", "rounded", "shadow")) for t in signature) and any(t.startswith(("p-", "px-", "py-")) for t in signature):
+                signatures[signature] = signatures.get(signature, 0) + 1
+        return max(signatures.values(), default=0)
+
+    soup = _BS4(html_content, "html.parser")
+    largest_group = 0
+    for parent in soup.find_all(True):
+        groups: Dict[Tuple[str, ...], List[Any]] = {}
+        for child in parent.find_all(recursive=False):
+            signature = tuple(sorted(t for t in child.get("class", []) if _CARD_STYLE_TOKEN_RE.match(t)))
+            has_surface = any(t.startswith(("bg-", "border", "rounded", "shadow")) for t in signature)
+            has_spacing = any(t.startswith(("p-", "px-", "py-")) for t in signature)
+            if has_surface and has_spacing:
+                groups.setdefault(signature, []).append(child)
+        for siblings in groups.values():
+            if len(siblings) < 4:
+                continue
+            varied = any(
+                child.has_attr("data-featured")
+                or child.has_attr("data-card-variant")
+                or any(token.startswith(("col-span-", "row-span-", "aspect-")) for token in child.get("class", []))
+                for child in siblings
+            )
+            if not varied:
+                largest_group = max(largest_group, len(siblings))
+    return largest_group
+
+
+def _asset_identity(value: str) -> str:
+    """Normalize an asset identity; crop/width query variants remain the same asset."""
+    value = (value or "").strip().strip("\"'")
+    if not value:
+        return ""
+    return re.split(r"[?#]", value, maxsplit=1)[0].rstrip("/").lower()
+
+
+def _count_duplicate_image_assets(html_content: str) -> int:
+    """Count repeated asset IDs or canonical URLs, allowing explicit intentional reuse."""
+    seen_ids, seen_urls = set(), set()
+    duplicates = 0
+
+    def inspect(asset_id: str, url: str) -> None:
+        nonlocal duplicates
+        normalized_id = str(asset_id or "").strip().lower()
+        normalized_url = _asset_identity(str(url or ""))
+        if (normalized_id and normalized_id in seen_ids) or (normalized_url and normalized_url in seen_urls):
+            duplicates += 1
+        if normalized_id:
+            seen_ids.add(normalized_id)
+        if normalized_url:
+            seen_urls.add(normalized_url)
+
+    if _BS4_AVAILABLE:
+        soup = _BS4(html_content, "html.parser")
+        for image in soup.find_all("img"):
+            if image.get("data-asset-reuse") == "intentional":
+                continue
+            inspect(image.get("data-asset-id", ""), image.get("src", ""))
+    else:
+        for attrs in re.findall(r"<img\b([^>]*)>", html_content, re.IGNORECASE):
+            if re.search(r"data-asset-reuse=[\"']intentional[\"']", attrs, re.IGNORECASE):
+                continue
+            asset_id = re.search(r"data-asset-id=[\"']([^\"']+)", attrs, re.IGNORECASE)
+            src = re.search(r"src=[\"']([^\"']+)", attrs, re.IGNORECASE)
+            inspect(asset_id.group(1) if asset_id else "", src.group(1) if src else "")
+    return duplicates
+
+
+def _has_explicit_undersized_touch_target(html_content: str) -> bool:
+    """Flag explicit fixed dimensions below 44px on interactive controls."""
+    if not _BS4_AVAILABLE:
+        return bool(re.search(r"<button\b[^>]*class=[\"'][^\"']*\b(?:h-[1-9]|size-[1-9])\b", html_content, re.IGNORECASE))
+    soup = _BS4(html_content, "html.parser")
+    for element in soup.select("button, input, select, textarea, [role='button']"):
+        classes = element.get("class", [])
+        if any(re.match(r"min-[hw]-\[(?:4[4-9]|[5-9]\d|1\d\d)px\]", token) for token in classes):
+            continue
+        fixed_sizes = []
+        for token in classes:
+            match = re.match(r"(?:h|w|size)-([1-9]\d?)$", token)
+            if match:
+                fixed_sizes.append(int(match.group(1)) * 4)
+            match_px = re.match(r"(?:h|w|size)-\[(\d+)px\]$", token)
+            if match_px:
+                fixed_sizes.append(int(match_px.group(1)))
+        if fixed_sizes and min(fixed_sizes) < RECOMMENDED_TOUCH_PX:
+            return True
+    return False
+
 ROOT_DIR = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT_DIR / "data"
 
@@ -291,6 +395,62 @@ class DesignCritic:
                 "suggested_patch": "Add error container with retry button."
             })
 
+        # Execute configured anti-patterns instead of treating anti-patterns.json as passive documentation.
+        rules_by_id = {str(rule.get("id")): rule for rule in self.anti_patterns}
+        repeated_card_count = _count_repetitive_card_groups(html_content)
+        duplicate_image_count = _count_duplicate_image_assets(html_content)
+        tiny_touch_target = _has_explicit_undersized_touch_target(html_content)
+        anti_pattern_checks = [
+            ("raw_emojis", bool(emoji_pattern.search(clean_text)), "raw_emoji_detected",
+             "Raw Unicode emoji used as interface iconography.",
+             "Replace with a semantic SVG icon."),
+            ("generic_ai_purple_gradient",
+             bool(re.search(r"from-purple-600|from-indigo-500|to-indigo-600", html_content)),
+             "cliche_ai_gradient",
+             "Generic purple/indigo AI gradient detected without brand rationale.",
+             "Use the selected brand palette and surface tokens."),
+            ("homogeneous_card_fatigue", repeated_card_count >= 4,
+             "homogeneous_card_fatigue",
+             f"Found {repeated_card_count} visually identical sibling card surfaces without structural cadence.",
+             "Recompose as an unboxed Editorial Index List, Full-Bleed sequence, or Asymmetric Split. Do not mechanically replace with Bento cards."),
+            ("excessive_gpu_blur", len(blur_matches) > 2,
+             "excessive_compositing_blur",
+             f"Found {len(blur_matches)} blur layers; configured budget is {MAX_BLUR_SURFACES}.",
+             "Reduce only excessive blur layers; preserve the selected composition."),
+            ("tiny_touch_targets", tiny_touch_target,
+             "substandard_touch_target",
+             "An interactive control declares a fixed touch dimension below the recommended 44px.",
+             "Increase the hit area to at least 44px without changing surrounding layout."),
+            ("missing_focus_rings",
+             bool(re.search(r"outline\s*:\s*(?:none|0)(?:\s*;|\s*})", html_content, re.IGNORECASE))
+             and "focus-visible" not in html_content,
+             "missing_focus_rings",
+             "Interactive controls lack a visible keyboard focus treatment.",
+             "Add a high-contrast :focus-visible outline."),
+            ("repeated_media_assets", duplicate_image_count > 0,
+             "repeated_media_assets",
+             f"Detected {duplicate_image_count} repeated image asset identity/URL occurrence(s).",
+             "Allocate unique media assets per visual role or omit the unavailable slot; do not disguise reuse with CSS filters or crop changes."),
+        ]
+        existing_types = {str(item.get("type")) for item in defects_ranked}
+        for rule_id, matched, defect_type, message, remedy in anti_pattern_checks:
+            if not matched or defect_type in existing_types:
+                continue
+            rule = rules_by_id.get(rule_id, {})
+            severity = str(rule.get("severity", "medium"))
+            defects_ranked.append({
+                "severity": severity,
+                "type": defect_type,
+                "message": message,
+                "suggested_patch": rule.get("remedy") or remedy,
+            })
+            if severity == "critical" and rule_id in {"tiny_touch_targets", "missing_focus_rings"}:
+                hard_gate_failures.append({
+                    "gate": rule_id,
+                    "message": message,
+                    "evidence": "Configured anti-pattern policy: " + rule_id,
+                })
+
         # 10. Mathematical WCAG Contrast Evaluation
         canvas_match = re.search(r"--canvas(?:-bg)?\s*:\s*([^;]+);", html_content)
         text_match = re.search(r"--text-primary\s*:\s*([^;]+);", html_content)
@@ -311,11 +471,25 @@ class DesignCritic:
         # Scorecard computation — all values derived from measurable HTML signals, no hardcoded constants.
         # Touch target policy: HARD_MIN_TOUCH_PX = 24px (WCAG 2.2 AA), RECOMMENDED_TOUCH_PX = 44px (mobile HIG)
         
-        # Visual Hierarchy: evidence — heading hierarchy, card layout density, and asymmetric grid rhythm
+        # Visual hierarchy is based on semantic headings, display scale and composition.
+        # Card count, padding, borders and corner-radius tokens are not hierarchy evidence.
         heading_tags = len(re.findall(r"<h[1-3][^>]*>", html_content, re.IGNORECASE))
-        has_asymmetric_grid = "md:col-span-2" in html_content or "col-span-2" in html_content or "row-span-2" in html_content or "lg:col-span-7" in html_content
-        card_count = len(re.findall(r"rounded-[23]?xl|p-[468]", html_content))
-        visual_hierarchy = min(15, 5 + min(4, heading_tags) + (3 if has_asymmetric_grid else 0) + min(3, card_count // 3))
+        has_composition_signal = bool(re.search(
+            r'data-composition=["\'](?:editorial-index-list|full-bleed|asymmetric-split|dense_telemetry_hud|editorial_asymmetric_spread|conversion_stepper_funnel|creative_canvas_showcase|split_laboratory_studio|classic_structured_saas|editorial|immersive|magazine|asymmetric)[^"\']*["\']|'
+            r'vibe-(?:full-bleed|editorial-index|asymmetric-split)|'
+            r'(?:grid-cols-12|col-span-7|col-span-8|row-span-2)',
+            html_content,
+            re.IGNORECASE
+        ))
+        has_display_scale = bool(re.search(
+            r'text-(?:3xl|4xl|5xl|6xl|7xl|8xl)|font-size\s*:\s*(?:clamp|min|max)\s*\(',
+            html_content,
+            re.IGNORECASE
+        ))
+        visual_hierarchy = min(
+            15,
+            5 + min(4, heading_tags * 1.25) + (2 if has_display_scale else 0) + (3 if has_composition_signal else 0)
+        )
 
         # Anti-Slop Distinctiveness: evidence — penalize clichéd purple/indigo gradients and sparkle icon tropes
         sparkle_count = len(re.findall(r"sparkle|lucide-sparkle|✨", html_content, re.IGNORECASE))
@@ -338,7 +512,11 @@ class DesignCritic:
                 "message": f"Excessive AI sparkle icons ({sparkle_count}) detected. Replace with domain-specific conceptual iconography.",
                 "suggested_patch": "Use purposeful domain vector icons instead of repetitive sparkles."
             })
-        anti_slop_distinctiveness = max(4, anti_slop_distinctiveness)
+        if repeated_card_count >= 4:
+            anti_slop_distinctiveness -= min(7, 2 + (repeated_card_count - 4))
+        if duplicate_image_count:
+            anti_slop_distinctiveness -= min(7, duplicate_image_count * 2)
+        anti_slop_distinctiveness = max(0, anti_slop_distinctiveness)
 
         # Domain Fit: evidence — domain-specific semantic calibration and signature widget presence
         css_var_count = len(re.findall(r"var\(--", html_content))
@@ -354,7 +532,7 @@ class DesignCritic:
             usability -= 4
         if broken_anchors:
             usability -= 4
-        usability = max(2, usability)
+        usability = max(0, usability)
 
         # Typography: evidence — character-rich font-family declarations beyond generic Inter
         has_font_family = bool(re.search(r"font-family\s*:", html_content) or "display-font" in html_content)
@@ -393,7 +571,7 @@ class DesignCritic:
             "usability": usability,
             "typography": typography,
             "responsive": responsive,
-            "state_completeness": max(2, state_completeness_score),
+            "state_completeness": max(0, state_completeness_score),
             "brand_coherence": brand_coherence,
             "performance_budget": perf_budget
         }

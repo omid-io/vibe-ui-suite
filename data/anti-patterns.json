@@ -16,14 +16,14 @@
     {
       "id": "homogeneous_card_fatigue",
       "severity": "high",
-      "rule": "Do not render 4+ identical grid cards with uniform height and iconography without visual cadence.",
-      "remedy": "Employ asymmetric bento layout, feature highlighting, or varying card densities."
+      "rule": "Do not render 4+ visually identical sibling card surfaces without meaningful variation or a domain-appropriate reason.",
+      "remedy": "Recompose as an unboxed Editorial Index List, Full-Bleed sequence, Asymmetric Split, or vary real content hierarchy. Do not mechanically replace repeated cards with Bento cards."
     },
     {
       "id": "excessive_gpu_blur",
       "severity": "high",
-      "rule": "Do not stack more than 2 backdrop-filter: blur() layers in the DOM.",
-      "remedy": "Limit to maximum 1-2 calibrated blur layers to prevent mobile GPU frame drops."
+      "rule": "Do not stack more than 2 backdrop-filter blur layers in the DOM.",
+      "remedy": "Reduce layered blur to at most 2 layers; preserve the chosen composition."
     },
     {
       "id": "tiny_touch_targets",
@@ -36,6 +36,12 @@
       "severity": "critical",
       "rule": "Never remove focus outlines (outline: none) without providing an accessible focus-visible alternative.",
       "remedy": "Style :focus-visible with prominent high-contrast offset rings."
+    },
+    {
+      "id": "repeated_media_assets",
+      "severity": "high",
+      "rule": "Do not reuse the same image asset identity or canonical URL for multiple visual roles unless reuse is explicitly marked intentional.",
+      "remedy": "Allocate unique verified assets per role; omit an unavailable slot rather than reusing the hero image with a different crop, filter, or CSS treatment."
     }
   ]
 }

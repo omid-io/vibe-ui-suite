@@ -15,7 +15,7 @@ class AssetDirector:
     proper object-fit, responsive aspect ratios, and domain-appropriate photography for all 24 canonical domains.
     """
 
-    # Canonical 24-domain media specifications with curated high-resolution Unsplash photography
+    # Domain media specifications with curated high-resolution Unsplash photography
     DOMAIN_MEDIA_SPECS: Dict[str, Dict[str, Any]] = {
         "beauty_clinical_wellness": {
             "aspect_ratio": "aspect-[4/5] sm:aspect-[3/4]",
@@ -178,6 +178,13 @@ class AssetDirector:
             "caption": "Continuous Behavioral Anomaly Detection & Zero-Trust Shield",
             "unsplash_url": "https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=1200&q=80"
         },
+        "beauty_salon_studio": {
+            "aspect_ratio": "aspect-[4/5] sm:aspect-[3/4]",
+            "role": "beauty_atelier",
+            "overlay_style": "editorial_soft_studio",
+            "caption": "Beauty studio editorial media slot",
+            "unsplash_url": None
+        },
         "general_modern_saas": {
             "aspect_ratio": "aspect-[16/9] sm:aspect-[16/10]",
             "role": "workflow_orchestration",
@@ -189,6 +196,7 @@ class AssetDirector:
 
     # Legacy / Alternative Domain Aliases
     DOMAIN_ALIASES: Dict[str, str] = {
+        "beauty_salon": "beauty_salon_studio",
         "ecommerce_luxury_retail": "ecommerce_luxury_fashion",
         "real_estate_proptech": "real_estate_architecture",
         "automotive_mobility": "automotive_ev_mobility",
@@ -213,6 +221,92 @@ class AssetDirector:
         spec["card_webp"] = f"assets/curated_webp/{canonical_id}_card.webp"
         return spec
 
+    @staticmethod
+    def _media_identity(asset: Dict[str, Any]) -> tuple[str, str]:
+        asset_id = str(asset.get("asset_id") or asset.get("photo_id") or "").strip().lower()
+        url = str(asset.get("url") or asset.get("src") or "").strip()
+        url_identity = url.split("?", 1)[0].split("#", 1)[0].rstrip("/").lower()
+        return asset_id, url_identity
+
+    def build_media_plan(
+        self,
+        domain_id: str,
+        media_manifest: Optional[Dict[str, Any]] = None
+    ) -> Dict[str, Any]:
+        """Allocate unique media assets by visual role and reject duplicate identities."""
+        spec = self.get_media_spec(domain_id)
+        supplied = media_manifest or {}
+        slots_input = supplied.get("slots", supplied)
+        if not isinstance(slots_input, dict):
+            slots_input = {}
+        slots: Dict[str, Any] = {
+            "hero": None, "services": [], "portfolio": [], "team": [],
+            "before": None, "after": None
+        }
+        seen_ids, seen_urls = set(), set()
+        rejected_duplicates = []
+        unique_count = 0
+
+        def accept(role: str, value: Any) -> Optional[Dict[str, Any]]:
+            nonlocal unique_count
+            if not value:
+                return None
+            candidate = {"url": value} if isinstance(value, str) else dict(value) if isinstance(value, dict) else None
+            if not candidate:
+                return None
+            url = str(candidate.get("url") or candidate.get("src") or "").strip()
+            asset_id = str(candidate.get("asset_id") or candidate.get("photo_id") or "").strip()
+            if not url and not asset_id:
+                return None
+            identity_id, identity_url = self._media_identity(candidate)
+            if (identity_id and identity_id in seen_ids) or (identity_url and identity_url in seen_urls):
+                rejected_duplicates.append({"role": role, "asset_id": asset_id or None, "url": url or None})
+                return None
+            if identity_id:
+                seen_ids.add(identity_id)
+            if identity_url:
+                seen_urls.add(identity_url)
+            unique_count += 1
+            return {
+                "asset_id": asset_id or None,
+                "url": url or None,
+                "alt": str(candidate.get("alt") or ""),
+                "role": role,
+            }
+
+        hero_input = slots_input.get("hero")
+        if hero_input is None:
+            hero_input = {
+                "asset_id": spec.get("photo_id"),
+                "url": spec.get("unsplash_url"),
+                "alt": spec.get("alt") or spec.get("caption", ""),
+            } if spec.get("unsplash_url") else None
+        slots["hero"] = accept("hero", hero_input)
+
+        for role in ("services", "portfolio", "team"):
+            candidates = slots_input.get(role, []) or []
+            if not isinstance(candidates, list):
+                candidates = [candidates]
+            for candidate in candidates:
+                accepted = accept(role, candidate)
+                if accepted:
+                    slots[role].append(accepted)
+
+        pair = slots_input.get("before_after") or {}
+        if isinstance(pair, dict):
+            before = accept("before", pair.get("before"))
+            after = accept("after", pair.get("after"))
+            # A Before/After comparison exists only when two distinct assets are supplied.
+            if before and after:
+                slots["before"], slots["after"] = before, after
+
+        return {
+            "domain": domain_id,
+            "slots": slots,
+            "rejected_duplicates": rejected_duplicates,
+            "unique_asset_count": unique_count,
+        }
+
     def get_webp_path(self, domain_id: str, slot: str = "hero") -> str:
         """Returns relative path to local curated WebP asset."""
         canonical_id = self.DOMAIN_ALIASES.get(domain_id, domain_id)
@@ -224,20 +318,31 @@ class AssetDirector:
         self,
         domain_id: str,
         style_name: str = "clean_stripe",
-        is_rtl: bool = False
+        is_rtl: bool = False,
+        media_plan: Optional[Dict[str, Any]] = None,
+        slot: str = "hero"
     ) -> str:
-        """
-        Generates an accessible, responsive media container with transparent synthetic demarcation,
-        aspect ratio constraints, curated local WebP photography with CDN fallback, and editorial caption.
-        """
+        """Generate an accessible media frame from a unique, role-assigned asset."""
         spec = self.get_media_spec(domain_id)
         aspect = spec["aspect_ratio"]
-        caption = spec["caption"]
-        unsplash_url = spec.get("unsplash_url", self.DEFAULT_MEDIA_SPEC["unsplash_url"])
-        hero_webp = spec.get("hero_webp", f"assets/curated_webp/{spec.get('canonical_id', 'general_modern_saas')}_hero.webp")
+        caption = spec.get("caption", "Curated visual identity")
+        plan = media_plan or self.build_media_plan(domain_id)
+        asset = (plan.get("slots") or {}).get(slot)
+        if isinstance(asset, list):
+            asset = asset[0] if asset else None
+        image_url = asset.get("url") if isinstance(asset, dict) else None
+        image_alt = (asset.get("alt") or caption) if isinstance(asset, dict) else caption
+        asset_id = (asset.get("asset_id") or "") if isinstance(asset, dict) else ""
+        curated_url = str(spec.get("unsplash_url") or "").split("?", 1)[0].rstrip("/")
+        selected_url = str(image_url or "").split("?", 1)[0].rstrip("/")
+        is_curated_asset = bool(selected_url and curated_url and selected_url == curated_url)
+        hero_webp = spec.get("hero_webp") if is_curated_asset else None
+        loading = "eager" if slot == "hero" else "lazy"
+        fetch_priority = ' fetchPriority="high"' if slot == "hero" else ""
 
-        # Style-tailored border and surface
-        if style_name == "neobrutalism":
+        if style_name == "full_bleed":
+            border_cls = "border-0 rounded-none shadow-none"
+        elif style_name == "neobrutalism":
             border_cls = "border-2 border-black shadow-[4px_4px_0px_#000000] rounded-none"
         elif style_name == "quiet_luxury":
             border_cls = "border border-stone-200/60 dark:border-stone-800/60 rounded-2xl shadow-sm"
@@ -246,30 +351,34 @@ class AssetDirector:
         else:
             border_cls = "border border-zinc-200/80 dark:border-zinc-800/80 rounded-2xl shadow-sm"
 
-        return f'''
-        <div className="relative overflow-hidden bg-zinc-950 {aspect} {border_cls} flex flex-col justify-between p-4 group select-none" data-origin="synthetic_demo">
-          <picture className="absolute inset-0 w-full h-full">
-            <source srcSet="{hero_webp}" type="image/webp" />
-            <img
-              src="{unsplash_url}"
-              alt="{caption}"
-              loading="lazy"
-              decoding="async"
-              className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105 opacity-80"
-            />
-          </picture>
-          <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-black/20 pointer-events-none" />
+        image_markup = ""
+        if image_url:
+            picture_source = f'<source srcSet="{hero_webp}" type="image/webp" />' if hero_webp else ""
+            image_markup = (
+                f'<picture className="absolute inset-0 w-full h-full">{picture_source}'
+                f'<img src="{image_url}" data-asset-id="{asset_id}" alt="{image_alt}" '
+                f'loading="{loading}"{fetch_priority} decoding="async" '
+                f'className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105 opacity-80" />'
+                f'</picture>'
+            )
+        else:
+            image_markup = (
+                '<div className="absolute inset-0 flex items-center justify-center '
+                'bg-gradient-to-br from-stone-100 to-stone-200 dark:from-stone-900 dark:to-stone-800">'
+                '<span className="text-xs tracking-wide text-stone-500">Visual asset not supplied</span></div>'
+            )
 
+        return f'''
+        <div className="relative overflow-hidden bg-zinc-950 {aspect} {border_cls} flex flex-col justify-between {"p-0" if style_name == "full_bleed" else "p-4"} group select-none {"h-full w-full" if style_name == "full_bleed" else ""} data-origin="synthetic_demo" data-media-slot="{slot}">
+          {image_markup}
+          <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-black/20 pointer-events-none" />
           <div className="flex items-center justify-between text-[11px] font-mono text-zinc-300 z-10">
-            <span className="px-2 py-0.5 rounded bg-black/60 dark:bg-white/10 backdrop-blur-md border border-white/20 text-white font-bold">
-              <bdi>{spec["role"].upper()}</bdi>
-            </span>
+            <span className="px-2 py-0.5 rounded bg-black/60 dark:bg-white/10 backdrop-blur-md border border-white/20 text-white font-bold"><bdi>{spec["role"].upper()}</bdi></span>
             <span className="inline-flex items-center gap-1.5 text-zinc-300 font-mono text-[10px] bg-black/50 px-2 py-0.5 rounded backdrop-blur-sm border border-white/10">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
               <bdi>SYNTHETIC MEDIA SLOT — AWAITING SOURCE ASSET</bdi>
             </span>
           </div>
-
           <div className="z-10 -mx-4 -mb-4 p-4 text-white">
             <p className="text-xs font-semibold text-white/95 leading-snug drop-shadow-sm"><bdi>{caption}</bdi></p>
           </div>

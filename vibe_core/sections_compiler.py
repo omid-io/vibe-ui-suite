@@ -6,62 +6,234 @@ Evolves Vibe UI from a single monolithic template into an authentic, multi-arche
 layout synthesizer with 6 distinct architectural paradigms mapped across all 24 domains.
 """
 
-from typing import Dict, List, Any
+from typing import Dict, List, Any, Optional
+from html import escape
 
 
-def get_domain_nav_links(domain_id: str, blueprint: Dict[str, Any]) -> List[Dict[str, str]]:
-    """Returns domain-calibrated navigation links with guaranteed existing section IDs."""
-    if domain_id == "devops_cloud_terminal":
-        return [
-            {"href": "#cluster", "label": "Cluster Health"},
-            {"href": "#latency", "label": "P95/P99 Latency"},
-            {"href": "#services", "label": "Services Mesh"},
-            {"href": "#logs", "label": "Live Terminal"}
-        ]
-    elif domain_id in ["beauty_clinical_wellness", "healthcare_clinical_dental", "health_medical_clinic", "healthcare_hospital_medical"]:
-        return [
-            {"href": "#services", "label": "Treatments & Pricing"},
-            {"href": "#portfolio", "label": "Clinical Results"},
-            {"href": "#doctors", "label": "Specialists"},
-            {"href": "#booking", "label": "Book Appointment"}
-        ]
 
+
+SUPPORTED_COMPOSITION_PRIMITIVES = {"editorial_index_list", "full_bleed", "asymmetric_split"}
+
+
+def normalize_composition_archetype(value: str) -> str:
+    """Normalize supported composition aliases without overriding valid decisions."""
+    key = str(value or "").strip().lower().replace("-", "_").replace(" ", "_")
+    aliases = {
+        "editorial_index": "editorial_index_list",
+        "editorial_single_col": "editorial_index_list",
+        "editorial_list": "editorial_index_list",
+        "asymmetric_bento": "asymmetric_split",
+        "standard_columns": "classic_structured_saas",
+        "dense_hud_grid": "dense_telemetry_hud",
+        "unboxed_editorial_list": "editorial_index_list",
+        "immersive_full_bleed": "full_bleed",
+        "fullbleed": "full_bleed",
+        "asymmetric_editorial_split": "asymmetric_split",
+        "asymmetric_focal_hero": "asymmetric_split",
+        "split_editorial": "asymmetric_split",
+    }
+    return aliases.get(key, key)
+
+
+def _composition_items(blueprint: Dict[str, Any], mock_data: Dict[str, Any]) -> List[Dict[str, str]]:
+    for source in (mock_data, blueprint):
+        for key in ("services", "features", "capabilities", "highlights", "sections"):
+            values = source.get(key)
+            if isinstance(values, list) and values:
+                result = []
+                for item in values[:8]:
+                    if isinstance(item, str):
+                        result.append({"title": item, "description": ""})
+                    elif isinstance(item, dict):
+                        title = item.get("title") or item.get("name") or item.get("label")
+                        if title:
+                            result.append({"title": str(title), "description": str(item.get("description") or item.get("summary") or "")})
+                if result:
+                    return result
+    flow = blueprint.get("section_flow", [])
+    if isinstance(flow, list) and flow:
+        result = []
+        for item in flow[:8]:
+            title = (item.get("name") or item.get("id") or "") if isinstance(item, dict) else str(item)
+            if title:
+                result.append({"title": str(title), "description": ""})
+        if result:
+            return result
+    return [
+        {"title": "Explore the experience", "description": ""},
+        {"title": "Discover the details", "description": ""},
+        {"title": "Start a conversation", "description": ""},
+    ]
+
+
+def _compile_editorial_index_list(domain_id: str, blueprint: Dict[str, Any], mock_data: Dict[str, Any], is_rtl: bool) -> str:
+    rows = []
+    for index, item in enumerate(_composition_items(blueprint, mock_data), 1):
+        description = ""
+        if item["description"]:
+            description = f'<p class="mt-2 text-sm leading-relaxed text-[var(--text-muted)]">{escape(item["description"])}</p>'
+        rows.append(
+            f'<li class="grid grid-cols-[3.5rem_minmax(0,1fr)] gap-4 py-5 border-b border-[var(--border-subtle)]">'
+            f'<span class="font-mono text-sm text-[var(--accent)] tabular-nums">{index:02d}</span>'
+            f'<div class="min-w-0"><h3 class="text-xl sm:text-2xl font-semibold tracking-tight">{escape(item["title"])}</h3>{description}</div></li>'
+        )
+    title = mock_data.get("section_title") or ("خدمات و تجربه‌ها" if is_rtl else "Explore the experience")
+    return (
+        f'<section id="services" data-composition="editorial-index-list" aria-labelledby="editorial-index-title" class="vibe-editorial-index mt-16">'
+        f'<div class="grid grid-cols-1 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] gap-8 lg:gap-16">'
+        f'<header class="max-w-xl"><p class="text-xs uppercase tracking-[0.18em] text-[var(--accent)]">01 / {"فهرست" if is_rtl else "INDEX"}</p>'
+        f'<h2 id="editorial-index-title" class="mt-4 text-3xl sm:text-5xl font-semibold tracking-tight">{escape(str(title))}</h2></header>'
+        f'<ol class="min-w-0">{"".join(rows)}</ol></div></section>'
+    )
+
+
+def _compile_full_bleed(domain_id: str, blueprint: Dict[str, Any], mock_data: Dict[str, Any], media_plan: Optional[Dict[str, Any]], is_rtl: bool) -> str:
+    title = mock_data.get("headline") or ("تجربه‌ای با امضای متفاوت" if is_rtl else "An experience with a point of view")
+    subtitle = mock_data.get("subheadline") or ("با جزئیاتی که برای شما معنا دارند." if is_rtl else "A distinctive experience shaped around what matters to you.")
+    slots = (media_plan or {}).get("slots") or {}
+    portfolio = slots.get("portfolio") or []
+    hero = portfolio[0] if portfolio else (slots.get("hero") or {})
+    image = ""
+    if isinstance(hero, dict) and hero.get("url"):
+        image = f'<img src="{escape(str(hero["url"]))}" data-asset-id="{escape(str(hero.get("asset_id") or ""))}" alt="{escape(str(hero.get("alt") or ""))}" loading="lazy" decoding="async" class="absolute inset-0 h-full w-full object-cover" />'
+    return (
+        f'<section id="experience" data-composition="full-bleed" class="vibe-full-bleed relative isolate -mx-4 sm:-mx-6 lg:-mx-8 mt-16 overflow-hidden">'
+        f'<div class="relative min-h-[26rem] sm:min-h-[34rem] flex items-end px-6 py-10 sm:px-12 sm:py-16 bg-[var(--surface-bg)]">'
+        f'{image}<div class="absolute inset-0 z-0 bg-gradient-to-t from-black/75 via-black/25 to-transparent" aria-hidden="true"></div>'
+        f'<div class="relative z-10 max-w-3xl text-[var(--text-primary)]">'
+        f'<p class="text-xs uppercase tracking-[0.2em]">{escape(domain_id.replace("_", " "))}</p>'
+        f'<h2 class="mt-5 text-4xl sm:text-6xl lg:text-7xl font-semibold leading-[0.98] tracking-tight">{escape(str(title))}</h2>'
+        f'<p class="mt-5 max-w-xl text-base sm:text-lg leading-relaxed text-[var(--text-muted)]">{escape(str(subtitle))}</p>'
+        f'</div></div></section>'
+    )
+
+
+def _compile_asymmetric_split(domain_id: str, blueprint: Dict[str, Any], mock_data: Dict[str, Any], media_plan: Optional[Dict[str, Any]], is_rtl: bool) -> str:
+    title = mock_data.get("section_title") or mock_data.get("headline") or ("نگاهی نزدیک‌تر" if is_rtl else "A closer look")
+    subtitle = mock_data.get("subheadline") or ("ساختاری روشن، با جزئیاتی هدفمند." if is_rtl else "A deliberate composition with room for the details that matter.")
+    slots = (media_plan or {}).get("slots") or {}
+    portfolio = slots.get("portfolio") or []
+    hero = portfolio[0] if portfolio else (slots.get("hero") or {})
+    media = ""
+    if isinstance(hero, dict) and hero.get("url"):
+        media = f'<img src="{escape(str(hero["url"]))}" data-asset-id="{escape(str(hero.get("asset_id") or ""))}" alt="{escape(str(hero.get("alt") or ""))}" loading="lazy" decoding="async" class="h-full min-h-[18rem] w-full object-cover" />'
+    else:
+        media = '<div class="min-h-[18rem] h-full flex items-end p-6 bg-[var(--surface-bg)]"><span class="text-sm text-[var(--text-muted)]">Distinct media can be added when a verified asset is available.</span></div>'
+    return (
+        f'<section id="approach" data-composition="asymmetric-split" class="vibe-asymmetric-split mt-16 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">'
+        f'<div class="lg:col-span-7 min-w-0 overflow-hidden">{media}</div>'
+        f'<div class="lg:col-span-5 min-w-0 flex flex-col justify-center py-4">'
+        f'<p class="text-xs uppercase tracking-[0.18em] text-[var(--accent)]">02 / {"نگاه" if is_rtl else "POINT OF VIEW"}</p>'
+        f'<h2 class="mt-4 text-3xl sm:text-5xl font-semibold leading-tight tracking-tight">{escape(str(title))}</h2>'
+        f'<p class="mt-5 text-base leading-relaxed text-[var(--text-muted)]">{escape(str(subtitle))}</p>'
+        f'</div></section>'
+    )
+
+
+def _compile_beauty_salon_studio(blueprint: Dict[str, Any], mock_data: Dict[str, Any], is_rtl: bool) -> str:
+    configured = blueprint.get("services") or mock_data.get("services") or []
+    if not configured:
+        configured = (
+            ["مشاوره و انتخاب خدمات", "خدمات شاخص استودیو", "رزرو و هماهنگی"]
+            if is_rtl else
+            ["Consultation and service selection", "Signature studio services", "Booking and enquiries"]
+        )
+    rows = []
+    for index, item in enumerate(configured[:10], 1):
+        title = (item.get("title") or item.get("name") or "") if isinstance(item, dict) else str(item)
+        description = item.get("description", "") if isinstance(item, dict) else ""
+        detail = f'<p class="mt-2 text-sm text-[var(--text-muted)]">{escape(str(description))}</p>' if description else ""
+        rows.append(
+            f'<li class="grid grid-cols-[3rem_minmax(0,1fr)] gap-4 py-5 border-b border-[var(--border-subtle)]">'
+            f'<span class="font-mono text-sm text-[var(--accent)]">{index:02d}</span>'
+            f'<div><h3 class="text-xl sm:text-2xl font-medium">{escape(str(title))}</h3>{detail}</div></li>'
+        )
+    return (
+        f'<section id="services" data-domain-section="beauty-salon" data-composition="editorial-index-list" class="mt-16">'
+        f'<div class="grid grid-cols-1 lg:grid-cols-[0.7fr_1.3fr] gap-8 lg:gap-16">'
+        f'<header><p class="text-xs uppercase tracking-[0.18em] text-[var(--accent)]">THE ATELIER</p>'
+        f'<h2 class="mt-4 text-4xl sm:text-5xl font-semibold tracking-tight">{"خدمات استودیو" if is_rtl else "The studio menu"}</h2></header>'
+        f'<ol class="divide-y divide-[var(--border-subtle)]">{"".join(rows)}</ol></div>'
+        f'<section id="booking" class="mt-16 border-t border-[var(--border-subtle)] pt-8">'
+        f'<h2 class="text-2xl sm:text-3xl font-semibold">{"برای مشاوره و رزرو وقت هماهنگ کنید" if is_rtl else "Make time for your next appointment"}</h2>'
+        f'<p class="mt-3 text-sm text-[var(--text-muted)]">{"برای هماهنگی، راه ارتباطی مجموعه را دنبال کنید." if is_rtl else "Contact the studio to discuss services and availability."}</p>'
+        f'</section></section>'
+    )
+
+
+def get_domain_nav_links(
+    domain_id: str,
+    blueprint: Dict[str, Any],
+    composition_archetype: str = "",
+    is_rtl: bool = False
+) -> List[Dict[str, str]]:
+    """Return links for the selected composition before using domain defaults."""
     from vibe_core.generator import DOMAIN_MACRO_ARCHETYPES
-    arch = DOMAIN_MACRO_ARCHETYPES.get(domain_id, "classic_structured_saas")
+    composition = normalize_composition_archetype(composition_archetype)
+    domain_default = DOMAIN_MACRO_ARCHETYPES.get(domain_id, "classic_structured_saas")
+    use_domain_compiler = not composition or composition == domain_default
+
+    if use_domain_compiler and domain_id == "devops_cloud_terminal":
+        return [
+            {"href": "#cluster", "label": "سلامت کلاستر" if is_rtl else "Cluster Health"},
+            {"href": "#latency", "label": "تاخیر" if is_rtl else "Latency"},
+            {"href": "#services", "label": "سرویس‌ها" if is_rtl else "Services Mesh"},
+            {"href": "#logs", "label": "گزارش‌ها" if is_rtl else "Live Logs"},
+        ]
+    if use_domain_compiler and domain_id == "beauty_salon_studio":
+        return [
+            {"href": "#services", "label": "خدمات" if is_rtl else "Services"},
+            {"href": "#booking", "label": "رزرو" if is_rtl else "Booking"},
+        ]
+    if use_domain_compiler and domain_id in ["beauty_clinical_wellness", "healthcare_clinical_dental", "health_medical_clinic", "healthcare_hospital_medical"]:
+        return [
+            {"href": "#services", "label": "خدمات و درمان‌ها" if is_rtl else "Treatments"},
+            {"href": "#portfolio", "label": "نتایج" if is_rtl else "Clinical Results"},
+            {"href": "#doctors", "label": "متخصصان" if is_rtl else "Specialists"},
+            {"href": "#booking", "label": "نوبت" if is_rtl else "Book Appointment"},
+        ]
+
+    if composition == "editorial_index_list":
+        return [{"href": "#services", "label": "خدمات" if is_rtl else "Services"}]
+    if composition == "full_bleed":
+        return [{"href": "#experience", "label": "تجربه" if is_rtl else "Experience"}]
+    if composition == "asymmetric_split":
+        return [{"href": "#approach", "label": "رویکرد" if is_rtl else "Approach"}]
 
     archetype_defaults = {
         "dense_telemetry_hud": [
-            {"href": "#telemetry", "label": "Node Telemetry"},
-            {"href": "#metrics", "label": "Throughput & SLAs"},
-            {"href": "#terminal", "label": "Event Stream"}
+            {"href": "#telemetry", "label": "تله‌متری" if is_rtl else "Telemetry"},
+            {"href": "#metrics", "label": "شاخص‌ها" if is_rtl else "Metrics"},
+            {"href": "#terminal", "label": "جریان رویداد" if is_rtl else "Event Stream"},
         ],
         "editorial_asymmetric_spread": [
-            {"href": "#curated", "label": "Curated Portfolio"},
-            {"href": "#monograph", "label": "Editorial Thesis"},
-            {"href": "#inquire", "label": "Private Inquiries"}
+            {"href": "#curated", "label": "گزیده‌ها" if is_rtl else "Curated Portfolio"},
+            {"href": "#monograph", "label": "یادداشت" if is_rtl else "Editorial"},
+            {"href": "#inquire", "label": "ارتباط" if is_rtl else "Inquiries"},
         ],
         "conversion_stepper_funnel": [
-            {"href": "#pricing", "label": "Transparent Tiers"},
-            {"href": "#calculator", "label": "Rate Calculator"},
-            {"href": "#compliance", "label": "Institutional Trust"}
+            {"href": "#pricing", "label": "قیمت‌گذاری" if is_rtl else "Pricing"},
+            {"href": "#calculator", "label": "محاسبه‌گر" if is_rtl else "Calculator"},
+            {"href": "#compliance", "label": "اعتماد" if is_rtl else "Trust"},
         ],
         "creative_canvas_showcase": [
-            {"href": "#showcase", "label": "Featured Works"},
-            {"href": "#disciplines", "label": "Design Disciplines"},
-            {"href": "#contact", "label": "Start Project"}
+            {"href": "#showcase", "label": "نمونه‌کارها" if is_rtl else "Showcase"},
+            {"href": "#disciplines", "label": "حوزه‌ها" if is_rtl else "Disciplines"},
+            {"href": "#contact", "label": "تماس" if is_rtl else "Contact"},
         ],
         "split_laboratory_studio": [
-            {"href": "#laboratory", "label": "Interactive Lab"},
-            {"href": "#benchmarks", "label": "Performance Matrix"},
-            {"href": "#deploy", "label": "SDK Quickstart"}
+            {"href": "#laboratory", "label": "آزمایشگاه" if is_rtl else "Laboratory"},
+            {"href": "#benchmarks", "label": "معیارها" if is_rtl else "Benchmarks"},
+            {"href": "#deploy", "label": "استقرار" if is_rtl else "Deploy"},
         ],
         "classic_structured_saas": [
-            {"href": "#capabilities", "label": "Enterprise Features"},
-            {"href": "#solutions", "label": "Architecture"},
-            {"href": "#faq", "label": "FAQ & Support"}
-        ]
+            {"href": "#capabilities", "label": "قابلیت‌ها" if is_rtl else "Capabilities"},
+            {"href": "#solutions", "label": "راهکارها" if is_rtl else "Solutions"},
+            {"href": "#faq", "label": "پرسش‌ها" if is_rtl else "FAQ"},
+        ],
     }
-    return archetype_defaults.get(arch, archetype_defaults["classic_structured_saas"])
+    selected_archetype = composition or domain_default
+    return archetype_defaults.get(selected_archetype, archetype_defaults["classic_structured_saas"])
 
 
 def compile_domain_sections(
@@ -70,7 +242,9 @@ def compile_domain_sections(
     style_cfg: Dict[str, str],
     card_border: str,
     card_shadow: str,
-    is_rtl: bool = False
+    is_rtl: bool = False,
+    composition_archetype: str = "",
+    media_plan: Optional[Dict[str, Any]] = None
 ) -> str:
     """
     Synthesizes authentic, domain-specialized sections based on the 6 macro archetypes.
@@ -79,29 +253,55 @@ def compile_domain_sections(
     """
     mock_data = blueprint.get("mock_data", {})
     if isinstance(mock_data.get("en"), dict):
-        mock_data = mock_data.get("en", {})
+        mock_data = mock_data.get("fa" if is_rtl else "en", {})
 
-    # Specialized canonical implementations for primary domains
-    if domain_id == "devops_cloud_terminal":
+    # Keep decision-selected composition in control. A domain-specific compiler is
+    # only a fallback when the selected archetype matches that domain's canonical default.
+    from vibe_core.generator import DOMAIN_MACRO_ARCHETYPES
+    domain_default = DOMAIN_MACRO_ARCHETYPES.get(domain_id, "classic_structured_saas")
+    explicit_composition = normalize_composition_archetype(composition_archetype)
+    composition = explicit_composition or normalize_composition_archetype(
+        blueprint.get("composition_archetype")
+        or blueprint.get("layout", {}).get("grid_type", "")
+    )
+
+    if composition == "editorial_index_list":
+        return _compile_editorial_index_list(domain_id, blueprint, mock_data, is_rtl)
+    if composition == "full_bleed":
+        return _compile_full_bleed(domain_id, blueprint, mock_data, media_plan, is_rtl)
+    if composition == "asymmetric_split":
+        return _compile_asymmetric_split(domain_id, blueprint, mock_data, media_plan, is_rtl)
+
+    known_archetypes = {
+        "dense_telemetry_hud",
+        "editorial_asymmetric_spread",
+        "conversion_stepper_funnel",
+        "creative_canvas_showcase",
+        "split_laboratory_studio",
+        "classic_structured_saas",
+    }
+    selected_macro = composition if composition in known_archetypes else domain_default
+    is_overridden = selected_macro != domain_default
+
+    if domain_id == "beauty_salon_studio" and not is_overridden:
+        return _compile_beauty_salon_studio(blueprint, mock_data, is_rtl)
+    if domain_id == "devops_cloud_terminal" and not is_overridden:
         return _compile_devops_dedicated(domain_id, mock_data, style_cfg, card_border, card_shadow)
-    elif domain_id in ["beauty_clinical_wellness", "healthcare_clinical_dental", "health_medical_clinic", "healthcare_hospital_medical"]:
+    if domain_id in ["beauty_clinical_wellness", "healthcare_clinical_dental", "health_medical_clinic", "healthcare_hospital_medical"] and not is_overridden:
         return _compile_healthcare_dedicated(domain_id, mock_data, style_cfg, card_border, card_shadow, is_rtl)
 
-    from vibe_core.generator import DOMAIN_MACRO_ARCHETYPES
-    archetype = DOMAIN_MACRO_ARCHETYPES.get(domain_id, "classic_structured_saas")
-
-    if archetype == "dense_telemetry_hud":
+    if selected_macro == "dense_telemetry_hud":
         return _compile_dense_telemetry_hud(domain_id, mock_data, style_cfg, card_border, card_shadow)
-    elif archetype == "editorial_asymmetric_spread":
+    if selected_macro == "editorial_asymmetric_spread":
         return _compile_editorial_spread(domain_id, mock_data, style_cfg, card_border, card_shadow)
-    elif archetype == "conversion_stepper_funnel":
+    if selected_macro == "conversion_stepper_funnel":
         return _compile_conversion_funnel(domain_id, mock_data, style_cfg, card_border, card_shadow)
-    elif archetype == "creative_canvas_showcase":
+    if selected_macro == "creative_canvas_showcase":
         return _compile_creative_showcase(domain_id, mock_data, style_cfg, card_border, card_shadow)
-    elif archetype == "split_laboratory_studio":
+    if selected_macro == "split_laboratory_studio":
         return _compile_laboratory_studio(domain_id, mock_data, style_cfg, card_border, card_shadow)
-    else:
-        return _compile_structured_saas(domain_id, mock_data, style_cfg, card_border, card_shadow)
+    return _compile_structured_saas(domain_id, mock_data, style_cfg, card_border, card_shadow)
+
 
 
 # ----------------------------------------------------------------------
@@ -444,104 +644,58 @@ def _compile_editorial_spread(
     card_border: str,
     card_shadow: str
 ) -> str:
-    col_name = "Curated Architectural Portfolio" if "estate" in domain_id else "Seasonal Haute Couture & Rare Editions"
-
+    """Domain-neutral editorial spread driven by the selected domain's content."""
+    items = _composition_items({}, mock_data)
+    title = mock_data.get("section_title") or mock_data.get("headline") or "Selected highlights"
+    intro = mock_data.get("subheadline") or "A considered overview of the work, capabilities, and details that matter."
+    feature = items[0] if items else {"title": "Featured work", "description": intro}
+    supporting = items[1:5]
+    supporting_rows = []
+    for index, item in enumerate(supporting, 1):
+        description_html = (
+            f'<p class="mt-1 text-sm leading-relaxed text-[var(--text-muted)]">{escape(item["description"])}</p>'
+            if item["description"] else ""
+        )
+        supporting_rows.append(
+            f'<li class="grid grid-cols-[2.5rem_minmax(0,1fr)] gap-3 border-b border-[var(--border-subtle)] py-4">'
+            f'<span class="font-mono text-xs text-[var(--accent)]">{index:02d}</span>'
+            f'<div><h3 class="text-lg font-semibold">{escape(item["title"])}</h3>{description_html}</div></li>'
+        )
+    feature_title = mock_data.get("featured_title") or feature["title"]
+    feature_description = mock_data.get("featured_description") or feature["description"] or intro
+    secondary_title = mock_data.get("detail_title") or "More to explore"
+    secondary_description = mock_data.get("editorial_note") or intro
+    cta = mock_data.get("cta_primary") or "Start a conversation"
     return f"""
-    <!-- Archetype 2: Editorial Asymmetric Spread -> Curated Feature Exhibition -->
-    <section id="curated" class="mt-16 pt-10 border-t border-[var(--border-subtle)]" aria-labelledby="curated-heading">
-      <div class="max-w-3xl mb-12">
-        <span class="text-xs font-bold uppercase tracking-widest text-[var(--accent)] mb-3 block">Curated Edition // 2026</span>
-        <h2 id="curated-heading" class="text-3xl sm:text-4xl font-serif font-medium tracking-tight text-[var(--text-primary)] leading-tight">
-          {col_name}
-        </h2>
-        <p class="text-base text-[var(--text-muted)] mt-4 font-serif italic leading-relaxed">
-          Crafted with uncompromising discipline, rare materials, and geometric harmony for discerning patrons.
-        </p>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-stretch">
-        <div class="md:col-span-7 p-8 bg-[var(--surface-bg)] {card_border} rounded-[var(--radius-container)] {card_shadow} flex flex-col justify-between space-y-6">
-          <div class="space-y-4">
-            <span class="inline-flex px-3 py-1 rounded-full text-xs font-serif italic bg-[var(--accent)]/10 text-[var(--accent)]">Special Commission</span>
-            <h3 class="text-2xl font-serif font-bold text-[var(--text-primary)]">The Sovereign Collection</h3>
-            <p class="text-sm text-[var(--text-muted)] leading-relaxed font-sans">
-              Every detail is calibrated to enduring timelessness. Rigorous provenance, bespoke craftsmanship, and acoustic mastery.
-            </p>
+    <section id="curated" data-composition="editorial_asymmetric_spread" class="mt-16 pt-8" aria-labelledby="curated-heading">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-start">
+        <header class="lg:col-span-7 min-w-0">
+          <p class="text-xs uppercase tracking-[0.18em] text-[var(--accent)]">01 / EDITION</p>
+          <h2 id="curated-heading" class="mt-4 text-4xl sm:text-6xl font-semibold leading-tight tracking-tight">{escape(str(title))}</h2>
+          <p class="mt-5 max-w-2xl text-base leading-relaxed text-[var(--text-muted)]">{escape(str(intro))}</p>
+          <div class="mt-10 border-y border-[var(--border-subtle)] py-7">
+            <p class="text-xs uppercase tracking-[0.16em] text-[var(--accent)]">Featured</p>
+            <h3 class="mt-3 text-2xl sm:text-3xl font-semibold tracking-tight">{escape(str(feature_title))}</h3>
+            <p class="mt-3 max-w-xl text-sm leading-relaxed text-[var(--text-muted)]">{escape(str(feature_description))}</p>
           </div>
-          <div class="pt-6 border-t border-[var(--border-subtle)] flex items-center justify-between">
-            <div>
-              <div class="text-xs uppercase tracking-wider text-[var(--text-muted)]">Private Valuation</div>
-              <div class="text-2xl font-serif font-bold text-[var(--accent)]"><bdi>Available by Consultation</bdi></div>
-            </div>
-            <a href="#inquire" class="px-5 py-2.5 text-xs font-medium uppercase tracking-wider rounded-[var(--radius-button)] bg-[var(--accent)] text-[var(--vibe-on-primary,#fff)] min-h-[44px] inline-flex items-center transition-opacity hover:opacity-90">
-              Request Dossier
-            </a>
-          </div>
-        </div>
-
-        <div class="md:col-span-5 p-8 bg-[var(--surface-bg)] {card_border} rounded-[var(--radius-container)] {card_shadow} flex flex-col justify-between space-y-6">
-          <div class="space-y-3">
-            <span class="text-xs uppercase tracking-widest text-[var(--text-muted)]">Editorial Thesis</span>
-            <blockquote class="text-lg font-serif italic text-[var(--text-primary)] leading-relaxed border-s-2 border-[var(--accent)] ps-4 my-4">
-              "True luxury is quiet, absolute in execution, and void of superficial ornament."
-            </blockquote>
-            <p class="text-xs text-[var(--text-muted)]">— Curatorial Monograph, Vol. IX</p>
-          </div>
-          <div class="pt-4 border-t border-[var(--border-subtle)]">
-            <div class="text-xs font-semibold text-[var(--accent)] flex items-center gap-1.5">
-              <span class="size-1.5 rounded-full bg-[var(--accent)]"></span>
-              Verified Provenance & Certified Authenticity
-            </div>
-          </div>
+        </header>
+        <div class="lg:col-span-5 min-w-0 pt-3">
+          <p class="text-xs uppercase tracking-[0.16em] text-[var(--text-muted)]">INDEX / 02—05</p>
+          <ol class="mt-3">{"".join(supporting_rows)}</ol>
         </div>
       </div>
     </section>
-
-    <!-- Archetype 2: Monograph & Materials Exploration -->
-    <section id="monograph" class="mt-16 pt-10 border-t border-[var(--border-subtle)]" aria-labelledby="monograph-heading">
-      <div class="max-w-2xl mb-8">
-        <h2 id="monograph-heading" class="text-3xl font-serif font-bold text-[var(--text-primary)]">Material Monograph</h2>
-        <p class="text-sm text-[var(--text-muted)] mt-2 font-serif italic">Disciplined materiality sourced from heritage ateliers.</p>
-      </div>
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <div class="p-6 bg-[var(--surface-bg)] {card_border} rounded-[var(--radius-container)] {card_shadow} space-y-2">
-          <div class="text-xs font-serif uppercase tracking-widest text-[var(--accent)]">Element I</div>
-          <h3 class="text-lg font-serif font-bold">Honed Titanium</h3>
-          <p class="text-xs text-[var(--text-muted)] leading-relaxed">Aerospace-grade durability hand-brushed with microscopic satin finish.</p>
-        </div>
-        <div class="p-6 bg-[var(--surface-bg)] {card_border} rounded-[var(--radius-container)] {card_shadow} space-y-2">
-          <div class="text-xs font-serif uppercase tracking-widest text-[var(--accent)]">Element II</div>
-          <h3 class="text-lg font-serif font-bold">Italian Full-Grain</h3>
-          <p class="text-xs text-[var(--text-muted)] leading-relaxed">Vegetable-tanned leather conditioned with natural beeswax patina.</p>
-        </div>
-        <div class="p-6 bg-[var(--surface-bg)] {card_border} rounded-[var(--radius-container)] {card_shadow} space-y-2">
-          <div class="text-xs font-serif uppercase tracking-widest text-[var(--accent)]">Element III</div>
-          <h3 class="text-lg font-serif font-bold">Acoustic Crystal</h3>
-          <p class="text-xs text-[var(--text-muted)] leading-relaxed">Hand-blown borosilicate crystal engineered for zero harmonic distortion.</p>
-        </div>
-      </div>
+    <section id="monograph" data-composition="editorial-aside" class="mt-16 grid grid-cols-1 md:grid-cols-12 gap-6 border-t border-[var(--border-subtle)] pt-8">
+      <h2 class="md:col-span-4 text-2xl sm:text-3xl font-semibold">{escape(str(secondary_title))}</h2>
+      <p class="md:col-span-8 max-w-3xl text-base leading-relaxed text-[var(--text-muted)]">{escape(str(secondary_description))}</p>
     </section>
-
-    <!-- Archetype 2: Inquire Form Section -->
-    <section id="inquire" class="mt-16 pt-10 border-t border-[var(--border-subtle)]" aria-labelledby="inquire-heading">
-      <div class="max-w-xl mx-auto p-8 bg-[var(--surface-bg)] {card_border} rounded-[var(--radius-container)] {card_shadow} text-center space-y-6">
-        <h2 id="inquire-heading" class="text-2xl font-serif font-bold text-[var(--text-primary)]">Private Salon Consultation</h2>
-        <p class="text-xs text-[var(--text-muted)] font-serif italic">Appointments are reserved exclusively for private collectors and corporate acquisitions.</p>
-        <form class="space-y-4 text-start" onsubmit="event.preventDefault();">
-          <div>
-            <label for="curated-email" class="block text-xs font-medium text-[var(--text-muted)] mb-1">Direct Liaison Email</label>
-            <input type="email" id="curated-email" required placeholder="patron@private-family.com" class="w-full px-4 py-2.5 text-xs rounded-[var(--radius-button)] bg-[var(--canvas-bg)] border border-[var(--border-subtle)] focus:border-[var(--accent)] min-h-[44px] outline-none">
-          </div>
-          <button type="submit" class="w-full py-3 text-xs font-serif font-medium uppercase tracking-widest rounded-[var(--radius-button)] bg-[var(--accent)] text-[var(--vibe-on-primary,#fff)] min-h-[44px]">Request Confidential Dialogue</button>
-        </form>
-      </div>
+    <section id="inquire" class="mt-16 border-t border-[var(--border-subtle)] pt-8 flex flex-wrap items-center justify-between gap-6">
+      <h2 class="text-2xl sm:text-3xl font-semibold">{escape(str(cta))}</h2>
+      <a href="#contact" class="inline-flex min-h-[44px] items-center border-b border-current pb-1 text-sm font-semibold">Explore next</a>
     </section>
-"""
+    """
 
 
-# ----------------------------------------------------------------------
-# 3. CONVERSION STEPPER FUNNEL (Fintech, Travel, Medical, Mass E-Comm, Food)
-# ----------------------------------------------------------------------
 def _compile_conversion_funnel(
     domain_id: str,
     mock_data: Dict[str, Any],

@@ -17,7 +17,7 @@ import re
 from vibe_core.genome import DesignGenomeEngine
 from vibe_core.asset_director import AssetDirector
 from vibe_core.domain_widgets import render_domain_widget
-from vibe_core.sections_compiler import compile_domain_sections, get_domain_nav_links
+from vibe_core.sections_compiler import compile_domain_sections, get_domain_nav_links, normalize_composition_archetype
 
 # 6 Distinct Macro Layout Archetypes mapped to all 24 Canonical Domains (v3.9.0)
 DOMAIN_MACRO_ARCHETYPES: Dict[str, str] = {
@@ -49,6 +49,7 @@ DOMAIN_MACRO_ARCHETYPES: Dict[str, str] = {
     "ai_developer_platform": "split_laboratory_studio",
     "energy_greentech_sustainability": "split_laboratory_studio",
     "beauty_clinical_wellness": "split_laboratory_studio",
+    "beauty_salon_studio": "editorial_asymmetric_spread",
 
     # 6. classic_structured_saas
     "saas_b2b_enterprise": "classic_structured_saas",
@@ -58,7 +59,30 @@ DOMAIN_MACRO_ARCHETYPES: Dict[str, str] = {
     "general_modern_saas": "classic_structured_saas",
 }
 
-# Curated Domain Canonical Brands (en, fa) to eliminate raw user prompt leakage into brand names
+# Curated Domain Canonical Brands
+
+def _resolve_domain_for_prompt(domain_id: str, prompt: str) -> str:
+    """Separate salon/studio requests from clinical dermatology and medical care."""
+    domain = domain_id or "general_modern_saas"
+    normalized = str(prompt or "").casefold()
+    salon_terms = (
+        "beauty salon", "beauty studio", "salon studio", "nail studio", "lash studio", "brow studio",
+        "استودیو زیبایی",
+        "microblading studio", "سالن زیبایی", "سالن آرایش", "استودیو آرایش",
+        "کاشت ناخن", "اکستنشن مژه", "فیبروز", "میکروبلیدینگ", "شیدینگ لب", "لیفت مژه",
+    )
+    clinical_terms = (
+        "hospital", "medical clinic", "beauty clinic", "skin clinic", "dermatology clinic", "clinical trial",
+        "بیمارستان", "کلینیک پوست", "درمانگاه", "مرکز درمانی", "متخصص پوست",
+        "درمان", "لیزر درمانی",
+    )
+    salon_request = any(term in normalized for term in salon_terms)
+    clinical_request = any(term in normalized for term in clinical_terms)
+    if salon_request and not clinical_request:
+        return "beauty_salon_studio"
+    return domain
+
+ (en, fa) to eliminate raw user prompt leakage into brand names
 DOMAIN_CANONICAL_BRANDS: Dict[str, Dict[str, str]] = {
     "food_restaurant_cafe": {"en": "L'Artisan Bistro", "fa": "کافه رستوران نارنج"},
     "fintech_banking": {"en": "Aura Wealth", "fa": "مدیریت سرمایه آئورا"},
@@ -74,6 +98,7 @@ DOMAIN_CANONICAL_BRANDS: Dict[str, Dict[str, str]] = {
     "creative_portfolio_agency": {"en": "Vanguard Studio", "fa": "استودیو پیشرو"},
     "media_editorial_magazine": {"en": "The Chronos Review", "fa": "نشریه کرونوس"},
     "beauty_clinical_wellness": {"en": "Lumina Dermal Care", "fa": "کلینیک لومینا"},
+    "beauty_salon_studio": {"en": "Maison Atelier Beauty", "fa": "آتلیه زیبایی"},
     "travel_hospitality_tourism": {"en": "Wanderlust Retreats", "fa": "اقامتگاه‌های وندرلاست"},
     "legal_compliance_law": {"en": "Veritas Law Partners", "fa": "موسسه حقوقی وریتاس"},
     "gaming_entertainment_streaming": {"en": "Vortex Gaming", "fa": "ورتکس گیمینگ"},
@@ -294,7 +319,8 @@ class InterfaceGenerator:
         cta_secondary: str,
         sig_widget_name: str,
         domain_widget_code: str,
-        media_container_code: str
+        media_container_code: str,
+        composition_archetype: str = ""
     ) -> str:
         """
         Renders one of 6 distinct macro layout compositions based on domain archetype:
@@ -305,7 +331,47 @@ class InterfaceGenerator:
         5. split_laboratory_studio (AI Dev, Greentech, Clinical Wellness)
         6. classic_structured_saas (SaaS Enterprise, EdTech, Legal, NonProfit, General SaaS)
         """
-        archetype = DOMAIN_MACRO_ARCHETYPES.get(domain_id, "classic_structured_saas")
+        archetype = normalize_composition_archetype(
+            composition_archetype or DOMAIN_MACRO_ARCHETYPES.get(domain_id, "classic_structured_saas")
+        )
+
+        if archetype in {"editorial_index_list", "full_bleed", "asymmetric_split"}:
+            if archetype == "editorial_index_list":
+                return f"""<section data-composition="editorial-index-list" className="w-full space-y-10 pt-8">
+                  <header className="max-w-3xl space-y-5">
+                    <p className="text-xs uppercase tracking-[0.18em] text-[var(--accent)]">01 / EDITION</p>
+                    <h1 className="text-4xl sm:text-6xl lg:text-7xl font-semibold leading-[1.02] tracking-tight">{headline}</h1>
+                    <p className="max-w-2xl text-base sm:text-lg leading-relaxed text-zinc-500">{subheadline}</p>
+                  </header>
+                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+                    <div className="lg:col-span-7 min-w-0">{domain_widget_code}</div>
+                    <div className="lg:col-span-5 min-w-0">{media_container_code}</div>
+                  </div>
+                  <button type="button" className="inline-flex min-h-[44px] items-center border-b border-current pb-1 font-semibold" onClick={{() => onAction?.("primary")}}>{cta_primary}</button>
+                </section>"""
+            if archetype == "full_bleed":
+                return f"""<section data-composition="full-bleed" className="vibe-full-bleed -mx-4 sm:-mx-6 lg:-mx-8 space-y-8">
+                  <div className="relative min-h-[32rem] flex flex-col justify-end overflow-hidden bg-[var(--surface-bg)] px-6 py-10 sm:px-12 sm:py-16">
+                    <div className="absolute inset-0">{media_container_code}</div>
+                    <div className="relative z-10 max-w-3xl space-y-6">
+                      <p className="text-xs uppercase tracking-[0.2em]">{sig_widget_name}</p>
+                      <h1 className="text-4xl sm:text-6xl lg:text-7xl font-semibold leading-[0.98] tracking-tight">{headline}</h1>
+                      <p className="max-w-2xl text-base sm:text-lg leading-relaxed">{subheadline}</p>
+                      <button type="button" className="inline-flex min-h-[44px] items-center px-6 py-3 bg-[var(--accent)] text-white font-semibold" onClick={{() => onAction?.("primary")}}>{cta_primary}</button>
+                    </div>
+                  </div>
+                  <div className="px-4 sm:px-6 lg:px-8">{domain_widget_code}</div>
+                </section>"""
+            return f"""<section data-composition="asymmetric-split" className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center pt-8">
+              <div className="lg:col-span-7 min-w-0">{media_container_code}</div>
+              <div className="lg:col-span-5 min-w-0 space-y-6">
+                <p className="text-xs uppercase tracking-[0.18em] text-[var(--accent)]">{sig_widget_name}</p>
+                <h1 className="text-4xl sm:text-6xl font-semibold leading-tight tracking-tight">{headline}</h1>
+                <p className="text-base sm:text-lg leading-relaxed text-zinc-500">{subheadline}</p>
+                <button type="button" className="inline-flex min-h-[44px] items-center px-6 py-3 bg-[var(--accent)] text-white font-semibold" onClick={{() => onAction?.("primary")}}>{cta_primary}</button>
+                {domain_widget_code}
+              </div>
+            </section>"""
 
         billing_switch = f'''<div className="flex items-center gap-3 pt-2">
                 <span className="text-xs font-medium text-zinc-500">Monthly</span>
@@ -668,20 +734,37 @@ class InterfaceGenerator:
         else:
             decision_dict = {}
 
+        intent_obj = decision_dict.get("intent", {}) or {}
+        source_prompt = (
+            decision_dict.get("original_prompt")
+            or decision_dict.get("prompt")
+            or intent_obj.get("original_prompt")
+            or intent_obj.get("prompt")
+            or intent_obj.get("user_prompt")
+            or ""
+        )
         domain_id = (
             decision_dict.get("domain")
             or decision_dict.get("genome", {}).get("domain")
-            or decision_dict.get("intent", {}).get("product_domain", "general_modern_saas")
+            or intent_obj.get("product_domain", "general_modern_saas")
         )
-        blueprint = decision_dict.get("intent", {}).get("blueprint") or self.blueprints.get("domains", {}).get(domain_id, {})
+        domain_id = _resolve_domain_for_prompt(domain_id, source_prompt)
+        blueprint = intent_obj.get("blueprint") or self.blueprints.get("domains", {}).get(domain_id, {})
         sig_widget = blueprint.get("signature_widget", {})
         selected_style = (
             decision_dict.get("style")
             or decision_dict.get("selected_style")
             or decision_dict.get("genome", {}).get("style", "clean_stripe")
         )
-        theme_strategy = decision_dict.get("intent", {}).get("theme_strategy", "light")
-        intent_obj = decision_dict.get("intent", {})
+        theme_strategy = intent_obj.get("theme_strategy", "light")
+        composition_archetype = normalize_composition_archetype(
+            decision_dict.get("composition_archetype")
+            or decision_dict.get("genome", {}).get("composition_archetype")
+            or decision_dict.get("genome", {}).get("layout", {}).get("grid_type")
+            or intent_obj.get("composition_archetype", "")
+        )
+        media_manifest = decision_dict.get("media_manifest") or intent_obj.get("media_manifest") or blueprint.get("media_manifest")
+        media_plan = self.asset_director.build_media_plan(domain_id, media_manifest)
         intent_lang = intent_obj.get("language", "en")
         has_fa = (
             intent_lang == "fa"
@@ -698,11 +781,12 @@ class InterfaceGenerator:
         style_cfg = self._compile_style(selected_style, theme_strategy)
 
         mock_data_all = blueprint.get("mock_data", {})
-        mock_data_dict = mock_data_all.get("en", {}) if isinstance(mock_data_all.get("en"), dict) else mock_data_all
-        headline = mock_data_dict.get("headline", "Next-Generation Autonomous Intelligence")
-        subheadline = mock_data_dict.get("subheadline", "تجربه‌ای اصیل و منحصربه‌فرد با طراحی مدرن و کیفیتی متمایز." if is_rtl else "Engineered for uncompromising quality, modern elegance, and seamless customer experiences.")
-        cta_primary = mock_data_dict.get("cta_primary", "Get Started Now")
-        cta_secondary = mock_data_dict.get("cta_secondary", "Explore Interactive Demo")
+        mock_data_dict = mock_data_all.get("fa" if is_rtl else "en", {}) if isinstance(mock_data_all.get("en"), dict) else mock_data_all
+        salon_copy = domain_id == "beauty_salon_studio"
+        headline = mock_data_dict.get("headline") or ("زیبایی با امضای هنر" if is_rtl else "Beauty, with an artistic signature") if salon_copy else mock_data_dict.get("headline", "Next-Generation Autonomous Intelligence")
+        subheadline = mock_data_dict.get("subheadline") or ("استودیویی برای جزئیات، سلیقه و انتخاب آگاهانه." if is_rtl else "A considered studio experience shaped by craft, detail and personal style.") if salon_copy else mock_data_dict.get("subheadline", "تجربه‌ای اصیل و منحصربه‌فرد با طراحی مدرن و کیفیتی متمایز." if is_rtl else "Engineered for uncompromising quality, modern elegance, and seamless customer experiences.")
+        cta_primary = mock_data_dict.get("cta_primary") or ("مشاوره و رزرو" if is_rtl else "Consultation and booking") if salon_copy else mock_data_dict.get("cta_primary", "Get Started Now")
+        cta_secondary = mock_data_dict.get("cta_secondary") or ("مشاهده خدمات" if is_rtl else "Explore services") if salon_copy else mock_data_dict.get("cta_secondary", "Explore Interactive Demo")
         sig_widget_name = sig_widget.get("name", "Interactive Intelligence Hub")
 
         domain_metrics = mock_data_dict.get("metrics", [])
@@ -710,8 +794,13 @@ class InterfaceGenerator:
         metric2 = domain_metrics[1] if len(domain_metrics) > 1 else ({"label": "سرعت ارائه خدمات", "value": "کمتر از ۲ ساعت"} if is_rtl else {"label": "Response Velocity", "value": "< 2 Hours"})
         metric3 = domain_metrics[2] if len(domain_metrics) > 2 else ({"label": "امتیاز خدمات", "value": "۴.۹ از ۵"} if is_rtl else {"label": "Verified Experience", "value": "4.9 / 5"})
 
-        domain_widget_code = self._render_domain_widget(domain_id, is_rtl, style_cfg, blueprint)
-        media_container_code = self.asset_director.generate_media_container_jsx(domain_id, selected_style, is_rtl)
+        widget_blueprint = dict(blueprint)
+        widget_blueprint["_media_plan"] = media_plan
+        domain_widget_code = self._render_domain_widget(domain_id, is_rtl, style_cfg, widget_blueprint)
+        media_style = "full_bleed" if composition_archetype == "full_bleed" else selected_style
+        media_container_code = self.asset_director.generate_media_container_jsx(
+            domain_id, media_style, is_rtl, media_plan=media_plan, slot="hero"
+        )
 
         macro_panel_jsx = self._render_macro_panel(
             domain_id=domain_id,
@@ -723,7 +812,8 @@ class InterfaceGenerator:
             cta_secondary=cta_secondary,
             sig_widget_name=sig_widget_name,
             domain_widget_code=domain_widget_code,
-            media_container_code=media_container_code
+            media_container_code=media_container_code,
+            composition_archetype=composition_archetype
         )
 
         tsx = f'''"use client";
@@ -922,6 +1012,22 @@ export default {component_name};
             or decision_dict.get("selected_style")
             or genome.get("style", "clean_stripe")
         )
+        intent_obj = decision_dict.get("intent", {}) or {}
+        source_prompt = (
+            decision_dict.get("original_prompt")
+            or decision_dict.get("prompt")
+            or decision_dict.get("user_prompt")
+            or intent_obj.get("original_prompt")
+            or intent_obj.get("prompt")
+            or prompt_title
+        )
+        domain_id = _resolve_domain_for_prompt(domain_id, source_prompt)
+        composition_archetype = normalize_composition_archetype(
+            decision_dict.get("composition_archetype")
+            or genome.get("composition_archetype")
+            or genome.get("layout", {}).get("grid_type")
+            or intent_obj.get("composition_archetype", "")
+        )
 
         genome["tokens"] = tokens
         genome["color"] = {
@@ -943,7 +1049,6 @@ export default {component_name};
         genome["domain"] = domain_id
         genome["style"] = selected_style
 
-        intent_obj = decision_dict.get("intent", {})
         intent_lang = intent_obj.get("language", "en")
         has_fa_lang = (
             intent_lang == "fa"
@@ -976,12 +1081,13 @@ export default {component_name};
             card_shadow = "shadow-sm hover:shadow-md transition-shadow"
             card_border = "border border-[var(--border-subtle)]"
 
-        domain_id = decision.get("genome", {}).get("domain") or decision.get("intent", {}).get("product_domain", "")
         media_spec = self.asset_director.get_media_spec(domain_id)
-        hero_image_url = media_spec.get("unsplash_url", "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80")
-        hero_webp_url = media_spec.get("hero_webp", "assets/curated_webp/general_modern_saas_hero.webp")
-        hero_image_caption = media_spec.get("caption_fa" if is_rtl else "caption", "High-Resolution Domain Showcase")
-        blueprint = decision.get("intent", {}).get("blueprint") or self.blueprints.get("domains", {}).get(domain_id, {})
+        blueprint = intent_obj.get("blueprint") or self.blueprints.get("domains", {}).get(domain_id, {})
+        media_manifest = decision_dict.get("media_manifest") or intent_obj.get("media_manifest") or blueprint.get("media_manifest")
+        media_plan = self.asset_director.build_media_plan(domain_id, media_manifest)
+        hero_asset = (media_plan.get("slots") or {}).get("hero") or {}
+        hero_image_url = hero_asset.get("url") if isinstance(hero_asset, dict) else None
+        hero_image_caption = (hero_asset.get("alt") or media_spec.get("caption_fa" if is_rtl else "caption", "")) if isinstance(hero_asset, dict) else media_spec.get("caption_fa" if is_rtl else "caption", "")
         mock_data_all = blueprint.get("mock_data", {})
         mock_data_dict = mock_data_all.get("fa" if is_rtl else "en", {}) if isinstance(mock_data_all.get("en"), dict) else mock_data_all
         blueprint_headline = mock_data_dict.get("headline")
@@ -989,6 +1095,11 @@ export default {component_name};
         blueprint_cta_primary = mock_data_dict.get("cta_primary")
         blueprint_cta_secondary = mock_data_dict.get("cta_secondary")
         blueprint_metrics = mock_data_dict.get("metrics")
+        if domain_id == "beauty_salon_studio":
+            blueprint_headline = blueprint_headline or ("زیبایی با امضای هنر" if is_rtl else "Beauty, with an artistic signature")
+            blueprint_subheadline = blueprint_subheadline or ("استودیویی برای جزئیات، سلیقه و انتخاب آگاهانه." if is_rtl else "A considered studio experience shaped by craft, detail and personal style.")
+            blueprint_cta_primary = blueprint_cta_primary or ("مشاوره و رزرو" if is_rtl else "Consultation and booking")
+            blueprint_cta_secondary = blueprint_cta_secondary or ("مشاهده خدمات" if is_rtl else "Explore services")
 
         # Resolve clean display title, navbar brand name, and domain badge
         raw_prompt_indicators = [
@@ -1121,11 +1232,10 @@ export default {component_name};
             </div>"""
 
         # Determine domain-calibrated navigation and dynamic multi-archetype sections
-        selected_style = decision.get("genome", {}).get("style", "stripe_crisp")
-        theme_strat = decision.get("intent", {}).get("theme_strategy", "light")
+        theme_strat = decision_dict.get("intent", {}).get("theme_strategy", "light")
         style_cfg = self._compile_style(selected_style, theme_strat)
 
-        nav_links = get_domain_nav_links(domain_id, blueprint)
+        nav_links = get_domain_nav_links(domain_id, blueprint, composition_archetype, is_rtl)
         nav_links_html = "\n".join([
             f'            <a href="{link["href"]}" class="text-sm font-medium hover:text-[var(--accent)] transition-colors min-h-[44px] inline-flex items-center">{link["label"]}</a>'
             for link in nav_links
@@ -1141,8 +1251,34 @@ export default {component_name};
             style_cfg=style_cfg,
             card_border=card_border,
             card_shadow=card_shadow,
-            is_rtl=is_rtl
+            is_rtl=is_rtl,
+            composition_archetype=composition_archetype,
+            media_plan=media_plan
         )
+
+        if composition_archetype == "full_bleed":
+            hero_grid_classes = "grid grid-cols-1 gap-0"
+            hero_section_classes = "vibe-spotlight-card lg:col-span-12 bg-transparent border-0 shadow-none rounded-none -mx-4 sm:-mx-6 lg:-mx-8 p-6 sm:p-10 lg:p-14 flex flex-col justify-between"
+            hero_aside_classes = "hidden"
+            hero_media_classes = "relative w-full aspect-[21/9] overflow-hidden mb-8"
+        elif composition_archetype == "editorial_index_list":
+            hero_grid_classes = "grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start"
+            hero_section_classes = "vibe-spotlight-card lg:col-span-8 bg-transparent border-0 shadow-none rounded-none p-0 flex flex-col justify-between"
+            hero_aside_classes = "vibe-spotlight-card lg:col-span-4 bg-transparent border-0 shadow-none rounded-none p-0"
+            hero_media_classes = "relative w-full aspect-[4/5] overflow-hidden mb-8"
+        else:
+            hero_grid_classes = "grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch"
+            hero_section_classes = f"vibe-spotlight-card lg:col-span-7 bg-[var(--surface-bg)] {card_border} {card_shadow} rounded-[var(--radius-container)] p-6 sm:p-8 lg:p-10 flex flex-col justify-between"
+            hero_aside_classes = f"vibe-spotlight-card lg:col-span-5 bg-[var(--surface-bg)] {card_border} {card_shadow} rounded-[var(--radius-container)] overflow-hidden flex flex-col justify-between"
+            hero_media_classes = "relative w-full h-44 sm:h-56 rounded-[var(--radius-button)] overflow-hidden border border-[var(--border-subtle)] mb-6 shadow-sm"
+
+        hero_image_html = ""
+        if hero_image_url:
+            hero_image_html = f'''
+          <figure class="{hero_media_classes}">
+            <img src="{hero_image_url}" data-asset-id="{hero_asset.get("asset_id") or ""}" alt="{hero_image_caption}" class="w-full h-full object-cover" loading="eager" fetchpriority="high" decoding="async" />
+            <figcaption class="absolute bottom-2 start-3 end-3 text-[11px] font-mono text-white/95"><bdi>{hero_image_caption}</bdi></figcaption>
+          </figure>'''
 
         # Context-aware aside titlebar (DevOps / Terminal gets console header, all other domains get elegant business badge)
         is_terminal_domain = domain_id in ["devops_cloud_terminal", "cyber_terminal", "developer_cloud_platform"]
@@ -1455,10 +1591,10 @@ export default {component_name};
   </header>
 
   <!-- Main Hero & Content Section -->
-  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16 relative z-10">
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-      <!-- Main Bento Hero Card with Asymmetric Layout -->
-      <section class="vibe-spotlight-card lg:col-span-7 bg-[var(--surface-bg)] {card_border} {card_shadow} rounded-[var(--radius-container)] p-6 sm:p-8 lg:p-10 flex flex-col justify-between" aria-labelledby="hero-title">
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16 relative z-10" data-composition="{composition_archetype or 'domain-default'}">
+    <div class="{hero_grid_classes}">
+      <!-- Art-directed hero composition; geometry remains viewport-constrained -->
+      <section class="{hero_section_classes}" aria-labelledby="hero-title">
         <div>
           <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-[var(--accent)]/10 text-[var(--accent)] border border-[var(--accent)]/20 mb-4 shadow-sm">
             <span class="relative flex h-2 w-2">
@@ -1475,14 +1611,7 @@ export default {component_name};
           </p>
 
           <!-- Editorial Domain Asset Showcase -->
-          <div class="relative w-full h-44 sm:h-56 rounded-[var(--radius-button)] overflow-hidden border border-[var(--border-subtle)] mb-6 shadow-sm">
-            <img src="{hero_image_url}" alt="{hero_image_caption}" class="w-full h-full object-cover" loading="lazy" decoding="async" onerror="this.src='https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80'" />
-            <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent pointer-events-none"></div>
-            <div class="absolute bottom-2 start-3 end-3 text-[11px] font-mono text-white/95 flex items-center justify-between">
-              <span class="truncate"><bdi>{hero_image_caption}</bdi></span>
-              <span class="px-1.5 py-0.5 rounded bg-black/40 text-[10px] uppercase font-mono">Verified CDN</span>
-            </div>
-          </div>
+          {hero_image_html}
         </div>
 
         <div class="flex flex-wrap gap-4 items-center pt-4 border-t border-[var(--border-subtle)]">
@@ -1496,7 +1625,7 @@ export default {component_name};
       </section>
 
       <!-- Secondary Domain Highlights: Ultra-Crisp macOS Window Chrome Mockup -->
-      <aside class="vibe-spotlight-card lg:col-span-5 bg-[var(--surface-bg)] {card_border} {card_shadow} rounded-[var(--radius-container)] overflow-hidden flex flex-col justify-between" aria-label="Domain Highlights">
+      <aside class="{hero_aside_classes}" aria-label="Domain Highlights">
         <!-- Window Chrome Titlebar -->
         <div class="px-4 py-3 bg-[var(--canvas-bg)]/80 border-b border-[var(--border-subtle)] flex items-center justify-between backdrop-blur-md">
 {aside_header_html}

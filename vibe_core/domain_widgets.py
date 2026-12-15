@@ -6,56 +6,85 @@ Zero generic fallbacks for canonical domains.
 """
 
 from typing import Dict, Any, Callable, Optional
+from html import escape
 
 
 def render_beauty_clinical_wellness(is_rtl: bool, style_cfg: Dict[str, Any], blueprint: Dict[str, Any]) -> str:
-    """Domain 1: Clinical Before/After Visualizer & Slot Picker with Melanic/Texture Score."""
+    """Clinical comparison uses only two distinct, supplied patient-case images."""
+    media_plan = blueprint.get("_media_plan") or {}
+    slots = media_plan.get("slots") or {}
+    before = slots.get("before") or {}
+    after = slots.get("after") or {}
+    if isinstance(before, dict) and isinstance(after, dict) and before.get("url") and after.get("url"):
+        return f'''
+              <div className="space-y-4" data-origin="synthetic_demo" data-widget="verified-before-after">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <figure className="min-w-0">
+                    <div className="aspect-[4/3] overflow-hidden bg-stone-100 dark:bg-stone-900">
+                      <img src="{escape(str(before["url"]))}" data-asset-id="{escape(str(before.get("asset_id") or ""))}" alt="{escape(str(before.get("alt") or "Verified baseline image"))}" className="h-full w-full object-cover" loading="lazy" decoding="async" />
+                    </div>
+                    <figcaption className="mt-2 text-xs font-semibold text-stone-600 dark:text-stone-300"><bdi>Before</bdi></figcaption>
+                  </figure>
+                  <figure className="min-w-0">
+                    <div className="aspect-[4/3] overflow-hidden bg-stone-100 dark:bg-stone-900">
+                      <img src="{escape(str(after["url"]))}" data-asset-id="{escape(str(after.get("asset_id") or ""))}" alt="{escape(str(after.get("alt") or "Verified follow-up image"))}" className="h-full w-full object-cover" loading="lazy" decoding="async" />
+                    </div>
+                    <figcaption className="mt-2 text-xs font-semibold text-stone-600 dark:text-stone-300"><bdi>After</bdi></figcaption>
+                  </figure>
+                </div>
+                <p className="text-[11px] leading-relaxed text-stone-500">{"تصاویر باید مربوط به یک پرونده و با رضایت صاحب تصویر باشند." if is_rtl else "Images must belong to the same case and be used with the subject's consent."}</p>
+              </div>'''
+    note = (
+        "مقایسه قبل و بعد فقط با دو تصویر تأییدشده و متعلق به یک پرونده نمایش داده می‌شود."
+        if is_rtl else
+        "A before-and-after comparison is shown only when two distinct verified images from the same case are supplied."
+    )
+    action = "درخواست مشاوره تخصصی" if is_rtl else "Request a clinical consultation"
     return f'''
               <div className="space-y-4" data-origin="synthetic_demo">
-                <div className="flex justify-between items-center text-xs font-semibold text-stone-700 dark:text-stone-300">
-                  <span>Laser Rejuvenation Protocol • 4-Week Clinical Post</span>
-                  <span className="px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-400 font-mono text-[10px] font-bold">
-                    <bdi>98.4% Texture Fidelity</bdi>
-                  </span>
+                <div className="min-h-[7rem] flex flex-col justify-center border-y border-stone-200 dark:border-stone-800 py-5">
+                  <p className="text-sm leading-relaxed text-stone-600 dark:text-stone-300">{note}</p>
+                  <p className="mt-2 text-xs text-stone-500"><bdi>Verified media required</bdi></p>
                 </div>
+                <button type="button" className="inline-flex min-h-[44px] items-center justify-center px-5 py-3 bg-[var(--accent)] text-white font-semibold" data-vibe-action="clinical-consultation">
+                  <bdi>{action}</bdi>
+                </button>
+              </div>'''
 
-                {{/* Interactive Before/After Split Comparison */}}
-                <div className="relative h-44 rounded-xl overflow-hidden border border-stone-200 dark:border-stone-800 bg-stone-100 dark:bg-stone-900 select-none">
-                  <div className="absolute inset-0 bg-gradient-to-r from-stone-300 to-amber-100 dark:from-stone-800 dark:to-amber-950/40 flex items-center justify-start p-4">
-                    <span className="text-xs font-bold text-stone-500 uppercase tracking-widest">Baseline</span>
-                  </div>
-                  <div
-                    className="absolute inset-y-0 right-0 bg-gradient-to-l from-emerald-100 to-rose-50 dark:from-emerald-950/40 dark:to-rose-950/20 border-l-2 border-emerald-500 flex items-center justify-end p-4 transition-all duration-75"
-                    style={{{{ width: `${{100 - splitPos}}%` }}}}
-                  >
-                    <span className="text-xs font-bold text-emerald-700 dark:text-emerald-400 uppercase tracking-widest">Week 4 Post</span>
-                  </div>
-                  <input
-                    type="range"
-                    min="0"
-                    max="100"
-                    value={{splitPos}}
-                    onChange={{(e) => setSplitPos(Number(e.target.value))}}
-                    data-vibe-control="split-slider"
-                    aria-label="Clinical Before After Comparison Slider"
-                    className="absolute inset-0 opacity-0 cursor-ew-resize w-full h-full z-10"
-                  />
-                  <div
-                    className="absolute inset-y-0 w-1 bg-white shadow-[0_0_8px_rgba(0,0,0,0.3)] pointer-events-none z-0"
-                    style={{{{ left: `${{splitPos}}%` }}}}
-                  />
-                </div>
 
-                <div className="grid grid-cols-2 gap-3 text-xs">
-                  <div className="p-2.5 rounded-lg bg-stone-50 dark:bg-stone-900/60 border border-stone-200 dark:border-stone-800">
-                    <div className="text-stone-500 text-[10px]">Melanin Uniformity</div>
-                    <div className="font-mono font-bold text-stone-900 dark:text-stone-100"><bdi data-vibe-metric="melanin-uniformity">+{{(splitPos * 0.42).toFixed(1)}}%</bdi></div>
-                  </div>
-                  <div className="p-2.5 rounded-lg bg-stone-50 dark:bg-stone-900/60 border border-stone-200 dark:border-stone-800">
-                    <div className="text-stone-500 text-[10px]">Dermal Collagen Index</div>
-                    <div className="font-mono font-bold text-emerald-600 dark:text-emerald-400"><bdi data-vibe-metric="collagen-index">{{Math.round(62 + splitPos * 0.36)}} / 100</bdi></div>
-                  </div>
-                </div>
+def render_beauty_salon_studio(is_rtl: bool, style_cfg: Dict[str, Any], blueprint: Dict[str, Any]) -> str:
+    """Unboxed salon/studio service index with optional, unique portfolio images."""
+    services = blueprint.get("services") or []
+    if not services:
+        services = (
+            ["مشاوره و انتخاب خدمات", "خدمات شاخص استودیو", "رزرو و هماهنگی"]
+            if is_rtl else
+            ["Consultation and service selection", "Signature studio services", "Booking and enquiries"]
+        )
+    rows = []
+    for index, item in enumerate(services[:8], 1):
+        title = item.get("title") or item.get("name") if isinstance(item, dict) else str(item)
+        description = item.get("description", "") if isinstance(item, dict) else ""
+        detail = f'<p className="mt-1 text-xs text-[var(--text-muted)]">{escape(str(description))}</p>' if description else ""
+        rows.append(
+            f'<li className="grid grid-cols-[2.5rem_minmax(0,1fr)] gap-3 py-3 border-b border-[var(--border-subtle)]">'
+            f'<span className="font-mono text-xs text-[var(--accent)]">{index:02d}</span>'
+            f'<div className="min-w-0"><span className="font-medium">{escape(str(title))}</span>{detail}</div></li>'
+        )
+    portfolio = ((blueprint.get("_media_plan") or {}).get("slots") or {}).get("portfolio") or []
+    gallery = "".join(
+        f'<figure className="min-w-0"><img src="{escape(str(item["url"]))}" data-asset-id="{escape(str(item.get("asset_id") or ""))}" alt="{escape(str(item.get("alt") or "Studio portfolio"))}" loading="lazy" decoding="async" className="w-full aspect-[4/5] object-cover" /></figure>'
+        for item in portfolio if isinstance(item, dict) and item.get("url")
+    )
+    label = "مشاوره و رزرو" if is_rtl else "Consultation and booking"
+    gallery_markup = f'<div className="grid grid-cols-2 sm:grid-cols-3 gap-3">{gallery}</div>' if gallery else ""
+    return f'''
+              <div className="space-y-5" data-origin="synthetic_demo">
+                <ol className="divide-y divide-[var(--border-subtle)]">{"".join(rows)}</ol>
+                {gallery_markup}
+                <button type="button" className="inline-flex min-h-[44px] items-center justify-center px-5 py-3 bg-[var(--accent)] text-white font-semibold" data-vibe-action="salon-booking">
+                  <bdi>{label}</bdi>
+                </button>
               </div>'''
 
 
@@ -1003,6 +1032,7 @@ def render_general_modern_saas(is_rtl: bool, style_cfg: Dict[str, Any], blueprin
 # Master Registry mapping all 24 canonical domains
 DOMAIN_WIDGET_REGISTRY: Dict[str, Callable[[bool, Dict[str, Any], Dict[str, Any]], str]] = {
     "beauty_clinical_wellness": render_beauty_clinical_wellness,
+    "beauty_salon_studio": render_beauty_salon_studio,
     "fintech_banking": render_fintech_banking,
     "crypto_trading_web3": render_crypto_trading_web3,
     "devops_cloud_terminal": render_devops_cloud_terminal,
@@ -1030,6 +1060,7 @@ DOMAIN_WIDGET_REGISTRY: Dict[str, Callable[[bool, Dict[str, Any], Dict[str, Any]
 
 # Domain ID Aliases for resilient backwards compatibility
 DOMAIN_ALIASES: Dict[str, str] = {
+    "beauty_salon": "beauty_salon_studio",
     "real_estate_proptech": "real_estate_architecture",
     "automotive_mobility": "automotive_ev_mobility",
     "ecommerce_luxury_retail": "ecommerce_luxury_fashion",
