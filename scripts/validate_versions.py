@@ -8,6 +8,7 @@ match the canonical version, and enforces the Zero-Unsolicited-Version Invariant
 import sys
 import json
 import re
+import hashlib
 from pathlib import Path
 
 # Ensure UTF-8 output on Windows consoles
@@ -27,6 +28,30 @@ PACKAGE_FILES = [
     ROOT_DIR / "packages" / "vibe-ui-vscode" / "package.json",
     ROOT_DIR / "examples" / "nextjs-starter" / "package.json",
 ]
+
+
+def sha256_file(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def parse_frontmatter_tools(text: str) -> list[str]:
+    fm_match = re.match(r"^---\r?\n(.*?)\r?\n---", text, re.DOTALL)
+    if not fm_match:
+        return []
+    fm_body = fm_match.group(1)
+    tools: list[str] = []
+    in_tools = False
+    for line in fm_body.splitlines():
+        if re.match(r"^tools:\s*$", line):
+            in_tools = True
+            continue
+        if in_tools:
+            item_m = re.match(r"^\s+-\s+([A-Za-z0-9_:-]+)\s*$", line)
+            if item_m:
+                tools.append(item_m.group(1))
+            elif line.strip() and not line.startswith(" "):
+                in_tools = False
+    return tools
 
 def main():
     if "--fix" in sys.argv:
@@ -248,7 +273,7 @@ def main():
         except Exception as e:
             errors.append(f"Malformed .agents/plugins/vibe-ui/plugin.json: {e}")
 
-    # 15. Validate Canonical Agents Consistency and Zero-Unsolicited-Version Invariant
+    # 15. Validate Canonical Agents Consistency, tools: Frontmatter, and Zero-Unsolicited-Version Invariant
     expected_agents = [
         "vibe-ui-agent.md",
         "vibe-concept-architect.md",
@@ -258,7 +283,17 @@ def main():
         "vibe-visual-auditor.md",
         "vibe-tech-auditor.md"
     ]
+    required_tools_by_agent = {
+        "vibe-ui-agent.md": {"invoke_subagent", "manage_subagents", "send_message", "run_command", "view_file", "list_dir", "find_by_name", "grep_search"},
+        "vibe-concept-architect.md": {"run_command", "view_file", "list_dir", "find_by_name", "grep_search", "send_message"},
+        "vibe-trend-hunter.md": {"search_web", "read_url_content", "run_command", "view_file", "list_dir", "find_by_name", "grep_search", "send_message"},
+        "vibe-art-director.md": {"run_command", "view_file", "list_dir", "find_by_name", "grep_search", "send_message"},
+        "vibe-master-builder.md": {"run_command", "view_file", "list_dir", "find_by_name", "grep_search", "write_to_file", "replace_file_content", "send_message"},
+        "vibe-visual-auditor.md": {"run_command", "view_file", "list_dir", "find_by_name", "grep_search", "write_to_file", "send_message"},
+        "vibe-tech-auditor.md": {"run_command", "view_file", "list_dir", "find_by_name", "grep_search", "send_message"},
+    }
     agents_dir = ROOT_DIR / "agents"
+    canonical_hashes: dict[str, str] = {}
     if agents_dir.exists():
         present_agents = sorted([f.name for f in agents_dir.glob("*.md")])
         if present_agents != sorted(expected_agents):
@@ -266,19 +301,27 @@ def main():
         else:
             print(f"  [OK] agents/: All {len(expected_agents)} canonical agent specifications verified (0 duplicates)")
 
-        # Verify no hardcoded versions in agent descriptions or titles
+        if agent_path.exists() and (agents_dir / "vibe-ui-agent.md").exists():
+            if sha256_file(agent_path) != sha256_file(agents_dir / "vibe-ui-agent.md"):
+                errors.append("Drift detected: vibe-ui-agent/AGENT.md SHA-256 does not match agents/vibe-ui-agent.md")
+
+        # Verify no hardcoded versions and required tools: frontmatter in all canonical agents
         for af in agents_dir.glob("*.md"):
             txt = af.read_text(encoding="utf-8")
-            # Check frontmatter description
+            canonical_hashes[af.name] = sha256_file(af)
             desc_match = re.search(r'description:\s*"([^"]+)"', txt)
             if desc_match and re.search(r'v\d+\.\d+', desc_match.group(1)):
                 errors.append(f"Hardcoded version found in agent description of {af.name}: '{desc_match.group(1)}'")
-            # Check main H1 heading
             h1_match = re.search(r'^#\s+.*', txt, re.MULTILINE)
             if h1_match and re.search(r'\(v\d+\.\d+', h1_match.group(0)):
                 errors.append(f"Hardcoded version found in H1 title of {af.name}: '{h1_match.group(0)}'")
-        if not errors:
-            print("  [OK] agents/: Zero-Unsolicited-Version Invariant verified across all agent specifications")
+            declared_tools = set(parse_frontmatter_tools(txt))
+            req_tools = required_tools_by_agent.get(af.name, set())
+            missing_tools = sorted(req_tools - declared_tools)
+            if not declared_tools or missing_tools:
+                errors.append(f"agents/{af.name} missing required tools: frontmatter entries {missing_tools or ['tools:']}")
+        if not any("agents/" in e or "vibe-ui-agent/AGENT.md" in e for e in errors):
+            print("  [OK] agents/: Zero-Unsolicited-Version, AGENT.md parity, and tools: frontmatter verified")
 
     # 16. Validate Data JSON Manifests
     for jf in ["assets/curated_webp/manifest.json", "data/design_vault/archetypes.json", "data/unsplash_assets.json"]:
@@ -293,23 +336,39 @@ def main():
             except Exception as e:
                 errors.append(f"Invalid JSON in {jf}: {e}")
 
-    # 17. Validate Global Antigravity custom-agents synchronization
-    antigravity_agents_dir = Path.home() / ".gemini" / "config" / "plugins" / "custom-agents" / "agents"
-    if antigravity_agents_dir.exists():
+    # 17. Validate SHA-256 Parity & tools: Frontmatter across ALL Synced Agent Destinations
+    sync_destinations = [
+        ("plugin agents", ROOT_DIR / ".agents" / "plugins" / "vibe-ui" / "agents", True),
+        ("claude agents", ROOT_DIR / ".claude" / "agents", True),
+        ("package agents", ROOT_DIR / "packages" / "vibe-ui-suite" / "agents", True),
+        ("Antigravity global custom-agents", Path.home() / ".gemini" / "config" / "plugins" / "custom-agents" / "agents", False),
+    ]
+    for label, dest_dir, must_exist in sync_destinations:
+        if not dest_dir.exists():
+            if must_exist:
+                errors.append(f"Missing synced agent directory ({label}): {dest_dir}")
+            continue
+        dest_errors_before = len(errors)
         for name in expected_agents:
-            target_f = antigravity_agents_dir / name
+            target_f = dest_dir / name
             if not target_f.exists():
-                errors.append(f"Missing canonical agent in Antigravity global custom-agents: {name}")
-            else:
-                txt = target_f.read_text(encoding="utf-8")
-                if re.search(r'\(v\d+\.\d+', txt):
-                    errors.append(f"Antigravity global agent {name} contains hardcoded version in title/description")
-        # Check for obsolete agents
+                errors.append(f"Missing canonical agent in {label}: {name}")
+                continue
+            txt = target_f.read_text(encoding="utf-8")
+            if re.search(r'\(v\d+\.\d+', txt):
+                errors.append(f"{label} {name} contains hardcoded version in title/description")
+            if name in canonical_hashes and sha256_file(target_f) != canonical_hashes[name]:
+                errors.append(f"SHA-256 drift in {label}/{name}: out of sync with agents/{name}")
+            declared_tools = set(parse_frontmatter_tools(txt))
+            req_tools = required_tools_by_agent.get(name, set())
+            missing_tools = sorted(req_tools - declared_tools)
+            if not declared_tools or missing_tools:
+                errors.append(f"{label}/{name} missing required tools: frontmatter entries {missing_tools or ['tools:']}")
         for obs in ["vibe-curator.md", "vibe-auditor.md"]:
-            if (antigravity_agents_dir / obs).exists():
-                errors.append(f"Obsolete agent {obs} still present in Antigravity global custom-agents")
-        if not any("Antigravity global" in e for e in errors):
-            print("  [OK] Antigravity global custom-agents: 100% synchronized and sanitized")
+            if (dest_dir / obs).exists():
+                errors.append(f"Obsolete agent {obs} still present in {label}")
+        if len(errors) == dest_errors_before:
+            print(f"  [OK] {label}: 100% SHA-256 parity and tools: frontmatter verified")
 
     # 18. Validate Zero-Version-In-README Invariant
     readme_files = [

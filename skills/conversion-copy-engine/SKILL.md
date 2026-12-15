@@ -56,6 +56,8 @@ High conversion is built on radical trust, not deceptive manipulation or recogni
 4. **Zero Em Dashes in Copy (R-02 Hard Gate):** Strictly forbidden to use em dashes (`—`) in headlines, subheads, bullet lists, or body text. LLMs routinely overuse em dashes as syntactic filler. Use natural punctuation: commas, periods, colons, or parentheses.
 5. **Product-Specific FAQ Mandate (R-28):** Every question in an FAQ section must resolve acute, technical, or financial concerns specific to that product. Generic template FAQs ("Is my data safe?", "Can I cancel anytime?") without domain depth erode buyer trust and are prohibited.
 6. **Transparent Cancellation & Terms:** Clearly state trial periods, billing cadences, and cancellation rights.
+7. **Zero Shouty Staccato Copy & Botsplaining:** Ban robotic three-beat AI slogans (*"Finance. Simplified. Finally."*, *«سریع. مدرن. مطمئن.»*) and redundant filler captions/tooltips that merely restate what the UI already shows. Write calm, authentic human editorial copy.
+8. **Zero Unprompted Badge / Pill Bloat:** Do NOT place decorative eyebrow pills (`AI-POWERED`, `PREMIUM`, `VERIFIED`, `ویژه`) above every section header and every card. Reserve pills strictly for real interactive filters or meaningful live status indicators.
 
 ---
 

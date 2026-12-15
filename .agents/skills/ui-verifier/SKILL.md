@@ -33,10 +33,10 @@ Whenever asked to audit, verify, or review any web page, component, or frontend 
 - **Light-First & Anti-Suffocating Gate (Constitution Standard):**
   - Verify that the interface is designed, structured, and visually verified in LIGHT THEME first (#ffffff/#f8fafc surfaces, #e2e8f0 borders, #0f172a text).
   - Enforce the Anti-Suffocating Rule: Zero flat pitch-black (#000000, #0a0a0a) or muddy grey voids. Dark mode must exhibit OLED cockpit depth (#0b0f19, #0f172a) with specular highlights.
-- **Measurement Method:** Use only the browser exposed by the active AI harness. The suite never installs, launches or controls a browser. Capture Mobile (390px), Tablet (768px) and Desktop (1440px), including the full page.
-- **Vision Review:** A vision-capable reviewer inspects every screenshot for hierarchy, spacing, typography, clipping, image quality and domain fit.
-- **Evidence Contract:** Submit vibe.browser-evidence/v1 bound to the final artifact SHA-256. Validate with `vibe-ui-suite browser-evidence validate <report.json> --artifact <file>`. Missing, stale or invalid evidence is NOT_EVALUATED, never PASS.
-- **Novelty & Anti-Slop Audit:** Audit visual chemistry against the 5 archetypes and verify the **Novelty Budget** (at least 2 of 6 structural dimensions—hero composition, card geometry, background treatment, typography pairing, CTA style, lighting—differ from previous outputs to prevent template collapse). Verify real CDN photography from `skills/ui-kit/references/curated_unsplash_vault.md` rather than empty gray placeholder boxes.
+- **Measurement Method:** Use only the browser exposed by the active AI harness. The suite never installs, launches or controls a browser. Capture Mobile (390px), Tablet (768px) and Desktop (1440px) screenshots, including the complete page.
+- **Vision Review:** A vision-capable reviewer must inspect every screenshot for whitespace cadence, optical balance, alignment, typography, clipping, image quality and domain fit.
+- **Evidence Contract:** Submit vibe.browser-evidence/v1 bound to the final artifact SHA-256. Validate it with `vibe-ui-suite browser-evidence validate <report.json> --artifact <file>`. Missing, stale or invalid evidence is NOT_EVALUATED, never PASS.
+- **Novelty & Anti-Slop Audit:** Audit visual chemistry against the 8 unified chemistries and verify the **Novelty Budget** (at least 2 of 6 structural dimensions—hero composition, card geometry, background treatment, typography pairing, CTA style, lighting—differ from previous outputs to prevent template collapse). Verify real CDN photography from `skills/ui-kit/references/curated_unsplash_vault.md` rather than empty gray placeholder boxes.
 
 ### Pillar 2: Responsive Multi-Device Integrity
 - **Measurement Method:** Verify CSS rules across 3 critical viewport widths.
@@ -68,11 +68,12 @@ Whenever asked to audit, verify, or review any web page, component, or frontend 
 
 ### Pillar 5: On-Demand RTL & BiDi Resilience (Applies to RTL/Bilingual Targets)
 - **Activation Scope:** Evaluated exclusively on Persian/RTL interfaces or bilingual UIs with RTL support (`RTL.md`). For pure English interfaces, this pillar evaluates as N/A or passes without imposing RTL overhead.
-- **Measurement Method:** Inspect bidirectional CSS logical properties, non-mirrored layout, and font independence.
+- **Measurement Method:** Inspect root/scoped `dir` attributes, bidirectional CSS logical properties, non-mirrored layout for bilingual/LTR-first apps, and font independence.
 - **Evidence Required:**
-  - **Zero Layout Mirroring:** Macro grid coordinates, traffic lights, and component columns physically locked in LTR coordinates.
-  - **Font Independence:** English copy retains default English fonts (Inter, Geist, sans-serif); Vazirmatn is scoped strictly to Persian characters.
-  - **BiDi Punctuation Isolation:** Mixed sentences with English terms (`Claude Code`, `Tailwind`, `API`) wrapped in `<bdi>` or styled with `unicode-bidi: isolate`.
+  - **Native Persian-Only Apps:** `<html lang="fa" dir="rtl">` on root with `<bdi dir="ltr">` wrapping `@handles`, URLs, numbers, metrics, and inline Latin tokens.
+  - **Bilingual / LTR-First Apps:** `<html lang="en" dir="ltr">` on root so macro grid coordinates, traffic lights, and component columns stay physically locked in LTR coordinates, with scoped `dir="rtl"` on Persian text blocks and `<bdi dir="ltr">` for mixed tokens.
+  - **Font Independence:** English copy retains default English fonts (Inter, Geist, sans-serif); Vazirmatn is scoped to Persian characters/headings (`letter-spacing: 0; font-style: normal`).
+  - **BiDi Punctuation Isolation:** Mixed sentences with English terms (`@handle`, `Claude Code`, `Tailwind`, `API`, URLs, numbers) wrapped in `<bdi dir="ltr">` or styled with `unicode-bidi: isolate`.
   - **Pure Monospace LTR:** Code blocks, CLI commands, telemetry digits, and URLs explicitly styled with `direction: ltr !important; text-align: left !important`.
 
 ---

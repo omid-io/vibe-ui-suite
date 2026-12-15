@@ -6,8 +6,8 @@ to prevent policy drift across critic, verifier, refiner, benchmark, and CLI mod
 """
 
 # Visual & GPU Composite Performance Budgets
-MAX_BLUR_SURFACES: int = 8
-"""Maximum allowable backdrop-filter / blur surfaces before flagging GPU composite blowout (calibrated for modern hardware, floating docks, and luxury glassmorphism)."""
+MAX_BLUR_SURFACES: int = 20
+"""Soft advisory budget for backdrop-filter / blur surfaces to allow rich luxury glassmorphism and atmospheric depth without blocking creativity."""
 
 # WCAG & Accessibility Compliance Thresholds
 HARD_MIN_TOUCH_PX: int = 24

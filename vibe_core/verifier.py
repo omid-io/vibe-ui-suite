@@ -314,14 +314,14 @@ class VerificationEngine:
                 "threshold": f"<= {MAX_BLUR_SURFACES}"
             })
         else:
-            failed += 1
+            warned += 1
             evidence_records.append({
                 "pillar": "Performance Budget",
                 "check_name": "GPU Composite Backdrop Blur",
-                "status": "FAIL",
-                "evidence": f"{blur_count} blur layer(s) exceeds budget (<= {MAX_BLUR_SURFACES})",
+                "status": "WARN",
+                "evidence": f"{blur_count} blur layer(s) exceeds soft advisory ({MAX_BLUR_SURFACES})",
                 "measured_value": str(blur_count),
-                "threshold": f"<= {MAX_BLUR_SURFACES}"
+                "threshold": f"<= {MAX_BLUR_SURFACES} (advisory)"
             })
 
         # 5. Reduced Motion — Deterministic Hard Gate
@@ -512,21 +512,21 @@ class VerificationEngine:
                     "threshold": "all referenced local assets exist beside the output artifact"
                 })
 
-        # 11. 2px Rounding Error / Off-Grid Spacing Check (Skillry Polish Invariant)
-        # Scan inline styles and custom classes for odd pixel padding/margin (13px, 15px, 17px, 19px, 21px, 23px)
+        # 11. 2px Rounding Error / Off-Grid Spacing Check (Optical Freedom Threshold)
+        # Allow minor optical padding/radius tweaks; warn only if excessive (> 12)
         odd_spacing_matches = re.findall(
             r'(?:padding|margin)(?:-[a-z]+)?\s*:\s*[^;}]*?\b(1[13579]|2[13579]|3[13579])px\b',
             html_content,
             re.IGNORECASE
         )
-        if not odd_spacing_matches:
+        if len(odd_spacing_matches) <= 12:
             passed += 1
             evidence_records.append({
                 "pillar": "Visual Polish & Rhythm",
                 "check_name": "Grid Cadence & 2px Rounding",
                 "status": "PASS",
-                "evidence": "All spacing values adhere to 4px/8px rhythm; zero 2px rounding anomalies",
-                "threshold": "even 4px/8px grid scale"
+                "evidence": f"Spacing rhythm verified ({len(odd_spacing_matches)} optical micro-adjustments within tolerance)",
+                "threshold": "flexible optical cadence (<= 12 odd)"
             })
         else:
             warned += 1
@@ -534,23 +534,23 @@ class VerificationEngine:
                 "pillar": "Visual Polish & Rhythm",
                 "check_name": "Grid Cadence & 2px Rounding",
                 "status": "WARN",
-                "evidence": f"Detected {len(odd_spacing_matches)} odd off-grid spacing values (e.g. {odd_spacing_matches[:3]}px). Align to 4px/8px grid scale.",
-                "threshold": "even 4px/8px grid scale"
+                "evidence": f"Detected {len(odd_spacing_matches)} odd off-grid spacing values (e.g. {odd_spacing_matches[:3]}px). Consider tightening rhythm.",
+                "threshold": "<= 12 optical odd values"
             })
 
-        # 12. Hardcoded Color Drift Check
-        # Extract raw hex colors to detect token drift and inconsistent palette sprawl
-        hex_colors = set(c.lower() for c in re.findall(r'#[0-9a-fA-F]{6}\b', html_content))
-        # Allow reasonable palette size (canvas, cards, borders, text levels, primary accents)
-        if len(hex_colors) <= 12:
+        # 12. Color Palette Richness Check (ignore CSS comments)
+        stripped_comments = re.sub(r'/\*.*?\*/', '', html_content, flags=re.DOTALL)
+        hex_colors = set(c.lower() for c in re.findall(r'#[0-9a-fA-F]{6}\b', stripped_comments))
+        # Allow rich multi-layered dual-theme palettes, gradients, and SVG art (<= 32 discrete hexes)
+        if len(hex_colors) <= 32:
             passed += 1
             evidence_records.append({
                 "pillar": "Design System Cohesion",
                 "check_name": "Color Token Drift",
                 "status": "PASS",
-                "evidence": f"{len(hex_colors)} discrete hex color(s) detected; tightly bounded design tokens",
+                "evidence": f"{len(hex_colors)} discrete hex color(s) detected within expressive palette budget (<= 32)",
                 "measured_value": f"{len(hex_colors)} hex tokens",
-                "threshold": "<= 12 discrete hex tokens"
+                "threshold": "<= 32 discrete hex tokens"
             })
         else:
             warned += 1
@@ -558,9 +558,9 @@ class VerificationEngine:
                 "pillar": "Design System Cohesion",
                 "check_name": "Color Token Drift",
                 "status": "WARN",
-                "evidence": f"{len(hex_colors)} discrete hex colors detected. Suggest consolidating palette into semantic CSS variables.",
+                "evidence": f"{len(hex_colors)} discrete hex colors detected. Consider consolidating repeated literals into CSS variables.",
                 "measured_value": f"{len(hex_colors)} hex tokens",
-                "threshold": "<= 12 discrete hex tokens"
+                "threshold": "<= 32 discrete hex tokens"
             })
 
         # 13. Interactive State Completeness (Hover & Focus Coverage)

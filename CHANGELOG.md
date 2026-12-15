@@ -7,16 +7,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-### Harness-Native Browser Architecture
-- Remove the bundled Playwright/Chromium runtime, screenshot launcher, browser-bound DOM sensor and marketplace automation helper from the package.
-- Move rendered visual/runtime verification to the browser tools already exposed by the active AI harness; add a versioned browser-evidence contract bound to the final artifact SHA-256.
-- Require mobile, tablet and desktop evidence plus vision review; stale, missing or incomplete reports remain NOT_EVALUATED.
-- Keep CI browser-free and move the batch benchmark to explicitly static metrics; legacy browser benchmark claims are marked NOT_EVALUATED.
+---
 
-### Runtime Reliability & Evidence Provenance
-- Skip repeated code-only healing when static, WCAG, and critic gates pass but browser evidence is unavailable; keep acceptance explicitly pending browser verification.
-- Strengthen real-estate domain matching for luxury showcase prompts and add regression coverage.
-- Clarify that Trend Hunter ranks local Design Genome and curated benchmark metadata; stored star labels are not live GitHub statistics.
+## [6.6.0] - 2026-12-15
+
+### Visual Quality Phase 0/1, Safe-Bold Compositions & Dual-Mode Sovereign Swarm
+- **Creative Critic & Anti-Pattern Enforcement (`vibe_core/critic.py`, `visual_critic.py`, `data/anti-patterns.json`)**:
+  - Removed card-count reward on `rounded-*/p-*` tokens; enforced `homogeneous_card_fatigue` and `repeated_media_assets` checks.
+  - Added CSS `clamp()` display typography recognition and removed unintended minimum score floors.
+  - Raised `MAX_BLUR_SURFACES` advisory threshold to `20`, color token drift tolerance to `<= 32`, and optical spacing tolerance to `<= 12`.
+- **Composition Fidelity & Multi-Asset Media (`generator.py`, `sections_compiler.py`, `asset_director.py`, `domain_widgets.py`)**:
+  - Preserved `DesignDecision` composition across HTML and React generation; added reusable `Editorial Index List`, `Full-Bleed`, and `Asymmetric Split` primitives across all domains.
+  - Separated `beauty_salon_studio` from `healthcare_clinical_dental` rendering.
+  - Enforced role-based multi-slot media plans with URL/asset uniqueness, eager Hero loading (`fetchpriority="high"`), and real two-asset Before/After comparisons.
+- **Self-Healing & Safe-Bold Primitives (`healer.py`, `skills/ui-kit/references/bold_compositions.md`, `agents/`)**:
+  - Separated `Structural Design Repairs` from `Hygiene/Accessibility Repairs` in `healer.py` so healing preserves bold compositions.
+  - Added `bold_compositions.md` (CSS Breakout Grid `grid-column: full`, `overflow-x: clip`, fractional asymmetric splits, RTL logical properties) and upgraded `vibe-art-director`, `vibe-master-builder`, and `vibe-visual-auditor` with Container Budget and 6-dimension visual rubrics.
+- **Harness-Native Browser Architecture**:
+  - Replaced bundled Playwright/Chromium automation with harness-native `vibe.browser-evidence/v1` SHA-256 bound verification and Dual-Mode Sovereign Swarm orchestration.
 
 ---
 

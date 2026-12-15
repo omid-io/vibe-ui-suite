@@ -1,6 +1,6 @@
 ---
 name: visual-chemistry-engine
-description: The Visual Architecture & Design Chemistry Engine for vibe-ui-agent (v2026). Transforms design specs into production-grade interfaces across 5 distinct visual chemistries (Minimalist SaaS, Luxury Glassmorphism 2.0, Neobrutalism, Swiss Editorial, and Stripe Crisp Light) while enforcing the Anti-Repetition Protocol and Semantic RTL.
+description: The Visual Architecture & Design Chemistry Engine for vibe-ui-agent. Transforms design specs into production-grade interfaces across 8 unified visual chemistries (Minimalist SaaS, Luxury Glassmorphism 2.0, Neobrutalism, Swiss Editorial, Stripe Crisp Light, Apple Cupertino Fluid, Claymorphism, and Cinematic Motion & Depth) while enforcing Light-First canonical design, Anti-Repetition Protocol, and standardized RTL.
 triggers: ["vibe-ui-agent", "visual chemistry engine", "visual_chemistry_engine", "visual-chemistry", "style engine", "build website", "landing page", "ui style", "design chemistry"]
 ---
 
@@ -22,7 +22,7 @@ A truly world-class UI designer does not treat visual design as mechanical decor
    - **Anti-Suffocating Rule — Absolute Prohibition of Flat Muddy Dark Themes (قانون ضدتنگی نفس و منع فضاهای تیره مرده):** NEVER generate flat, pitch-black (`#000000`, `#0a0a0a`) or muddy grey voids with dull low-contrast text. Dark theme is strictly a SECONDARY layer. When implemented, it must feel like a premium OLED cockpit: deep midnight blue/slate foundations (`#0b0f19`, `#0f172a`), NOT dirty charcoal, paired with specular glass highlights (`box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08)`), luminous neon badges, and crisp AA/AAA contrast ratios.
 
 2. **Pillar 2: Living Visual Feedback Loop (چرخه بازخورد بصری زنده و ممیزی اسکرین شات):**
-   - **Automated Multi-Viewport Screenshot Capture:** Never consider a UI complete until executing automated headless Chromium rendering via `scripts/screenshot_audit.py` (or `vibe_cli.py screenshot`) capturing both **Desktop (1440px)** and **Mobile (390px)** into `.test-artifacts/screenshots/`, plus full-page vertical verification.
+   - **Automated Multi-Viewport Screenshot Capture:** Never consider a UI complete until capturing real rendered screenshots at **Mobile (390x844)**, **Tablet (768x1024)**, and **Desktop (1440x900)** via exposed browser MCP tools or isolated headless Playwright (never touching the user's personal Chrome) into `.test-artifacts/screenshots/`, writing `.vibe/browser-evidence.json`, and validating via `python vibe_cli.py browser-evidence validate`.
    - **Active Cognitive Review Protocol (ایده پردازی و ممیزی با اسکرین شات تمام قد):** The agent MUST view captured PNG files (`view_file`), actively scrutinize them from header to footer (inspecting vertical rhythm, contrast harmony, card boundaries, real CDN photography, and light/dark balance), and self-heal any detected visual defects before reporting completion.
 
 ### 🤫 Silent Baseline Hygiene (بهداشت پس زمینه بدون خودنمایی):
@@ -31,36 +31,38 @@ A truly world-class UI designer does not treat visual design as mechanical decor
 
 ---
 
-## 🎨 The 6 Master Visual Chemistries
+## 🎨 The 8 Unified Master Visual Chemistries
 
-The agent autonomously detects the domain or explicit user request and selects the matching chemistry:
+All 8 chemistries are **Light-First** by default with a secondary **OLED Midnight Cockpit** (`#0b0f19` / `#0f172a`, never `#050508`, `#09090b`, or `#0a0812`):
 
 ```
-                  ┌─► 1. Minimalist High-Performance SaaS (Linear / Vercel / Raycast)
-                  ├─► 2. Luxury Obsidian & Glassmorphism 2.0 (AI Flagships / Web3 / Luxury)
-PROMPT / DOMAIN ──┼─► 3. Neobrutalism & Playful High-Contrast (Creative / Gumroad / Notion)
-                  ├─► 4. Swiss Editorial & Paper Craft (Portfolios / Journalism / Architecture)
-                  ├─► 5. Modern Crisp Light (Stripe / Enterprise Fintech)
-                  └─► 6. Apple Cupertino Fluid & Human Interface (WWDC Craft / Native Web)
+                  ┌─► 1. Minimalist SaaS (Linear / Vercel / Raycast)
+                  ├─► 2. Luxury Glassmorphism 2.0 (Alabaster Light + OLED Cockpit)
+                  ├─► 3. Neobrutalism & Playful High-Contrast (Gumroad / Creative)
+PROMPT / DOMAIN ──┼─► 4. Swiss Editorial & Paper Craft (Portfolios / Journalism)
+                  ├─► 5. Stripe Crisp Light (Enterprise / Fintech)
+                  ├─► 6. Apple Cupertino Fluid & Human Interface (WWDC Craft)
+                  ├─► 7. Claymorphism (3D Soft Tactile Consumer Apps)
+                  └─► 8. Cinematic Motion & Depth (Light-First Showcase + Media Shelf)
 ```
 
 ---
 
-### 1. ⚡ Minimalist High-Performance SaaS (Linear / Vercel Style)
+### 1. ⚡ Minimalist SaaS (`MINIMALIST_SAAS`)
 *Best for: Developer tools, B2B SaaS, Analytics, Modern Dashboards.*
 - **Canvas:** Crisp Porcelain Light (`#ffffff` / `#f8fafc`) canonical primary, with Deep Midnight Slate (`#0b0f19`) secondary OLED cockpit layer
-- **Borders:** Crisp, razor-sharp 1px borders (`border: 1px solid rgba(255, 255, 255, 0.08)`)
-- **Lighting:** Ultra-subtle directional linear gradients (`linear-gradient(180deg, rgba(255,255,255,0.03) 0%, transparent 100%)`)
+- **Borders:** Crisp, razor-sharp 1px borders (`#e2e8f0` light; `rgba(255, 255, 255, 0.08)` dark OLED)
+- **Lighting:** Ultra-subtle directional linear gradients (`linear-gradient(180deg, rgba(15,23,42,0.02) 0%, transparent 100%)`)
 - **Typography:** Inter / Geist / JetBrains Mono for metrics.
-- **Micro-Interactions:** Subtle hover outline glow (`hover:border-zinc-600`), keyboard shortcuts HUD (`⌘K`).
+- **Micro-Interactions:** Subtle hover outline glow, keyboard shortcuts HUD (`⌘K`).
 
 ---
 
-### 2. 💎 Luxury Obsidian & Glassmorphism 2.0
+### 2. 💎 Luxury Glassmorphism 2.0 (`LUXURY_GLASS_2`)
 *Best for: AI Flagship products, Luxury brands, High-ticket services, Cutting-edge showcases.*
-- **Canvas:** Deep Obsidian Velvet (`#0a0812` / `oklch(0.12 0.012 260)`)
-- **Atmosphere:** SVG Fractal Noise overlay + Ambient Mesh Glow (`radial-gradient` multi-stop blur).
-- **Glass Specular:** Multi-layer frosted cards with Fresnel specular highlights (`box-shadow: inset 0 1px 1px rgba(255,255,255,0.15)`).
+- **Canvas:** Luminous Warm Alabaster (`#fcfbf7` / `oklch(0.985 0.006 85)`) primary canvas; secondary OLED Midnight Cockpit (`#0b0f19` / `oklch(0.15 0.025 260)`)
+- **Atmosphere:** SVG Fractal Noise overlay + subtle warm champagne ambient glow (`radial-gradient` multi-stop blur).
+- **Glass Specular:** Multi-layer frosted cards with Fresnel specular highlights (`box-shadow: inset 0 1px 1px rgba(255,255,255,0.22)`).
 - **Typography:** High-contrast Serif titles (Playfair / Newsreader) + Sans body (Inter).
 
 ---
@@ -92,9 +94,9 @@ PROMPT / DOMAIN ──┼─► 3. Neobrutalism & Playful High-Contrast (Creativ
 
 ---
 
-### 6. 🍏 Apple Cupertino Fluid & Human Interface (WWDC Craft Style)
+### 6. 🍏 Apple Cupertino Fluid & Human Interface (`APPLE_CUPERTINO`)
 *Best for: Consumer utilities, Creative production tools, Productivity suites, Apple ecosystem web apps.*
-- **Canvas:** Natural Tinted Canvas (`light: oklch(0.975 0.005 250)`, `dark: oklch(0.12 0.008 250)`)
+- **Canvas:** Natural Tinted Canvas (`light: oklch(0.975 0.005 250)`, `dark OLED: #0b0f19 / oklch(0.15 0.025 260)`)
 - **Translucent Chrome:** Multi-layer frosted navigation bars and floating toolbars with content scrolling underneath (`backdrop-filter: blur(20px) saturate(180%)`).
 - **Surface Resilience:** Explicit `@media (prefers-reduced-transparency: reduce)` fallback with opaque high-contrast background.
 - **Continuous Curvature (Squircle):** Smooth Apple-style corner squircle radii (`border-radius: 20px` to `28px` with proportional inner child nested radii: $R_{inner} = R_{outer} - padding$).
@@ -102,15 +104,30 @@ PROMPT / DOMAIN ──┼─► 3. Neobrutalism & Playful High-Contrast (Creativ
   - Display / Hero Headings: `letter-spacing: -0.025em; line-height: 1.05;`
   - Body Text: `letter-spacing: -0.005em; line-height: 1.5;`
   - System font priority: `-apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", system-ui, sans-serif`.
-- **System Accents:** High-fidelity Apple System Blue (`oklch(0.58 0.22 255)`), System Indigo, or Natural Graphite with rigorous WCAG 2.2 AAA contrast verification.
+- **System Accents:** High-fidelity Apple System Blue (`oklch(0.58 0.22 255)`), System Indigo, or Natural Graphite with rigorous WCAG 2.2 AA/AAA contrast verification.
+
+---
+
+### 7. 🧸 Claymorphism (`CLAYMORPHISM`)
+*Best for: Consumer fintech wallets, creative studios, interactive learning apps, wellness tools.*
+- **Canvas:** Soft Porcelain Light (`#f8fafc` / `oklch(0.96 0.01 250)`), secondary OLED slate (`#0f172a` / `oklch(0.18 0.025 260)`).
+- **Surfaces:** Tactile inflated surfaces with dual inner/outer pillowy shadows and generous rounded radii (`24px`–`32px`).
+- **Typography:** Plus Jakarta Sans / Inter with friendly, legible hierarchy.
+
+---
+
+### 8. 🎬 Cinematic Motion & Depth (`CINEMATIC_MOTION`)
+*Best for: Product launches, creative showcases, architectural storytelling, hero media experiences.*
+- **Canvas:** Light-First crisp showcase canvas (`#ffffff` / `#f8fafc`) with high-contrast text scrims and ambient looping media from `assets/cinematic_media_shelf.json`; secondary OLED midnight cockpit (`#0b0f19` / `#0f172a`), never flat `#050508`.
+- **Media Discipline:** Lightweight loops (`autoplay loop muted playsinline disablePictureInPicture`) paired with explicit scrim contrast guarantees.
 
 ---
 
 ## 🛡️ Anti-Repetition Protocol (Preventing "Vibe UI Slop")
 
-To prevent every generated interface from collapsing into a predictable "dark obsidian glassmorphism" clone, the AI Agent must actively diversify across projects by varying at least **3 structural dimensions**:
+To prevent every generated interface from collapsing into a predictable dark-void clone, the AI Agent must actively diversify across projects by varying at least **3 structural dimensions**:
 
-1. **Archetype Selection:** Do NOT default blindly to Luxury Obsidian. Match the exact domain (e.g. Developer Tools ➔ Minimalist SaaS, Creative ➔ Neobrutalism, Editorial/Reading ➔ Swiss Craft, Consumer/Fintech ➔ Stripe Crisp Light).
+1. **Archetype Selection:** Match the exact domain (e.g. Developer Tools ➔ Minimalist SaaS, Creative ➔ Neobrutalism, Editorial/Reading ➔ Swiss Craft, Consumer/Fintech ➔ Stripe Crisp Light, Tactile Consumer ➔ Claymorphism).
 2. **Hero Composition:** Alternate between Split-Screen, Centered Minimal, Asymmetric Editorial, and HUD/Dashboard-Driven heroes.
 3. **Card & Grid Density:** Alternate between high-density compact telemetry HUDs, expansive generous Swiss whitespace, and modular Bento tiles.
 4. **Lighting & Surface:** Rotate between pure matte flat surfaces with crisp 1px borders, tactile Neobrutalist hard shadows, and frosted Glassmorphism 2.0.
@@ -136,12 +153,11 @@ To achieve world-class editorial calm and eliminate visual noise:
 
 ---
 
-## 📐 Semantic & Fixed-Structure RTL Architecture
+## 📐 Standardized RTL & BiDi Architecture
 When building Persian, Arabic, or Bilingual LTR/RTL interfaces:
-1. **Preserve Macro Layout & Coordinates:** Navbars, grid column structures, and window controls stay physically locked in LTR coordinates.
-2. **Apply RTL Exclusively to Textual Content:** Text prose, headings, and descriptions adapt without page mirroring.
-3. **BiDi Resilience & Mixed English Brand Names:** Wrap all mixed Latin tokens and acronyms inside `<bdi>` tags.
-4. **Code & Technical Metrics Remain Strictly LTR:** Telemetry, digits, URLs, and code snippets stay strictly `direction: ltr !important`.
+1. **Native Persian-Only Apps:** Set `<html lang="fa" dir="rtl">` on root. Wrap all `@handles`, URLs, numbers, metrics, and mixed Latin tokens in `<bdi dir="ltr">...</bdi>`.
+2. **Bilingual / LTR-First Apps:** Keep `<html lang="en" dir="ltr">` on root so navbars, grid column structures, and window controls stay physically locked in LTR coordinates; apply scoped `dir="rtl"` strictly to Persian text blocks alongside `<bdi dir="ltr">`.
+3. **Code & Technical Metrics Remain Strictly LTR:** Telemetry, digits, URLs, and code snippets stay strictly `direction: ltr !important; text-align: left !important;`.
 
 ---
 

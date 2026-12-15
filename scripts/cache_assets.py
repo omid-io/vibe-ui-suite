@@ -149,10 +149,17 @@ def cache_all_assets(vault_json: Path = DEFAULT_VAULT_JSON, output_dir: Path = D
                 print(f"  [FAIL] {dom} ({slot}): {e}", file=sys.stderr)
                 failed.append((dom, slot, str(e)))
 
-    # Save manifest.json
+    # Save manifest.json using canonical version from version.manifest.json
+    canonical_ver = "6.5.1"
+    vm_path = ROOT_DIR / "version.manifest.json"
+    if vm_path.exists():
+        try:
+            canonical_ver = json.loads(vm_path.read_text(encoding="utf-8")).get("version", canonical_ver)
+        except Exception:
+            pass
     manifest_file = output_dir / "manifest.json"
     manifest_data = {
-        "version": "6.0.0",
+        "version": canonical_ver,
         "generated_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         "total_domains": len(manifest_records),
         "total_assets": len(results),

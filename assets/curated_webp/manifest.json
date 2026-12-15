@@ -1,39 +1,39 @@
 {
-  "version": "6.5.1",
-  "generated_at": "2026-10-13T17:01:45Z",
+  "version": "6.6.0",
+  "generated_at": "2026-12-14T14:38:13Z",
   "total_domains": 24,
   "total_assets": 48,
   "domains": {
-    "crypto_trading_web3": {
-      "card": {
-        "path": "assets\\curated_webp\\crypto_trading_web3_card.webp",
-        "status": "downloaded",
-        "width": 600,
-        "height": 400,
-        "bytes": 24622
-      },
-      "hero": {
-        "path": "assets\\curated_webp\\crypto_trading_web3_hero.webp",
-        "status": "downloaded",
-        "width": 1200,
-        "height": 800,
-        "bytes": 62630
-      }
-    },
     "beauty_clinical_wellness": {
       "card": {
         "path": "assets\\curated_webp\\beauty_clinical_wellness_card.webp",
         "status": "downloaded",
         "width": 600,
         "height": 400,
-        "bytes": 20774
+        "bytes": 14048
       },
       "hero": {
         "path": "assets\\curated_webp\\beauty_clinical_wellness_hero.webp",
         "status": "downloaded",
         "width": 1200,
         "height": 800,
-        "bytes": 57066
+        "bytes": 88182
+      }
+    },
+    "crypto_trading_web3": {
+      "card": {
+        "path": "assets\\curated_webp\\crypto_trading_web3_card.webp",
+        "status": "downloaded",
+        "width": 600,
+        "height": 400,
+        "bytes": 24502
+      },
+      "hero": {
+        "path": "assets\\curated_webp\\crypto_trading_web3_hero.webp",
+        "status": "downloaded",
+        "width": 1200,
+        "height": 800,
+        "bytes": 62268
       }
     },
     "fintech_banking": {
@@ -42,14 +42,14 @@
         "status": "downloaded",
         "width": 600,
         "height": 400,
-        "bytes": 38796
+        "bytes": 39212
       },
       "hero": {
         "path": "assets\\curated_webp\\fintech_banking_hero.webp",
         "status": "downloaded",
         "width": 1200,
         "height": 800,
-        "bytes": 121112
+        "bytes": 121120
       }
     },
     "devops_cloud_terminal": {
@@ -58,30 +58,30 @@
         "status": "downloaded",
         "width": 600,
         "height": 400,
-        "bytes": 48422
+        "bytes": 48346
       },
       "hero": {
         "path": "assets\\curated_webp\\devops_cloud_terminal_hero.webp",
         "status": "downloaded",
         "width": 1200,
         "height": 800,
-        "bytes": 163544
+        "bytes": 163490
       }
     },
     "ai_developer_platform": {
-      "hero": {
-        "path": "assets\\curated_webp\\ai_developer_platform_hero.webp",
-        "status": "downloaded",
-        "width": 1200,
-        "height": 800,
-        "bytes": 13466
-      },
       "card": {
         "path": "assets\\curated_webp\\ai_developer_platform_card.webp",
         "status": "downloaded",
         "width": 600,
         "height": 400,
-        "bytes": 5502
+        "bytes": 5522
+      },
+      "hero": {
+        "path": "assets\\curated_webp\\ai_developer_platform_hero.webp",
+        "status": "downloaded",
+        "width": 1200,
+        "height": 800,
+        "bytes": 13448
       }
     },
     "saas_b2b_enterprise": {
@@ -90,30 +90,14 @@
         "status": "downloaded",
         "width": 600,
         "height": 400,
-        "bytes": 18672
+        "bytes": 18708
       },
       "hero": {
         "path": "assets\\curated_webp\\saas_b2b_enterprise_hero.webp",
         "status": "downloaded",
         "width": 1200,
         "height": 800,
-        "bytes": 43460
-      }
-    },
-    "ecommerce_luxury_fashion": {
-      "card": {
-        "path": "assets\\curated_webp\\ecommerce_luxury_fashion_card.webp",
-        "status": "downloaded",
-        "width": 600,
-        "height": 400,
-        "bytes": 32884
-      },
-      "hero": {
-        "path": "assets\\curated_webp\\ecommerce_luxury_fashion_hero.webp",
-        "status": "downloaded",
-        "width": 1200,
-        "height": 800,
-        "bytes": 78096
+        "bytes": 44076
       }
     },
     "ecommerce_mass_market": {
@@ -122,46 +106,46 @@
         "status": "downloaded",
         "width": 600,
         "height": 400,
-        "bytes": 32870
+        "bytes": 33278
       },
       "hero": {
         "path": "assets\\curated_webp\\ecommerce_mass_market_hero.webp",
         "status": "downloaded",
         "width": 1200,
         "height": 800,
-        "bytes": 86142
+        "bytes": 86392
       }
     },
-    "real_estate_architecture": {
+    "ecommerce_luxury_fashion": {
+      "card": {
+        "path": "assets\\curated_webp\\ecommerce_luxury_fashion_card.webp",
+        "status": "downloaded",
+        "width": 600,
+        "height": 400,
+        "bytes": 32312
+      },
       "hero": {
-        "path": "assets\\curated_webp\\real_estate_architecture_hero.webp",
+        "path": "assets\\curated_webp\\ecommerce_luxury_fashion_hero.webp",
         "status": "downloaded",
         "width": 1200,
         "height": 800,
-        "bytes": 148804
-      },
+        "bytes": 78000
+      }
+    },
+    "real_estate_architecture": {
       "card": {
         "path": "assets\\curated_webp\\real_estate_architecture_card.webp",
         "status": "downloaded",
         "width": 600,
         "height": 400,
-        "bytes": 44994
-      }
-    },
-    "education_edtech_lms": {
-      "card": {
-        "path": "assets\\curated_webp\\education_edtech_lms_card.webp",
-        "status": "downloaded",
-        "width": 600,
-        "height": 400,
-        "bytes": 31476
+        "bytes": 44582
       },
       "hero": {
-        "path": "assets\\curated_webp\\education_edtech_lms_hero.webp",
+        "path": "assets\\curated_webp\\real_estate_architecture_hero.webp",
         "status": "downloaded",
         "width": 1200,
         "height": 800,
-        "bytes": 78220
+        "bytes": 147228
       }
     },
     "healthcare_hospital_medical": {
@@ -170,14 +154,30 @@
         "status": "downloaded",
         "width": 600,
         "height": 400,
-        "bytes": 15478
+        "bytes": 15536
       },
       "hero": {
         "path": "assets\\curated_webp\\healthcare_hospital_medical_hero.webp",
         "status": "downloaded",
         "width": 1200,
         "height": 800,
-        "bytes": 47484
+        "bytes": 47452
+      }
+    },
+    "education_edtech_lms": {
+      "card": {
+        "path": "assets\\curated_webp\\education_edtech_lms_card.webp",
+        "status": "downloaded",
+        "width": 600,
+        "height": 400,
+        "bytes": 31550
+      },
+      "hero": {
+        "path": "assets\\curated_webp\\education_edtech_lms_hero.webp",
+        "status": "downloaded",
+        "width": 1200,
+        "height": 800,
+        "bytes": 78268
       }
     },
     "creative_portfolio_agency": {
@@ -186,14 +186,14 @@
         "status": "downloaded",
         "width": 600,
         "height": 400,
-        "bytes": 22274
+        "bytes": 22590
       },
       "hero": {
         "path": "assets\\curated_webp\\creative_portfolio_agency_hero.webp",
         "status": "downloaded",
         "width": 1200,
         "height": 800,
-        "bytes": 52484
+        "bytes": 52590
       }
     },
     "media_editorial_magazine": {
@@ -202,14 +202,14 @@
         "status": "downloaded",
         "width": 600,
         "height": 400,
-        "bytes": 25324
+        "bytes": 25374
       },
       "hero": {
         "path": "assets\\curated_webp\\media_editorial_magazine_hero.webp",
         "status": "downloaded",
         "width": 1200,
         "height": 800,
-        "bytes": 77970
+        "bytes": 78558
       }
     },
     "food_restaurant_cafe": {
@@ -218,14 +218,14 @@
         "status": "downloaded",
         "width": 600,
         "height": 400,
-        "bytes": 56306
+        "bytes": 56130
       },
       "hero": {
         "path": "assets\\curated_webp\\food_restaurant_cafe_hero.webp",
         "status": "downloaded",
         "width": 1200,
         "height": 800,
-        "bytes": 183028
+        "bytes": 182644
       }
     },
     "travel_hospitality_tourism": {
@@ -234,30 +234,30 @@
         "status": "downloaded",
         "width": 600,
         "height": 400,
-        "bytes": 44876
+        "bytes": 44832
       },
       "hero": {
         "path": "assets\\curated_webp\\travel_hospitality_tourism_hero.webp",
         "status": "downloaded",
         "width": 1200,
         "height": 800,
-        "bytes": 151338
+        "bytes": 152494
       }
     },
     "legal_compliance_law": {
-      "hero": {
-        "path": "assets\\curated_webp\\legal_compliance_law_hero.webp",
-        "status": "downloaded",
-        "width": 1200,
-        "height": 800,
-        "bytes": 52244
-      },
       "card": {
         "path": "assets\\curated_webp\\legal_compliance_law_card.webp",
         "status": "downloaded",
         "width": 600,
         "height": 400,
-        "bytes": 19376
+        "bytes": 19444
+      },
+      "hero": {
+        "path": "assets\\curated_webp\\legal_compliance_law_hero.webp",
+        "status": "downloaded",
+        "width": 1200,
+        "height": 800,
+        "bytes": 51444
       }
     },
     "gaming_entertainment_streaming": {
@@ -266,30 +266,14 @@
         "status": "downloaded",
         "width": 600,
         "height": 400,
-        "bytes": 22454
+        "bytes": 22576
       },
       "hero": {
         "path": "assets\\curated_webp\\gaming_entertainment_streaming_hero.webp",
         "status": "downloaded",
         "width": 1200,
         "height": 800,
-        "bytes": 52840
-      }
-    },
-    "automotive_ev_mobility": {
-      "card": {
-        "path": "assets\\curated_webp\\automotive_ev_mobility_card.webp",
-        "status": "downloaded",
-        "width": 600,
-        "height": 400,
-        "bytes": 39932
-      },
-      "hero": {
-        "path": "assets\\curated_webp\\automotive_ev_mobility_hero.webp",
-        "status": "downloaded",
-        "width": 1200,
-        "height": 800,
-        "bytes": 115074
+        "bytes": 52836
       }
     },
     "logistics_supply_chain": {
@@ -298,14 +282,30 @@
         "status": "downloaded",
         "width": 600,
         "height": 400,
-        "bytes": 72088
+        "bytes": 72150
       },
       "hero": {
         "path": "assets\\curated_webp\\logistics_supply_chain_hero.webp",
         "status": "downloaded",
         "width": 1200,
         "height": 800,
-        "bytes": 224086
+        "bytes": 223216
+      }
+    },
+    "automotive_ev_mobility": {
+      "card": {
+        "path": "assets\\curated_webp\\automotive_ev_mobility_card.webp",
+        "status": "downloaded",
+        "width": 600,
+        "height": 400,
+        "bytes": 40180
+      },
+      "hero": {
+        "path": "assets\\curated_webp\\automotive_ev_mobility_hero.webp",
+        "status": "downloaded",
+        "width": 1200,
+        "height": 800,
+        "bytes": 114746
       }
     },
     "energy_greentech_sustainability": {
@@ -314,14 +314,14 @@
         "status": "downloaded",
         "width": 600,
         "height": 400,
-        "bytes": 76050
+        "bytes": 76178
       },
       "hero": {
         "path": "assets\\curated_webp\\energy_greentech_sustainability_hero.webp",
         "status": "downloaded",
         "width": 1200,
         "height": 800,
-        "bytes": 288424
+        "bytes": 288154
       }
     },
     "nonprofit_charity_social": {
@@ -330,30 +330,30 @@
         "status": "downloaded",
         "width": 600,
         "height": 400,
-        "bytes": 33478
+        "bytes": 33376
       },
       "hero": {
         "path": "assets\\curated_webp\\nonprofit_charity_social_hero.webp",
         "status": "downloaded",
         "width": 1200,
         "height": 800,
-        "bytes": 87596
+        "bytes": 87984
       }
     },
     "personal_branding_creator": {
-      "hero": {
-        "path": "assets\\curated_webp\\personal_branding_creator_hero.webp",
-        "status": "downloaded",
-        "width": 1200,
-        "height": 800,
-        "bytes": 24678
-      },
       "card": {
         "path": "assets\\curated_webp\\personal_branding_creator_card.webp",
         "status": "downloaded",
         "width": 600,
         "height": 400,
-        "bytes": 8360
+        "bytes": 8298
+      },
+      "hero": {
+        "path": "assets\\curated_webp\\personal_branding_creator_hero.webp",
+        "status": "downloaded",
+        "width": 1200,
+        "height": 800,
+        "bytes": 24436
       }
     },
     "cybersecurity_identity_auth": {
@@ -362,14 +362,14 @@
         "status": "downloaded",
         "width": 1200,
         "height": 800,
-        "bytes": 48130
+        "bytes": 47866
       },
       "card": {
         "path": "assets\\curated_webp\\cybersecurity_identity_auth_card.webp",
         "status": "downloaded",
         "width": 600,
         "height": 400,
-        "bytes": 18636
+        "bytes": 18518
       }
     },
     "general_modern_saas": {
@@ -378,14 +378,14 @@
         "status": "downloaded",
         "width": 600,
         "height": 400,
-        "bytes": 20360
+        "bytes": 20400
       },
       "hero": {
         "path": "assets\\curated_webp\\general_modern_saas_hero.webp",
         "status": "downloaded",
         "width": 1200,
         "height": 800,
-        "bytes": 50046
+        "bytes": 49968
       }
     }
   }

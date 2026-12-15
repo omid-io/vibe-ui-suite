@@ -9,7 +9,7 @@ import { VISUAL_CHEMISTRIES } from './index';
 import { auditCode } from './audit';
 import { startMcpServer } from './mcp';
 
-const VERSION = '6.5.1';
+const VERSION = '6.6.0';
 
 interface SwarmCliOptions {
   output?: string;
@@ -62,7 +62,7 @@ function printHelp() {
   --verify-existing   Verify the existing --output artifact without regenerating it
   -f, --force        Overwrite existing files (creates automated .bak backups)
   -y, --yes          Non-interactive mode (use defaults without prompting)
-  --chemistry <1-5>  Select visual chemistry in non-interactive mode
+  --chemistry <1-8>  Select visual chemistry in non-interactive mode
   --editor <1-5>     Select target AI editor in non-interactive mode (1: Cursor, 2: Claude, 3: Windsurf, 4: Copilot/Antigravity, 5: All)
   --dry-run          Preview file operations without making actual modifications
   -v, --version      Show CLI version
@@ -286,6 +286,9 @@ async function handleInit(options: CliOptions) {
     '3': 'NEOBRUTALISM',
     '4': 'SWISS_EDITORIAL',
     '5': 'STRIPE_CRISP_LIGHT',
+    '6': 'APPLE_CUPERTINO',
+    '7': 'CLAYMORPHISM',
+    '8': 'CINEMATIC_MOTION',
   };
 
   if (isInteractive) {
@@ -298,14 +301,17 @@ async function handleInit(options: CliOptions) {
       console.log('\x1b[1mInitialize Vibe UI in current workspace:\x1b[0m\n');
 
       // 1. Select Visual Chemistry
-      console.log('\x1b[36m1. Select Visual Chemistry:\x1b[0m');
+      console.log('\x1b[36m1. Select Visual Chemistry (All Light-First + OLED Cockpit Dark Layer):\x1b[0m');
       console.log('  [1] Minimalist SaaS (Monochrome restraint, high signal - Recommended)');
-      console.log('  [2] Luxury Glass 2.0 (Specular Fresnel, deep dark, gold accents)');
+      console.log('  [2] Luxury Glass 2.0 (Luminous alabaster, specular Fresnel, OLED cockpit)');
       console.log('  [3] Neobrutalism (Hard 3px black offset shadows, bold high saturation)');
       console.log('  [4] Swiss Editorial (Asymmetric grid, typography-first, high contrast)');
       console.log('  [5] Stripe Crisp Light (Developer docs, precision micro-borders)');
+      console.log('  [6] Apple Cupertino Fluid (Tinted light canvas, squircle curvature, translucent chrome)');
+      console.log('  [7] Claymorphism (3D soft tactile pillowy surfaces)');
+      console.log('  [8] Cinematic Motion & Depth (Light-first showcase + ambient media shelf)');
 
-      chemChoice = (await prompt(rl, 'Choice [1-5] (default: 1): ')).trim() || '1';
+      chemChoice = (await prompt(rl, 'Choice [1-8] (default: 1): ')).trim() || '1';
 
       // 2. Select AI Editor
       console.log('\n\x1b[36m2. Select AI Coding Environment:\x1b[0m');

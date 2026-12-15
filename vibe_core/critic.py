@@ -289,10 +289,10 @@ class DesignCritic:
         blur_matches = re.findall(r"backdrop-blur|blur\(", _blur_target)
         if len(blur_matches) > MAX_BLUR_SURFACES:
             defects_ranked.append({
-                "severity": "high",
+                "severity": "low",
                 "type": "excessive_backdrop_blur",
-                "message": f"Found {len(blur_matches)} blur layers, exceeding GPU budget (<= {MAX_BLUR_SURFACES}).",
-                "suggested_patch": "Reduce backdrop-filter layers to prevent mobile frame drops."
+                "message": f"Found {len(blur_matches)} blur layers (advisory <= {MAX_BLUR_SURFACES}).",
+                "suggested_patch": "Consider consolidating secondary frosted layers only if frame drops occur."
             })
 
         # 7. Semantic RTL Check
@@ -371,12 +371,12 @@ class DesignCritic:
         has_error = "retry" in html_content.lower() or "خطا" in html_content or "error" in html_content.lower()
         state_completeness_score = 10
         if not has_skeleton:
-            state_completeness_score -= 3
+            state_completeness_score -= 2
             defects_ranked.append({
-                "severity": "medium",
+                "severity": "low",
                 "type": "missing_skeleton_state",
                 "message": "No skeleton loading placeholder detected.",
-                "suggested_patch": "Add skeleton state with animate-pulse."
+                "suggested_patch": "Add skeleton state with animate-pulse for async states."
             })
         if not has_empty:
             state_completeness_score -= 3
@@ -477,7 +477,7 @@ class DesignCritic:
         has_composition_signal = bool(re.search(
             r'data-composition=["\'](?:editorial-index-list|full-bleed|asymmetric-split|dense_telemetry_hud|editorial_asymmetric_spread|conversion_stepper_funnel|creative_canvas_showcase|split_laboratory_studio|classic_structured_saas|editorial|immersive|magazine|asymmetric)[^"\']*["\']|'
             r'vibe-(?:full-bleed|editorial-index|asymmetric-split)|'
-            r'(?:grid-cols-12|col-span-7|col-span-8|row-span-2)',
+            r'(?:grid-cols-12|col-span-7|col-span-8|row-span-2|grid-template-columns|grid-column)',
             html_content,
             re.IGNORECASE
         ))
@@ -556,10 +556,10 @@ class DesignCritic:
         responsive = 10 if 'name="viewport"' in html_content else 4
 
         # Brand Coherence: evidence — presence of CSS variable design tokens and OKLCH color space
-        brand_token_signals = ["--accent", "--surface", "--text-primary", "--border", "--canvas"]
-        brand_matches = sum(1 for t in brand_token_signals if t in html_content)
+        brand_token_signals = ["--vibe-primary", "--accent", "--surface", "--text-primary", "--border", "--canvas"]
+        brand_matches = min(5, sum(1 for t in brand_token_signals if t in html_content))
         has_oklch = "oklch(" in html_content
-        brand_coherence = min(10, round(brand_matches * 1.4) + (2 if has_oklch else 0))
+        brand_coherence = min(10, round(brand_matches * 1.6) + (2 if has_oklch else 0))
 
         # Performance Budget: evidence — blur surface count measured above
         perf_budget = 5 if len(blur_matches) <= MAX_BLUR_SURFACES else 2

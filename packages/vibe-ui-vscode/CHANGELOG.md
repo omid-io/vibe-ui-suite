@@ -2,7 +2,11 @@
 
 ## [Unreleased]
 
-- Replace Playwright-specific audit guidance with the harness-native browser evidence workflow. The extension no longer implies that it installs or owns a browser runtime.
+## [6.6.0] — 2026-12-15
+
+### Added & Improved
+- **Visual Quality Phase 0/1 & Safe-Bold Compositions**: Enforced anti-card-fatigue and media-uniqueness gates, preserved `DesignDecision` compositions across all domains, added `bold_compositions.md` overflow-free primitives, and upgraded the 6-agent Dual-Mode Sovereign Swarm.
+- **Harness-Native Browser Evidence**: Replaced bundled Playwright guidance with `vibe.browser-evidence/v1` SHA-256 bound verification across `390px`, `768px`, and `1440px` viewports.
 
 
 All notable changes to the **Vibe UI (VS Code, Cursor & Open-VSX)** extension will be documented in this file.

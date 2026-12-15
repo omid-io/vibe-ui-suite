@@ -1,12 +1,12 @@
 {
   "$schema": "./schemas/version-manifest.schema.json",
-  "version": "6.5.1",
+  "version": "6.6.0",
   "codename": "Asymmetric Pod Swarm, High-Density Dashboards & Sovereign Visual Chemistries",
   "release_channel": "stable",
   "packages": {
-    "vibe-ui-suite": "6.5.1",
-    "vibe-ui-vscode": "6.5.1",
-    "vibe-ui-nextjs-starter": "6.5.1"
+    "vibe-ui-suite": "6.6.0",
+    "vibe-ui-vscode": "6.6.0",
+    "vibe-ui-nextjs-starter": "6.6.0"
   },
   "schemas": {
     "intent_contract": "v1",

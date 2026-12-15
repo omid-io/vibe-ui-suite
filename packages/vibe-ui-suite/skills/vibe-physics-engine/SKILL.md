@@ -4,7 +4,7 @@ description: Physics-based UI motion, anti-template visual architecture, Apple/L
 triggers: ["vibe coding", "add physics", "animate", "smooth UI", "framer motion", "gsap", "fluid motion", "lenis", "oklch", "spring physics", "motion review"]
 ---
 
-# ⚡ Vibe Motion & Physics Engine (v6.4.5 Core)
+# ⚡ Vibe Motion & Physics Engine
 
 ## 🎯 Purpose
 The `vibe-physics-engine` powers bespoke, high-framerate visual and interactive experiences anchored in **The Two Golden Pillars**:
@@ -135,7 +135,7 @@ For high-contrast glassmorphism surfaces:
     background: var(--surface-opaque, #ffffff) !important; /* Fully opaque surface adaptive to light mode */
   }
   .dark .vibe-glass {
-    background: var(--surface-opaque-dark, #09090b) !important;
+    background: var(--surface-opaque-dark, #0b0f19) !important;
   }
 }
 ```

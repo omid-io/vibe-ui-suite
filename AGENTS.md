@@ -4,16 +4,16 @@
 
 ---
 
-## 1. Core Architecture: Sovereign Foreman & Background Swarm
+## 1. Core Architecture: Sovereign Foreman & Dual-Mode Swarm
 All UI design in this repository executes via `vibe-ui-agent` (Sovereign Swarm Foreman):
-- **Single Point of Contact & Zero-Chat-Spam Invariant:** The host agent dispatches `vibe-ui-agent` via `invoke_subagent`. `vibe-ui-agent` executes the 5-phase swarm silently in the background (via `python vibe_cli.py swarm "<prompt>" --json`) without polluting the primary conversation with intermediate subagent turns.
-- **The 5 Autonomous Stations:**
-  1. **Phase 1 (Concept & Intent):** Macro Concept Manifest (Domain, Psychographics, Spatial Flow).
-  2. **Phase 2 (Trend & Asset Mining):** GitHub >10k stars, Uiverse micro-interactions, and Living Media Shelf.
-  3. **Phase 3 (Art Direction):** Binding Design Style Blueprint (OKLCH tokens, typography scales, hierarchy).
-  4. **Phase 4 (Master Engineering Build):** Pristine single-author HTML/React markup with spring physics and zero seams.
-  5. **Phase 5 (Adversarial Inspection Gate):** Multi-viewport headless screenshots (1440px / 390px), WCAG AA contrast (>=4.5:1), and 0px overflow closed-loop healing (<=3 loops).
-- **Consolidated Delivery:** `vibe-ui-agent` delivers the final verified artifact, screenshots, and audit metrics in a single consolidated presentation.
+- **Single Point of Contact & Fail-Closed Anti-Laziness:** The host agent dispatches `vibe-ui-agent` via `invoke_subagent`. On Turn 1, `vibe-ui-agent` verifies required tools (`invoke_subagent`, `run_command`, `read_file`/`view_file`) and aborts with `BLOCKED: Missing runtime tools (...)` if missing—never falling back to single-turn inline HTML.
+- **Default Mode (Custom Apps, Dashboards, Redesigns, API-Backed UIs):** Orchestrates a real LLM subagent swarm via `invoke_subagent`:
+  1. **Phase 1 (Parallel Discovery & Visual Research):** `vibe-concept-architect` (inspects target backend/API/routes, builds Macro Concept Manifest + signature delights) + `vibe-trend-hunter` (visual trend hunting via `search_web` + real reference PNGs in `<target_dir>/.vibe/references/` + `python vibe_cli.py inspire`).
+  2. **Phase 2 (Art Direction):** `vibe-art-director` (8 Unified Visual Chemistries, 5-Pillar "WOW!" Craft, Light-First Canonical Standard, Anti-Suffocating Rule, expressive `oklch(...)` palette freedom, `:focus-visible`, `@media (prefers-reduced-motion: reduce)`).
+  3. **Phase 3 (Master Engineering Build):** `vibe-master-builder` (writes custom API-wired code directly to target file with depth/lighting/choreographed motion/editorial drama, zero raw Unicode emojis).
+  4. **Phase 4 (Closed-Loop Gate, max 3 heal iterations):** `vibe-tech-auditor` (`python vibe_cli.py inspect <target> --json` 0 FAILs, `python vibe_cli.py critique <target>` not `REJECTED_CRITICAL`, syntax checks `node -c` / `tsc --noEmit`) + `vibe-visual-auditor` (real rendered screenshots at `390x844`, `768x1024`, `1440x900` via exposed browser MCP tools or isolated headless Playwright without touching the user's personal Chrome, comparative visual PNG inspection against `.vibe/references/*.png`, semantic image & "WOW!" craft gate, 0px overflow, 0 console errors, `<target_dir>/.vibe/browser-evidence.json` validated via `python vibe_cli.py browser-evidence validate`).
+- **Quick Prototype Mode (`vibe_cli.py swarm`):** `python vibe_cli.py swarm "<prompt>" --json` is explicitly scoped ONLY to quick static marketing prototypes and CI smoke tests.
+- **Consolidated Delivery & Persistent Audit Report:** `vibe-ui-agent` writes `<target_dir>/.vibe/VIBE_UI_REPORT.md` logging every phase's subagent IDs, search URLs, `inspire` matches, internal assets/skills used, `inspect`/syntax outputs, and honest visual critique, then delivers a consolidated summary with a verifiable Proof Receipt.
 
 ---
 
@@ -26,7 +26,7 @@ All UI design in this repository executes via `vibe-ui-agent` (Sovereign Swarm F
 - **Anti-Suffocating Rule (Absolute Prohibition of Flat Muddy Dark Themes):** NEVER generate flat, pitch-black (`#000000`, `#0a0a0a`) or muddy grey voids with dull low-contrast text. Dark theme is strictly a SECONDARY layer. When implemented, it must feel like a premium OLED cockpit:
   - Deep midnight blue/slate foundations (`#0b0f19`, `#0f172a`), NOT dirty charcoal.
   - Specular glass highlights (`box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08)`), luminous neon badges, and crisp AA/AAA contrast ratios.
-- **On-Demand RTL Protocol:** Root stays `dir="ltr"`. Persian text is scoped with Vazirmatn fallback, `<bdi>` token isolation, and non-mirrored coordinates per `RTL.md`.
+- **On-Demand RTL Protocol:** Native Persian-only apps use `<html lang="fa" dir="rtl">` + `<bdi dir="ltr">` for `@handles`/URLs/numbers/code (`direction: ltr !important`); bilingual/LTR-first apps keep `<html dir="ltr">` + scoped `dir="rtl"` + `<bdi dir="ltr">` with non-mirrored coordinates and Vazirmatn fallback per `RTL.md`.
 ---
 
 ## 3. Mandatory Multi-Registry Release Law ("Publish")

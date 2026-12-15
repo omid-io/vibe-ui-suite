@@ -4,7 +4,7 @@ description: Streamlined intent expansion engine that synthesizes architectural 
 triggers: ["expand intent", "auto-spec", "read my mind", "full architecture", "scale this", "deepen constraints", "lazy prompt", "complete website design", "requirements spec"]
 ---
 
-# 🧠 Autonomous Intent Expander (v6.4.5 Architecture Core)
+# 🧠 Autonomous Intent Expander
 
 ## 🎯 Purpose & Philosophy
 The `autonomous-intent-expander` skill eliminates friction and interrogation fatigue while preventing blind hallucinations. When a user provides a minimal or ambiguous prompt (e.g., *"Build gym website"*, *"Design aesthetic dental clinic website"*), this engine applies **opinionated default inference** strictly governed by **The 5 Immutable Execution Gates (پروتکل ۵ مرحله ای مهندسی شاهکار)**:
@@ -28,20 +28,22 @@ The `autonomous-intent-expander` skill eliminates friction and interrogation fat
      Never blindly guess transaction logic, payment split math, HIPAA/GDPR constraints, or authentication models. If critical information is missing that changes liability or data integrity, surface the exact decision fork.
 
 2. **Domain Archetype & 24 Taxonomy Classification:**
-   The expander queries `scripts/search.py` (<10ms zero-token retrieval) and aligns with the 24 canonical domains in `data/taxonomy.json`, 24 architectural blueprints in `data/domain_blueprints.json`, and 26 orthogonal style families in `data/styles.json`:
+   The expander queries `vibe_cli.py` (<10ms local retrieval) and aligns with the 24 canonical domains in `data/taxonomy.json`, 24 architectural blueprints in `data/domain_blueprints.json`, and 26 orthogonal style families in `data/styles.json`:
    - `beauty_clinical_wellness` (Quiet Luxury / Soft Humanist / Warm Light)
    - `fintech_banking` (Clean Stripe / Minimal Swiss / High-Trust Light)
-   - `crypto_trading_web3` (Linear Dark / Terminal HUD / Live Telemetry)
-   - `devops_cloud_terminal` (Data-Dense Terminal / Linear Dark)
+   - `crypto_trading_web3` (Light-First with OLED Midnight Cockpit `#0b0f19` / Terminal HUD / Live Telemetry)
+   - `devops_cloud_terminal` (Light-First with OLED Midnight Cockpit `#0b0f19` / Data-Dense Terminal)
    - `saas_b2b_enterprise` (Clean Stripe / Minimal Swiss / Executive ROI)
-   - `ai_developer_platform` (Linear Dark / Modern Glass 2.0 / Reasoning HUD)
+   - `ai_developer_platform` (Minimalist SaaS / Modern Glass 2.0 / Reasoning HUD)
    - `creative_portfolio_agency` (Neo-Brutalism / Editorial / Magnetic Bento)
    - Plus 17 additional specialized domains with bilingual Persian/English blueprints.
    - **Stack-Sensor Integration:** Automatically detects React 18/19, Tailwind v3/v4, and existing CSS tokens via `vibe_core.stack_sensor`.
 
-2.1. **Fast Zero-Token Retrieval Command:**
+2.1. **Fast Zero-Token Retrieval Commands:**
    ```bash
-   python scripts/search.py "<user prompt>" --pretty
+   python vibe_cli.py search "<user prompt>"
+   python vibe_cli.py plan "<user prompt>"
+   python vibe_cli.py inspire "<query>" --json
    ```
 
 3. **The 6-Dimensional Streamlined Architecture:**
@@ -62,7 +64,7 @@ When requested or when compiling specs for downstream build pipelines, `autonomo
 ```json
 {
   "$schema": "../../schemas/design-spec.v1.schema.json",
-  "spec_version": "6.4.5",
+  "spec_version": "2.4.0",
   "domain_archetype": "HIGH_PERFORMANCE_SAAS",
   "visual_chemistry": "STRIPE_CRISP_LIGHT",
   "core_parameters": {

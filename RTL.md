@@ -23,16 +23,16 @@ RTL is **NOT** a base global intrusive constraint that applies to all projects. 
 
 ---
 
-## 📐 2. The Non-Mirrored Layout Law (Fixed-Structure Semantic RTL)
+## 📐 2. Standardized RTL Mode Selection (Native Persian vs. Bilingual LTR-First)
 
-**Absolute Prohibition of Layout Inversion / Mirroring:**
-- Switching to Persian / RTL **MUST NEVER** mirror or flip the physical UI structure.
-- **Window Chrome:** macOS traffic lights (red, yellow, green dots) remain fixed on the top-left.
-- **Header & Navigation:** The brand logo remains on the left; navigation links and actions remain in their logical positions.
-- **Bento Grids & Layout Columns:** 1-2-3 column grids, asymmetrical bento cards, and dashboard panels maintain their exact physical coordinate ordering (left remains left, right remains right).
-- **Interactive Controls:** Faders, sliders, knobs, step indicators, and buttons do not reverse their spatial mechanics.
-- **Root Document Anchor:** The root document container remains `dir="ltr"`.
-- **Scoped Directionality:** Only Persian text blocks (headings, paragraphs, labels) receive `dir="rtl"` (or Persian text alignment). English text and code blocks strictly remain `dir="ltr"`.
+1. **Native Persian-Only Apps (`<html lang="fa" dir="rtl">`):**
+   - When the entire product interface is natively Persian, set `<html lang="fa" dir="rtl">` on the root document.
+   - Wrap all `@handles`, URLs, numbers, metrics, and mixed Latin tokens in `<bdi dir="ltr">...</bdi>`.
+   - Keep code blocks, CLI commands, and technical telemetry strictly `direction: ltr !important; text-align: left !important;`.
+
+2. **Bilingual / LTR-First Apps (`<html dir="ltr">` + Scoped `dir="rtl"`):**
+   - When an application is bilingual or LTR-first (e.g., developer dashboards, macOS window chrome, or LTR-anchored tools with Persian localization), keep `<html lang="en" dir="ltr">` on the root container so macro layout coordinates (window traffic lights, left-anchored brand logo, grid column ordering, sliders/faders) never invert.
+   - Apply scoped `dir="rtl"` strictly to Persian text blocks (headings, paragraphs, labels) alongside `<bdi dir="ltr">` for mixed inline tokens.
 
 ---
 

@@ -9,7 +9,9 @@ export type VisualChemistryId =
   | 'NEOBRUTALISM'
   | 'SWISS_EDITORIAL'
   | 'STRIPE_CRISP_LIGHT'
-  | 'CLAYMORPHISM';
+  | 'APPLE_CUPERTINO'
+  | 'CLAYMORPHISM'
+  | 'CINEMATIC_MOTION';
 
 export interface ChemistryColors {
   canvas: string;
@@ -61,13 +63,13 @@ export const VISUAL_CHEMISTRIES: Record<VisualChemistryId, VisualChemistry> = {
       ring: 'oklch(0.55 0.22 260)',
     },
     darkColors: {
-      canvas: 'oklch(0.14 0.005 264)',
-      surface: 'oklch(0.18 0.008 264)',
-      border: 'oklch(0.28 0.01 264)',
+      canvas: 'oklch(0.16 0.025 260)',
+      surface: 'oklch(0.20 0.028 260)',
+      border: 'oklch(0.30 0.025 260)',
       primaryAccent: 'oklch(0.65 0.22 260)',
       onPrimaryAccent: 'oklch(0.99 0 0)',
-      textPrimary: 'oklch(0.98 0.002 264)',
-      textMuted: 'oklch(0.65 0.015 264)',
+      textPrimary: 'oklch(0.98 0.002 260)',
+      textMuted: 'oklch(0.70 0.015 260)',
       ring: 'oklch(0.65 0.22 260)',
     },
     typography: {
@@ -84,10 +86,10 @@ export const VISUAL_CHEMISTRIES: Record<VisualChemistryId, VisualChemistry> = {
   LUXURY_GLASS_2: {
     id: 'LUXURY_GLASS_2',
     name: 'Luxury Glassmorphism 2.0',
-    tagline: 'Deep dark substrates with specular highlights and gold accents',
+    tagline: 'Luminous light alabaster with specular Fresnel highlights and secondary OLED cockpit',
     colors: {
-      canvas: 'oklch(0.97 0.01 85)',
-      surface: 'oklch(1 0 0 / 0.85)',
+      canvas: 'oklch(0.985 0.006 85)',
+      surface: 'oklch(1 0 0 / 0.88)',
       border: 'oklch(0.75 0.12 85 / 0.4)',
       primaryAccent: 'oklch(0.65 0.18 85)',
       onPrimaryAccent: 'oklch(0.12 0.02 85)',
@@ -96,13 +98,13 @@ export const VISUAL_CHEMISTRIES: Record<VisualChemistryId, VisualChemistry> = {
       ring: 'oklch(0.65 0.18 85)',
     },
     darkColors: {
-      canvas: 'oklch(0.12 0.015 280)',
-      surface: 'oklch(0.18 0.02 280 / 0.75)',
+      canvas: 'oklch(0.16 0.025 260)',
+      surface: 'oklch(0.20 0.028 260 / 0.82)',
       border: 'oklch(0.75 0.15 85 / 0.35)',
       primaryAccent: 'oklch(0.78 0.16 85)',
       onPrimaryAccent: 'oklch(0.12 0.02 85)',
       textPrimary: 'oklch(0.98 0.005 85)',
-      textMuted: 'oklch(0.70 0.03 85)',
+      textMuted: 'oklch(0.72 0.03 85)',
       ring: 'oklch(0.78 0.16 85)',
     },
     typography: {
@@ -131,13 +133,13 @@ export const VISUAL_CHEMISTRIES: Record<VisualChemistryId, VisualChemistry> = {
       ring: 'oklch(0.15 0.01 95)',
     },
     darkColors: {
-      canvas: 'oklch(0.15 0.01 95)',
-      surface: 'oklch(0.20 0.015 95)',
+      canvas: 'oklch(0.16 0.025 260)',
+      surface: 'oklch(0.21 0.028 260)',
       border: 'oklch(0.95 0.01 95)',
       primaryAccent: 'oklch(0.82 0.20 135)',
       onPrimaryAccent: 'oklch(0.10 0.01 95)',
       textPrimary: 'oklch(0.96 0.01 95)',
-      textMuted: 'oklch(0.70 0.02 95)',
+      textMuted: 'oklch(0.72 0.02 260)',
       ring: 'oklch(0.82 0.20 135)',
     },
     typography: {
@@ -166,13 +168,13 @@ export const VISUAL_CHEMISTRIES: Record<VisualChemistryId, VisualChemistry> = {
       ring: 'oklch(0.58 0.24 28)',
     },
     darkColors: {
-      canvas: 'oklch(0.13 0.005 80)',
-      surface: 'oklch(0.17 0.008 80)',
-      border: 'oklch(0.35 0.005 80)',
+      canvas: 'oklch(0.16 0.025 260)',
+      surface: 'oklch(0.20 0.028 260)',
+      border: 'oklch(0.35 0.02 260)',
       primaryAccent: 'oklch(0.68 0.22 28)',
       onPrimaryAccent: 'oklch(0.12 0.005 80)',
       textPrimary: 'oklch(0.95 0.005 80)',
-      textMuted: 'oklch(0.65 0.01 80)',
+      textMuted: 'oklch(0.70 0.015 260)',
       ring: 'oklch(0.68 0.22 28)',
     },
     typography: {
@@ -201,13 +203,13 @@ export const VISUAL_CHEMISTRIES: Record<VisualChemistryId, VisualChemistry> = {
       ring: 'oklch(0.55 0.22 265)',
     },
     darkColors: {
-      canvas: 'oklch(0.13 0.005 265)',
-      surface: 'oklch(0.17 0.008 265)',
-      border: 'oklch(0.26 0.01 265)',
+      canvas: 'oklch(0.20 0.03 260)',
+      surface: 'oklch(0.24 0.03 260)',
+      border: 'oklch(0.32 0.025 260)',
       primaryAccent: 'oklch(0.65 0.22 265)',
       onPrimaryAccent: 'oklch(0.99 0 0)',
       textPrimary: 'oklch(0.98 0 0)',
-      textMuted: 'oklch(0.65 0.01 265)',
+      textMuted: 'oklch(0.72 0.015 260)',
       ring: 'oklch(0.65 0.22 265)',
     },
     typography: {
@@ -219,6 +221,41 @@ export const VISUAL_CHEMISTRIES: Record<VisualChemistryId, VisualChemistry> = {
       springStiffness: 320,
       dampingRatio: 0.88,
       lerpAlpha: '1 - Math.exp(-16 * dt)',
+    },
+  },
+  APPLE_CUPERTINO: {
+    id: 'APPLE_CUPERTINO',
+    name: 'Apple Cupertino Fluid',
+    tagline: 'Natural tinted light canvas, continuous squircle curvature, and frosted translucent chrome',
+    colors: {
+      canvas: 'oklch(0.975 0.005 250)',
+      surface: 'oklch(1 0 0 / 0.78)',
+      border: 'oklch(0.88 0.01 250 / 0.6)',
+      primaryAccent: 'oklch(0.58 0.22 255)',
+      onPrimaryAccent: 'oklch(0.99 0 0)',
+      textPrimary: 'oklch(0.16 0.015 260)',
+      textMuted: 'oklch(0.46 0.02 260)',
+      ring: 'oklch(0.58 0.22 255)',
+    },
+    darkColors: {
+      canvas: 'oklch(0.16 0.025 260)',
+      surface: 'oklch(0.21 0.028 260 / 0.80)',
+      border: 'oklch(0.35 0.02 260 / 0.45)',
+      primaryAccent: 'oklch(0.66 0.21 255)',
+      onPrimaryAccent: 'oklch(0.99 0 0)',
+      textPrimary: 'oklch(0.98 0.004 250)',
+      textMuted: 'oklch(0.72 0.015 260)',
+      ring: 'oklch(0.66 0.21 255)',
+    },
+    typography: {
+      display: '-apple-system, BlinkMacSystemFont, "SF Pro Display", Vazirmatn, Inter, sans-serif',
+      body: '-apple-system, BlinkMacSystemFont, "SF Pro Text", Vazirmatn, Inter, sans-serif',
+      mono: 'SF Mono, JetBrains Mono, monospace',
+    },
+    physics: {
+      springStiffness: 260,
+      dampingRatio: 0.86,
+      lerpAlpha: '1 - Math.exp(-14 * dt)',
     },
   },
   CLAYMORPHISM: {
@@ -236,13 +273,13 @@ export const VISUAL_CHEMISTRIES: Record<VisualChemistryId, VisualChemistry> = {
       ring: 'oklch(0.58 0.22 265)',
     },
     darkColors: {
-      canvas: 'oklch(0.18 0.02 260)',
-      surface: 'oklch(0.24 0.025 260)',
-      border: 'oklch(0.32 0.02 260)',
+      canvas: 'oklch(0.20 0.03 260)',
+      surface: 'oklch(0.25 0.03 260)',
+      border: 'oklch(0.35 0.025 260)',
       primaryAccent: 'oklch(0.68 0.22 265)',
       onPrimaryAccent: 'oklch(0.99 0 0)',
       textPrimary: 'oklch(0.98 0 0)',
-      textMuted: 'oklch(0.70 0.02 260)',
+      textMuted: 'oklch(0.72 0.02 260)',
       ring: 'oklch(0.68 0.22 265)',
     },
     typography: {
@@ -254,6 +291,41 @@ export const VISUAL_CHEMISTRIES: Record<VisualChemistryId, VisualChemistry> = {
       springStiffness: 240,
       dampingRatio: 0.82,
       lerpAlpha: '1 - Math.exp(-14 * dt)',
+    },
+  },
+  CINEMATIC_MOTION: {
+    id: 'CINEMATIC_MOTION',
+    name: 'Cinematic Motion & Depth',
+    tagline: 'Light-first editorial showcase with high-contrast scrims, ambient media shelf, and OLED cockpit dark layer',
+    colors: {
+      canvas: 'oklch(0.99 0.002 250)',
+      surface: 'oklch(0.975 0.004 250)',
+      border: 'oklch(0.90 0.008 250)',
+      primaryAccent: 'oklch(0.56 0.23 260)',
+      onPrimaryAccent: 'oklch(0.99 0 0)',
+      textPrimary: 'oklch(0.15 0.02 260)',
+      textMuted: 'oklch(0.46 0.02 260)',
+      ring: 'oklch(0.56 0.23 260)',
+    },
+    darkColors: {
+      canvas: 'oklch(0.16 0.025 260)',
+      surface: 'oklch(0.20 0.028 260)',
+      border: 'oklch(0.32 0.025 260)',
+      primaryAccent: 'oklch(0.68 0.22 260)',
+      onPrimaryAccent: 'oklch(0.99 0 0)',
+      textPrimary: 'oklch(0.98 0.004 250)',
+      textMuted: 'oklch(0.72 0.015 260)',
+      ring: 'oklch(0.68 0.22 260)',
+    },
+    typography: {
+      display: 'Vazirmatn, Plus Jakarta Sans, Inter, sans-serif',
+      body: 'Vazirmatn, Inter, system-ui, sans-serif',
+      mono: 'JetBrains Mono, monospace',
+    },
+    physics: {
+      springStiffness: 210,
+      dampingRatio: 0.88,
+      lerpAlpha: '1 - Math.exp(-10 * dt)',
     },
   },
 };

@@ -7,7 +7,7 @@ Features:
 - 24 Distinct Domain Signature Interactive Widgets
 - Functional Living React 19 State (useState, conditional tabs, sliders, toggles)
 - Explicit Synthetic Data Demarcation (data-origin="synthetic_demo")
-- Full WCAG AAA / AA Contrast & Semantic RTL BiDi Isolation (<bdi>)
+- Full WCAG AAA / AA Contrast & Semantic RTL BiDi Isolation (<bdi dir="ltr">)
 """
 
 from typing import Dict, Any, Optional
@@ -453,7 +453,7 @@ class InterfaceGenerator:
                       onClick={{() => setIsLiveActive(prev => !prev)}}
                       className="text-[11px] font-mono px-3 py-1.5 rounded border border-emerald-500/30 text-emerald-400 bg-emerald-950/40 min-h-[44px] inline-flex items-center"
                     >
-                      <bdi>{{isLiveActive ? "LIVE_TELEMETRY: ACTIVE" : "PAUSED"}}</bdi>
+                      <bdi dir="ltr">{{isLiveActive ? "LIVE_TELEMETRY: ACTIVE" : "PAUSED"}}</bdi>
                     </button>
                   </div>
                   {domain_widget_code}
@@ -499,7 +499,7 @@ class InterfaceGenerator:
                       onClick={{() => setIsLiveActive(prev => !prev)}}
                       className="text-[11px] font-mono px-3 py-1.5 rounded border transition-colors min-h-[44px] inline-flex items-center justify-center bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300"
                     >
-                      <bdi>{{isLiveActive ? "LIVE FEED" : "PAUSED"}}</bdi>
+                      <bdi dir="ltr">{{isLiveActive ? "LIVE FEED" : "PAUSED"}}</bdi>
                     </button>
                   </div>
                   {domain_widget_code}
@@ -552,7 +552,7 @@ class InterfaceGenerator:
                       onClick={{() => setIsLiveActive(prev => !prev)}}
                       className="text-[11px] font-mono px-3 py-1.5 rounded border transition-colors min-h-[44px] inline-flex items-center justify-center bg-emerald-500/10 text-emerald-600 border-emerald-500/20"
                     >
-                      <bdi>{{isLiveActive ? "SIMULATOR: ACTIVE" : "PAUSED"}}</bdi>
+                      <bdi dir="ltr">{{isLiveActive ? "SIMULATOR: ACTIVE" : "PAUSED"}}</bdi>
                     </button>
                   </div>
                   {domain_widget_code}
@@ -599,7 +599,7 @@ class InterfaceGenerator:
                   onClick={{() => setIsLiveActive(prev => !prev)}}
                   className="text-[11px] font-mono px-3 py-1.5 rounded border transition-colors min-h-[44px] inline-flex items-center justify-center bg-purple-500/10 text-purple-600 border-purple-500/20"
                 >
-                  <bdi>{{isLiveActive ? "RENDER ACTIVE" : "PAUSED"}}</bdi>
+                  <bdi dir="ltr">{{isLiveActive ? "RENDER ACTIVE" : "PAUSED"}}</bdi>
                 </button>
               </div>
               {domain_widget_code}
@@ -638,7 +638,7 @@ class InterfaceGenerator:
                       onClick={{() => setIsLiveActive(prev => !prev)}}
                       className="text-[11px] font-mono px-3 py-1.5 rounded border transition-colors min-h-[44px] inline-flex items-center justify-center bg-emerald-500/10 text-emerald-600 border-emerald-500/20"
                     >
-                      <bdi>{{isLiveActive ? "ACTIVE TEST" : "IDLE"}}</bdi>
+                      <bdi dir="ltr">{{isLiveActive ? "ACTIVE TEST" : "IDLE"}}</bdi>
                     </button>
                   </div>
                   {domain_widget_code}
@@ -681,7 +681,7 @@ class InterfaceGenerator:
                         : "bg-zinc-200 dark:bg-zinc-800 text-zinc-500 border-transparent"
                     }}`}}
                   >
-                    <bdi>{{isLiveActive ? "LIVE FEED" : "PAUSED"}}</bdi>
+                    <bdi dir="ltr">{{isLiveActive ? "LIVE FEED" : "PAUSED"}}</bdi>
                   </button>
                 </div>
                 {domain_widget_code}
@@ -770,12 +770,23 @@ class InterfaceGenerator:
             or (isinstance(intent_lang, (list, tuple)) and "fa" in intent_lang)
             or ("fa" in intent_obj.get("languages", []))
         )
-        is_rtl = (
+        has_rtl_context = bool(
             decision_dict.get("genome", {}).get("platform", {}).get("rtl_support", False)
             or decision_dict.get("is_rtl", False)
             or has_fa
+            or intent_obj.get("language_direction") == "rtl"
+            or intent_lang in ["fa", "ar", "he", "ur"]
         )
-        dir_attr = 'dir="rtl"' if is_rtl else 'dir="ltr"'
+        bilingual_ltr_first = bool(
+            decision_dict.get("bilingual_ltr_first")
+            or intent_obj.get("bilingual_ltr_first")
+            or (has_rtl_context and (
+                intent_obj.get("language_direction") == "ltr"
+                or intent_lang == "en"
+            ))
+        )
+        is_rtl = has_rtl_context and not bilingual_ltr_first
+        dir_attr = 'dir="rtl" lang="fa"' if is_rtl else ('dir="ltr" lang="en" data-bilingual-rtl="scoped"' if bilingual_ltr_first else 'dir="ltr" lang="en"')
 
         style_cfg = self._compile_style(selected_style, theme_strategy)
 
@@ -855,7 +866,7 @@ export const {component_name}: React.FC<{component_name}Props> = ({{
               <span>System Operational</span>
             </span>
             <span className="{style_cfg['version_tag']}">
-              <bdi>v3.8.0 • OKLCH AAA</bdi>
+              <bdi dir="ltr">v3.8.0 • OKLCH AAA</bdi>
             </span>
           </div>
 
@@ -890,7 +901,7 @@ export const {component_name}: React.FC<{component_name}Props> = ({{
             <div className="{style_cfg['telemetry_card']}">
               <div className="text-xs font-medium text-zinc-500">{metric1['label']}</div>
               <div className="text-2xl font-bold font-mono text-emerald-600 dark:text-emerald-400">
-                <bdi>{{{json.dumps(metric1['value'], ensure_ascii=False)}}}</bdi>
+                <bdi dir="ltr">{{{json.dumps(metric1['value'], ensure_ascii=False)}}}</bdi>
               </div>
               <div className="text-xs text-zinc-400">{"شاخص عملکرد و بازخورد مراجعین" if is_rtl else "Verified customer satisfaction rating"}</div>
             </div>
@@ -898,7 +909,7 @@ export const {component_name}: React.FC<{component_name}Props> = ({{
             <div className="{style_cfg['telemetry_card']}">
               <div className="text-xs font-medium text-zinc-500">{metric2['label']}</div>
               <div className="text-2xl font-bold font-mono text-sky-600 dark:text-sky-400">
-                <bdi>{{{json.dumps(metric2['value'], ensure_ascii=False)}}}</bdi>
+                <bdi dir="ltr">{{{json.dumps(metric2['value'], ensure_ascii=False)}}}</bdi>
               </div>
               <div className="text-xs text-zinc-400">{"پایداری خدمات و تضمین کیفیت" if is_rtl else "Service availability and quality guarantee"}</div>
             </div>
@@ -906,7 +917,7 @@ export const {component_name}: React.FC<{component_name}Props> = ({{
             <div className="{style_cfg['telemetry_card']}">
               <div className="text-xs font-medium text-zinc-500">{metric3['label']}</div>
               <div className="text-2xl font-bold font-mono text-indigo-600 dark:text-indigo-400">
-                <bdi>{{{json.dumps(metric3['value'], ensure_ascii=False)}}}</bdi>
+                <bdi dir="ltr">{{{json.dumps(metric3['value'], ensure_ascii=False)}}}</bdi>
               </div>
               <div className="text-xs text-zinc-400">{"تطبیق کامل با استانداردهای تخصصی" if is_rtl else "Optimized for seamless performance and speed"}</div>
             </div>
@@ -1054,14 +1065,23 @@ export default {component_name};
             or (isinstance(intent_lang, (list, tuple)) and "fa" in intent_lang)
             or ("fa" in intent_obj.get("languages", []))
         )
-        is_rtl = (
+        has_rtl_context = bool(
             genome.get("platform", {}).get("rtl_support", False)
             or decision_dict.get("is_rtl", False)
             or has_fa_lang
             or intent_obj.get("language_direction") == "rtl"
             or intent_lang in ["fa", "ar", "he", "ur"]
         )
-        dir_attr = 'dir="rtl" lang="fa"' if is_rtl else 'dir="ltr" lang="en"'
+        bilingual_ltr_first = bool(
+            decision_dict.get("bilingual_ltr_first")
+            or intent_obj.get("bilingual_ltr_first")
+            or (has_rtl_context and (
+                intent_obj.get("language_direction") == "ltr"
+                or intent_lang == "en"
+            ))
+        )
+        is_rtl = has_rtl_context and not bilingual_ltr_first
+        dir_attr = 'dir="rtl" lang="fa"' if is_rtl else ('dir="ltr" lang="en" data-bilingual-rtl="scoped"' if bilingual_ltr_first else 'dir="ltr" lang="en"')
 
         css_vars = self.genome_engine.to_css_variables(genome)
         font_url = self._build_google_fonts_url(typography)
@@ -1171,7 +1191,7 @@ export default {component_name};
             val = str(m.get("value", "")).replace("<", "&lt;").replace(">", "&gt;")
             metrics_html_items.append(f"""            <div class="p-3.5 bg-[var(--canvas-bg)] rounded-[var(--radius-base)] border border-[var(--border-subtle)]">
               <div class="text-xs text-[var(--text-muted)] mb-1">{lbl}</div>
-              <div class="text-2xl font-bold text-[var(--accent)]"><bdi>{val}</bdi></div>
+              <div class="text-2xl font-bold text-[var(--accent)]"><bdi dir="ltr">{val}</bdi></div>
             </div>""")
         metrics_block_html = "\n".join(metrics_html_items)
 
@@ -1183,12 +1203,12 @@ export default {component_name};
                   <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
                   <span class="text-xs text-[var(--text-muted)]">Ingress Telemetry</span>
                 </div>
-                <span class="text-xs font-bold text-emerald-500"><bdi>12.4 ms (p50)</bdi></span>
+                <span class="text-xs font-bold text-emerald-500"><bdi dir="ltr">12.4 ms (p50)</bdi></span>
               </div>
               <div class="p-3 bg-[var(--canvas-bg)] rounded-[var(--radius-base)] border border-[var(--border-subtle)]">
                 <div class="flex justify-between text-[11px] text-[var(--text-muted)] mb-1">
                   <span>Pod Mesh Throughput</span>
-                  <span class="text-[var(--accent)] font-bold"><bdi>3.2k req/s</bdi></span>
+                  <span class="text-[var(--accent)] font-bold"><bdi dir="ltr">3.2k req/s</bdi></span>
                 </div>
                 <svg class="w-full h-8 text-[var(--accent)]" viewBox="0 0 100 25" fill="none" stroke="currentColor" stroke-width="1.75">
                   <path d="M0 20 Q 20 5, 40 18 T 80 10 T 100 6" />
@@ -1215,9 +1235,9 @@ export default {component_name};
               <div class="p-3.5 bg-[var(--canvas-bg)] rounded-[var(--radius-base)] border border-[var(--border-subtle)]">
                 <div class="text-xs text-[var(--text-muted)] mb-2">Next Available Slots</div>
                 <div class="grid grid-cols-3 gap-2">
-                  <span class="px-2 py-1 text-center text-xs font-semibold rounded bg-[var(--surface-bg)] border border-[var(--border-subtle)] text-[var(--text-primary)]"><bdi>10:30 AM</bdi></span>
-                  <span class="px-2 py-1 text-center text-xs font-semibold rounded bg-[var(--accent)] text-[var(--vibe-on-primary,#fff)]"><bdi>12:00 PM</bdi></span>
-                  <span class="px-2 py-1 text-center text-xs font-semibold rounded bg-[var(--surface-bg)] border border-[var(--border-subtle)] text-[var(--text-primary)]"><bdi>04:30 PM</bdi></span>
+                  <span class="px-2 py-1 text-center text-xs font-semibold rounded bg-[var(--surface-bg)] border border-[var(--border-subtle)] text-[var(--text-primary)]"><bdi dir="ltr">10:30 AM</bdi></span>
+                  <span class="px-2 py-1 text-center text-xs font-semibold rounded bg-[var(--accent)] text-[var(--vibe-on-primary,#fff)]"><bdi dir="ltr">12:00 PM</bdi></span>
+                  <span class="px-2 py-1 text-center text-xs font-semibold rounded bg-[var(--surface-bg)] border border-[var(--border-subtle)] text-[var(--text-primary)]"><bdi dir="ltr">04:30 PM</bdi></span>
                 </div>
               </div>
               <div class="p-3 bg-[var(--surface-bg)] rounded-[var(--radius-base)] border border-amber-500/20 text-xs text-amber-600 dark:text-amber-400 flex items-center gap-2">
@@ -1412,13 +1432,23 @@ export default {component_name};
       unicode-bidi: plaintext;
     }}
 
-    bdi, .ltr-code {{
+    bdi, .ltr-code, code, pre {{
       direction: ltr !important;
       unicode-bidi: isolate;
     }}
 
+    code, pre {{
+      text-align: left !important;
+    }}
+
     h1, h2, h3, .display-font {{
       font-family: var(--font-display);
+    }}
+
+    [lang="fa"] h1, [lang="fa"] h2, [dir="rtl"] h1, [dir="rtl"] h2 {{
+      font-family: 'Vazirmatn', var(--font-display), sans-serif;
+      letter-spacing: 0;
+      font-style: normal;
     }}
 
     button:focus-visible, a:focus-visible, input:focus-visible {{
@@ -1643,7 +1673,7 @@ export default {component_name};
               <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
               <span>{"آماده ارائه خدمات" if is_rtl else "Active & Ready"}</span>
             </div>
-            <span class="font-mono text-[10px] opacity-70"><bdi>{"تضمین کیفیت ۱۰۰٪" if is_rtl else "100% Guaranteed"}</bdi></span>
+            <span class="font-mono text-[10px] opacity-70"><bdi dir="ltr">{"تضمین کیفیت ۱۰۰٪" if is_rtl else "100% Guaranteed"}</bdi></span>
           </div>
         </div>
       </aside>
