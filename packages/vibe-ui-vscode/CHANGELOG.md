@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+## [6.7.0] — 2026-12-15
+
+### Added & Improved
+- **Curated Vaults, Universal Motion & High-Craft Patterns**: Wired `modern_vibe_components.md`, `living_micro_interactions.md`, `physics_transitions_catalog.md`, and `bold_compositions.md` (Tinted Glass, Multi-Layer Shadows, `[data-reveal]` scroll/hover choreography, Aceternity & Orior patterns) into the swarm.
+- **Galaxy Extractor & Media Safety**: Added full `HTMLParser`-based CSS/JS extraction in `vibe_cli.py inspire --extract`, HTTPS/local media validation, `init`/`sync` agent installation, and fast-path swarm execution.
+
 ## [6.6.0] — 2026-12-15
 
 ### Added & Improved

@@ -1,0 +1,100 @@
+{
+  "schema_version": "vibe.browser-evidence/v1",
+  "artifact": {
+    "path": "E:\\programming\\vibe-test-lab\\case-3-fintech-checkout\\index.html",
+    "sha256": "87de4ac1aaae4d4faa70e9163da9c60ed7e271f4d54123cbb06262b5e62f49c6"
+  },
+  "runtime": {
+    "harness": "isolated-headless-playwright",
+    "browser": "chromium",
+    "browser_version": "151.0.7922.34",
+    "platform": "Windows-11-10.0.28000-SP0"
+  },
+  "captured_at": "2026-12-14T13:55:40Z",
+  "overall_status": "PASS",
+  "viewports": [
+    {
+      "name": "mobile",
+      "width": 390,
+      "height": 844,
+      "horizontal_overflow": false,
+      "broken_images": 0,
+      "console_errors": [],
+      "screenshot": {
+        "path": "E:\\programming\\vibe-test-lab\\case-3-fintech-checkout\\screenshots\\mobile-390x844.png",
+        "sha256": "523707fa72a2f3ddbc477ff9636f935db6040f44d97116c4ae040079f24a1f4c",
+        "bytes": 321199
+      }
+    },
+    {
+      "name": "tablet",
+      "width": 768,
+      "height": 1024,
+      "horizontal_overflow": false,
+      "broken_images": 0,
+      "console_errors": [],
+      "screenshot": {
+        "path": "E:\\programming\\vibe-test-lab\\case-3-fintech-checkout\\screenshots\\tablet-768x1024.png",
+        "sha256": "fc6b6b6aa2d83fc52ae89bc7f9104b53ac90595a578e280fc6f457a2bf251a25",
+        "bytes": 297762
+      }
+    },
+    {
+      "name": "desktop",
+      "width": 1440,
+      "height": 900,
+      "horizontal_overflow": false,
+      "broken_images": 0,
+      "console_errors": [],
+      "screenshot": {
+        "path": "E:\\programming\\vibe-test-lab\\case-3-fintech-checkout\\screenshots\\desktop-1440x900.png",
+        "sha256": "4eeca89ad9e9e7d7bf91f23886a73b7534216de5bb4be09c5e1a06f4db2f76e6",
+        "bytes": 308765
+      }
+    }
+  ],
+  "checks": [
+    {
+      "id": "responsive_layout",
+      "status": "PASS",
+      "summary": "0px horizontal overflow across 390px, 768px, and 1440px (scrollWidth === innerWidth). Tablet (768x1024) .pocket-pills now stack cleanly so '4,250.50 USDT' and all pocket labels render completely with zero truncation."
+    },
+    {
+      "id": "runtime_errors",
+      "status": "PASS",
+      "summary": "0 console errors, 0 uncaught page errors, and 0 broken images across all viewports and interactive smoke flows."
+    },
+    {
+      "id": "accessibility",
+      "status": "PASS",
+      "summary": "Light-First default (data-theme='light') renders with crisp graphite contrast and RTL/BDI isolation; #ledgerEmptyState properly honors [hidden] (display: none); Dark OLED Cockpit active states use luminous --vibe-ring contrast against midnight slate."
+    },
+    {
+      "id": "interaction_smoke",
+      "status": "PASS",
+      "summary": "All 5 desktop interactive flows passed: pocket switch updated balance (148,750,000 -> 412,300,000), PAN/CVV reveal and #freezeSwitch veil toggled and unfroze cleanly, transfer -> #otpModal -> #insertDemoOtpBtn -> confirm incremented ledger rows (8 -> 9) and displayed toast, receipt drawer opened and closed on Escape, and #themeToggleBtn switched cleanly to Dark OLED Cockpit."
+    },
+    {
+      "id": "visual_review",
+      "status": "PASS",
+      "summary": "Visual inspection of mobile-390x844.png, tablet-768x1024.png, desktop-1440x900.png, and desktop-dark-1440x900.png confirmed all 4 prior Heal Iteration 1 defects are resolved with clean spacing, zero overlap, zero truncation, and high-contrast OLED dark mode."
+    }
+  ],
+  "visual_review": {
+    "reviewer": "vibe-visual-auditor",
+    "status": "PASS",
+    "inspected_screenshots": [
+      "mobile",
+      "tablet",
+      "desktop",
+      "desktop-dark"
+    ],
+    "summary": "All 4 screenshots verified clean after Heal Iteration 1: #ledgerEmptyState stays hidden when ledger rows exist, #amountInput placeholder has clear separation from .input-suffix, tablet .pocket-pills stack without truncating '4,250.50 USDT', and Dark OLED active foreground text uses luminous --vibe-ring contrast.",
+    "findings": [
+      "Verified mobile (390x844), tablet (768x1024), desktop (1440x900), and desktop-dark (1440x900) PNGs: #ledgerEmptyState is hidden (display: none) below the 8 populated ledger items.",
+      "Verified #amountInput placeholder ('2,500,000') has clean horizontal clearance from the 'تومان' .input-suffix across all viewports and themes.",
+      "Verified tablet (768x1024) .pocket-pills stack vertically so 'کیف اصلی تومان', 'کیف تسویه تجاری', 'اندوخته ارزی تتر', and '4,250.50 USDT' render in full with zero ellipsis.",
+      "Verified Dark OLED Cockpit (desktop-dark-1440x900.png) uses deep midnight slate surfaces with luminous high-contrast --vibe-ring active text on #themeToggleBtn, active pocket pill, and active filter chips."
+    ]
+  }
+}

@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Lumière Atelier — Bespoke Hair, Botanical Skincare &amp; Nail Care</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..800;1,400..600&amp;family=Plus+Jakarta+Sans:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "error": "#a83836",
+            "inverse-primary": "#f7a9b2",
+            "surface-container-low": "#fff0f0",
+            "inverse-surface": "#130c0d",
+            "on-primary-fixed-variant": "#6a323b",
+            "on-tertiary-container": "#634162",
+            "on-primary-fixed": "#45151e",
+            "secondary-fixed-dim": "#f4cace",
+            "primary-fixed-dim": "#e89ca5",
+            "surface-container-high": "#f9e3e4",
+            "tertiary-container": "#faccf5",
+            "on-tertiary-fixed": "#4f2e4f",
+            "primary-dim": "#7d414a",
+            "error-container": "#fa746f",
+            "secondary-container": "#ffd9dc",
+            "on-primary": "#fff7f7",
+            "on-tertiary": "#fff7fa",
+            "surface-dim": "#ecd5d6",
+            "surface-container-lowest": "#ffffff",
+            "on-error": "#fff7f6",
+            "on-background": "#3d2f30",
+            "secondary-dim": "#6a4b4e",
+            "surface": "#fff8f7",
+            "surface-container-highest": "#f5ddde",
+            "surface-container": "#fde9ea",
+            "on-tertiary-fixed-variant": "#6e4a6c",
+            "primary": "#8b4d55",
+            "on-primary-container": "#5f2a32",
+            "surface-variant": "#f5ddde",
+            "tertiary-fixed-dim": "#ebbee6",
+            "on-secondary-fixed": "#54383b",
+            "secondary": "#77575a",
+            "tertiary": "#775376",
+            "background": "#fff8f7",
+            "on-surface": "#3d2f30",
+            "inverse-on-surface": "#a79a9a",
+            "surface-tint": "#8b4d55",
+            "on-secondary-container": "#684a4d",
+            "on-secondary": "#fff7f7",
+            "on-error-container": "#6e0a12",
+            "primary-fixed": "#f7a9b2",
+            "tertiary-dim": "#6a4769",
+            "error-dim": "#67040d",
+            "on-surface-variant": "#6c5b5c",
+            "secondary-fixed": "#ffd9dc",
+            "outline": "#897678",
+            "primary-container": "#f7a9b2",
+            "surface-bright": "#fff8f7",
+            "on-secondary-fixed-variant": "#735357",
+            "tertiary-fixed": "#faccf5",
+            "outline-variant": "#c2adae"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {},
+          "fontFamily": {
+            "headline": [
+              "Playfair Display"
+            ],
+            "display": [
+              "Playfair Display"
+            ],
+            "body": [
+              "Plus Jakarta Sans"
+            ],
+            "label": [
+              "Plus Jakarta Sans"
+            ]
+          },
+          "fontSize": {}
+        },
+      },
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased selection:bg-primary-container selection:text-on-primary-container">
+<!-- 1. Header Navigation -->
+<header class="sticky top-0 w-full z-50 bg-surface/90 dark:bg-inverse-surface/90 backdrop-blur-md border-b border-outline-variant/20 shadow-sm dark:shadow-none">
+<div class="max-w-7xl mx-auto px-6 md:px-10 py-4 flex items-center justify-between">
+<a class="text-2xl font-headline font-semibold tracking-wide text-on-surface dark:text-inverse-on-surface" href="#">
+        Lumière Atelier
+      </a>
+<nav class="hidden md:flex items-center gap-8 text-sm">
+<a class="text-primary dark:text-inverse-primary font-semibold border-b-2 border-primary dark:border-inverse-primary pb-1 hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200" href="#services">Services</a>
+<a class="text-on-surface-variant dark:text-inverse-on-surface font-body hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200" href="#stylists">Stylists</a>
+<a class="text-on-surface-variant dark:text-inverse-on-surface font-body hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200" href="#gallery">Gallery</a>
+<a class="text-on-surface-variant dark:text-inverse-on-surface font-body hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200" href="#packages">Packages</a>
+<a class="text-on-surface-variant dark:text-inverse-on-surface font-body hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200" href="#reviews">Reviews</a>
+<a class="text-on-surface-variant dark:text-inverse-on-surface font-body hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200" href="#contact">Contact</a>
+</nav>
+<div class="flex items-center gap-4">
+<a class="bg-primary text-on-primary px-6 py-2.5 rounded-full text-sm font-medium hover:bg-primary-dim active:scale-95 transition-all duration-150 shadow-sm" href="#booking">
+          Book Appointment
+        </a>
+</div>
+</div>
+</header>
+<main>
+<!-- 2. Hero Section: Asymmetric Editorial Split -->
+<section class="relative overflow-hidden bg-surface pt-14 pb-24 lg:pt-24 lg:pb-32">
+<div class="max-w-7xl mx-auto px-6 md:px-10">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-12 items-center">
+<!-- Left Editorial Content -->
+<div class="lg:col-span-6 space-y-8">
+<div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-surface-container/80 border border-outline-variant/30 text-on-secondary-container text-xs font-medium tracking-wider uppercase">
+<span class="material-symbols-outlined text-sm text-primary" data-icon="spa">spa</span>
+<span>Modern Luxury Beauty &amp; Wellness Studio</span>
+</div>
+<h1 class="font-headline text-5xl sm:text-6xl lg:text-[4.5rem] xl:text-[5rem] font-medium tracking-tight text-on-surface leading-[1.03]">
+              Refined Beauty, <span class="italic font-normal text-primary block sm:inline">Tailored Rituals</span>
+</h1>
+<p class="text-on-surface-variant text-lg leading-relaxed max-w-xl">
+              An intimate sanctuary for bespoke hair artistry, botanical facials, and meticulous nail care. Every appointment is unhurried, restorative, and crafted around your natural radiance.
+            </p>
+<div class="flex flex-wrap items-center gap-6 pt-2">
+<a class="bg-primary text-on-primary px-8 py-4 rounded-full text-sm font-semibold tracking-wide hover:bg-primary-dim active:scale-95 transition-all duration-150 shadow-md" href="#booking">
+                Book Your Visit
+              </a>
+<a class="inline-flex items-center gap-2 text-on-surface font-medium text-sm hover:text-primary transition-colors duration-200 group" href="#services">
+<span>Explore Services</span>
+<span class="material-symbols-outlined text-lg group-hover:translate-x-1 transition-transform" data-icon="arrow_forward">arrow_forward</span>
+</a>
+</div>
+<div class="pt-7 border-t border-outline-variant/40 flex items-center gap-8 text-sm text-on-surface-variant">
+<div>
+<p class="font-headline text-2xl font-semibold text-on-surface">12+</p>
+<p class="text-xs">Master Artisans</p>
+</div>
+<div class="h-8 w-px bg-outline-variant/40"></div>
+<div>
+<p class="font-headline text-2xl font-semibold text-on-surface">100%</p>
+<p class="text-xs">Botanical Formulas</p>
+</div>
+<div class="h-8 w-px bg-outline-variant/40"></div>
+<div>
+<p class="font-headline text-2xl font-semibold text-on-surface">Tue–Sun</p>
+<p class="text-xs">Private &amp; Calm Suites</p>
+</div>
+</div>
+</div>
+<!-- Right Layered Architectural Photography Showcase -->
+<div class="lg:col-span-6 relative pb-10 sm:pb-12">
+<!-- Tall Arched Main Salon Interior Photograph -->
+<div class="relative rounded-t-[14rem] rounded-b-2xl overflow-hidden shadow-2xl border border-outline-variant/30 bg-surface-container-low aspect-[4/5] max-h-[620px] w-full ml-auto lg:w-[90%]">
+<img class="w-full h-full object-cover" data-alt="An atmospheric, sunlit luxury beauty salon interior featuring arched travertine mirrors, warm oak styling stations, plush blush-velvet chairs, and dried botanical arrangements in ceramic vases. Soft morning light filters through sheer linen curtains, casting gentle shadows across a warm ivory and muted rose-mauve palette. Editorial architectural photography with serene, refined, high-end wellness studio ambiance." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD6UkP4zcRqda22s4Vb59TOi8rP9uk7dYQCqvQOos9p5KMnO2vIVIieuxo6G2lyO63Mgmc10UJME-3vl_vW21ZRPw8d3UCwLcgNa7NJF4sTgzKlUBV-U6i79IVhKnDi6vWGci9-FHwGKX5VStdwa5JX_ki-tdgdjtFl9Cy5D90Fb92YTikImpziLKJRRTvS2DSlzxgClIBbaBzr0dAArdsIPbz68xieicjYo1tLT41i2gqkFJ_MM3fmmfzHZu2m-w"/>
+<div class="absolute inset-0 bg-gradient-to-t from-on-surface/25 via-transparent to-transparent pointer-events-none"></div>
+</div>
+<!-- Overlapping Smaller Inset Photo: Botanical Facial Ritual -->
+<div class="hidden sm:block absolute -bottom-2 left-0 lg:-left-4 w-44 md:w-52 aspect-[3/4] rounded-2xl overflow-hidden shadow-xl border-4 border-surface-container-lowest bg-surface-container z-10">
+<img class="w-full h-full object-cover" data-alt="Serene botanical facial treatment in a softly lit luxury spa suite. Glass dropper bottles of rosehip serum, warm steamed towels, and jade gua sha stones arranged on a travertine tray." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDQik0QHGqw_NhQjVxngT95RWUS5LF_BHBKYuH9VczVUjirOjdqOGGK1wB3BaTzg3-CC2CtaSKfRHNWGciIxpwQpMYY5WWEwCMiaduNKxFiTIngSvekSwhnLAvgw0hkkNBZSbzfSCRguzveoEvaBNs3tg8B0-PZ9a-DKNx0CazMrH4Anm7QeoKTMkhfpTtkagICOejgHfslO9Nwkv_wDEAzm7drRGv3NeljgPFyxkK4DkwauaQdoFRe58cUomBG2A"/>
+</div>
+<!-- Refined Glassmorphic Floating Card: Rating & Next Opening -->
+<div class="absolute -bottom-4 right-2 sm:right-6 bg-surface-container-lowest/90 backdrop-blur-md px-5 py-4 rounded-2xl shadow-xl border border-outline-variant/30 flex items-center gap-4 z-20">
+<div class="w-11 h-11 rounded-full bg-primary-container/50 flex items-center justify-center text-primary shrink-0">
+<span class="material-symbols-outlined text-2xl" data-icon="star" data-weight="fill" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<div class="pr-3 border-r border-outline-variant/40">
+<p class="font-headline text-lg font-semibold text-on-surface leading-tight">4.9 / 5</p>
+<p class="text-[11px] text-on-surface-variant">640+ verified reviews</p>
+</div>
+<div>
+<p class="text-[10px] font-semibold uppercase tracking-wider text-primary">Next Opening</p>
+<p class="text-xs font-medium text-on-surface mt-0.5">Today, 2:30 PM</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 3. Signature Services Grid (4-Column Showcase) -->
+<section class="py-24 bg-surface-container-low border-t border-outline-variant/20" id="services">
+<div class="max-w-7xl mx-auto px-6 md:px-10">
+<div class="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-4">
+<div>
+<p class="text-xs font-semibold tracking-widest text-primary uppercase mb-2">Signature Pillars</p>
+<h2 class="font-headline text-3xl md:text-4xl font-medium text-on-surface tracking-tight">Curated Salon Services</h2>
+</div>
+<p class="text-on-surface-variant text-sm max-w-md">
+            Thoughtfully designed treatments combining modern technique with restorative botanicals.
+          </p>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-7">
+<!-- Card 1 -->
+<article class="group bg-surface-container-lowest rounded-2xl overflow-hidden border border-outline-variant/20 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col">
+<div class="relative aspect-[3/4] overflow-hidden bg-surface-container">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Editorial close-up of luminous, hand-painted dimensional balayage hair waves glowing in soft natural studio light. Warm sunlit salon backdrop with muted rose-ivory tones, showcasing healthy, silky hair texture and effortless luxury styling." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBus8V2gvUjtP35OYJtg1cDfY-Dr4Cud8ux4bJnQuCCtc5j2pJbddy3dXqBlfck6k1YWd3sfrjNfsQF_7qo76n47_XWTbwORCUwbIz8aEzNFI6BlANOhId_o14JsOq8HMLXFRBoFT7kDXklcMWCRn5avLOudnCBLdc9c_Ey_MTNsbiTvuiAhbLyFprIGk6qVGiWuvGq7ZO0ghOi_CnKh7qYBaNIipJI1fSqmmJEUHCuLCv2gePQb-REIimCOUeDcQ"/>
+<div class="absolute bottom-3 left-3 right-3 flex items-center justify-between px-3.5 py-2 rounded-full bg-surface-container-lowest/85 backdrop-blur-md border border-outline-variant/30 text-xs shadow-sm">
+<span class="text-on-surface-variant font-medium">60–150 min</span>
+<span class="font-semibold text-primary">from $120</span>
+</div>
+</div>
+<div class="p-7 flex flex-col flex-1 justify-between space-y-5">
+<div>
+<h3 class="font-headline text-xl font-medium text-on-surface mb-2.5">Hair Styling &amp; Balayage</h3>
+<p class="text-sm text-on-surface-variant leading-relaxed">
+                  Bespoke precision cuts, lived-in dimensional color, and glossy botanical blowouts.
+                </p>
+</div>
+<a class="inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:text-primary-dim transition-colors" href="#booking">
+<span>Reserve</span>
+<span class="material-symbols-outlined text-base" data-icon="arrow_forward">arrow_forward</span>
+</a>
+</div>
+</article>
+<!-- Card 2 -->
+<article class="group bg-surface-container-lowest rounded-2xl overflow-hidden border border-outline-variant/20 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col">
+<div class="relative aspect-[3/4] overflow-hidden bg-surface-container">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Serene botanical facial treatment in a softly lit luxury spa suite. Glass dropper bottles of rosehip serum, warm steamed towels, and jade gua sha stones arranged on a travertine tray in a warm ivory and blush-pink palette." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDQik0QHGqw_NhQjVxngT95RWUS5LF_BHBKYuH9VczVUjirOjdqOGGK1wB3BaTzg3-CC2CtaSKfRHNWGciIxpwQpMYY5WWEwCMiaduNKxFiTIngSvekSwhnLAvgw0hkkNBZSbzfSCRguzveoEvaBNs3tg8B0-PZ9a-DKNx0CazMrH4Anm7QeoKTMkhfpTtkagICOejgHfslO9Nwkv_wDEAzm7drRGv3NeljgPFyxkK4DkwauaQdoFRe58cUomBG2A"/>
+<div class="absolute bottom-3 left-3 right-3 flex items-center justify-between px-3.5 py-2 rounded-full bg-surface-container-lowest/85 backdrop-blur-md border border-outline-variant/30 text-xs shadow-sm">
+<span class="text-on-surface-variant font-medium">75 min</span>
+<span class="font-semibold text-primary">from $145</span>
+</div>
+</div>
+<div class="p-7 flex flex-col flex-1 justify-between space-y-5">
+<div>
+<h3 class="font-headline text-xl font-medium text-on-surface mb-2.5">Botanical Facials &amp; Skincare</h3>
+<p class="text-sm text-on-surface-variant leading-relaxed">
+                  Sculpting lymphatic massage, micro-infusion hydration, and organic plant actives.
+                </p>
+</div>
+<a class="inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:text-primary-dim transition-colors" href="#booking">
+<span>Reserve</span>
+<span class="material-symbols-outlined text-base" data-icon="arrow_forward">arrow_forward</span>
+</a>
+</div>
+</article>
+<!-- Card 3 -->
+<article class="group bg-surface-container-lowest rounded-2xl overflow-hidden border border-outline-variant/20 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col">
+<div class="relative aspect-[3/4] overflow-hidden bg-surface-container">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Minimalist luxury manicure featuring sheer rose-tinted nails with delicate pearl accents, resting on soft cream linen beside a ceramic cup of herbal tea. Warm diffused daylight, clean editorial beauty photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDCpboYk30Daj9DiYmOhokQ0WqcmR3L2rhWAIq6deT-YQRVPebLLIJNyhbmcrf1e2FtYcsLyVA7OHKjZn2d-UIEiw9yUZPtNCHCKxNPRt2n_j5VgoG9wWK06egWjbK1ej49l_CuprbPc9PP9QjJGR2QyDipXcemziqDcmAosSRJyXd8jv-va3jYh4U1cKddXhsfkofE9kuEl9CCampSvkzW-lcGhxmHJLYYDCOXINKEtg-Z04Pcx_LESOL0Qxjm_g"/>
+<div class="absolute bottom-3 left-3 right-3 flex items-center justify-between px-3.5 py-2 rounded-full bg-surface-container-lowest/85 backdrop-blur-md border border-outline-variant/30 text-xs shadow-sm">
+<span class="text-on-surface-variant font-medium">45–60 min</span>
+<span class="font-semibold text-primary">from $65</span>
+</div>
+</div>
+<div class="p-7 flex flex-col flex-1 justify-between space-y-5">
+<div>
+<h3 class="font-headline text-xl font-medium text-on-surface mb-2.5">Luxury Manicure &amp; Nail Art</h3>
+<p class="text-sm text-on-surface-variant leading-relaxed">
+                  Russian cuticle care, breathable builder gels, and understated minimalist nail artistry.
+                </p>
+</div>
+<a class="inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:text-primary-dim transition-colors" href="#booking">
+<span>Reserve</span>
+<span class="material-symbols-outlined text-base" data-icon="arrow_forward">arrow_forward</span>
+</a>
+</div>
+</article>
+<!-- Card 4 -->
+<article class="group bg-surface-container-lowest rounded-2xl overflow-hidden border border-outline-variant/20 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col">
+<div class="relative aspect-[3/4] overflow-hidden bg-surface-container">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Romantic bridal updo hairstyle adorned with delicate freshwater pearl pins in a sunlit atelier suite. Soft ivory silk backdrop, warm natural light, refined editorial wedding beauty photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA4Jn5gVrpTVJSutZh1UQZ33UP7vrqRFaBIVDzNFzN2fk6fk9JKKNkrzaG4GENtMe8ttqZ2s39t2qXDPYprSuiEVGgX6hp6UCjRKH29qWnT_0U-pwrVdjaxi-ztTGpgRm_Iw_cROOtZ8hy1J_HLlUD5ZKU2Y5wrJwxi5h-_YPGNFdIWqe1mASYCAF5HUMBhZCjdP9ZSDGajdMohb6YQC27dPh6iX6n3wqdkYtClKydTUteUIjxleLFpWZM8dGr0Fg"/>
+<div class="absolute bottom-3 left-3 right-3 flex items-center justify-between px-3.5 py-2 rounded-full bg-surface-container-lowest/85 backdrop-blur-md border border-outline-variant/30 text-xs shadow-sm">
+<span class="text-on-surface-variant font-medium">90 min</span>
+<span class="font-semibold text-primary">from $190</span>
+</div>
+</div>
+<div class="p-7 flex flex-col flex-1 justify-between space-y-5">
+<div>
+<h3 class="font-headline text-xl font-medium text-on-surface mb-2.5">Bridal &amp; Event Styling</h3>
+<p class="text-sm text-on-surface-variant leading-relaxed">
+                  Timeless editorial updos, soft-glam luminosity, and private suite preparations.
+                </p>
+</div>
+<a class="inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:text-primary-dim transition-colors" href="#booking">
+<span>Reserve</span>
+<span class="material-symbols-outlined text-base" data-icon="arrow_forward">arrow_forward</span>
+</a>
+</div>
+</article>
+</div>
+</div>
+</section>
+<!-- 4. Interactive Service Menu & Seasonal Package -->
+<section class="py-24 bg-surface" id="packages">
+<div class="max-w-7xl mx-auto px-6 md:px-10">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+<!-- Left: Interactive Service Menu -->
+<div class="lg:col-span-7 space-y-8">
+<div>
+<p class="text-xs font-semibold tracking-widest text-primary uppercase mb-2">Atelier Menu</p>
+<h2 class="font-headline text-3xl md:text-4xl font-medium text-on-surface tracking-tight">Bespoke Treatments &amp; Pricing</h2>
+</div>
+<!-- Category Filter Tabs -->
+<div aria-label="Service Categories" class="flex flex-wrap gap-2" role="tablist">
+<button class="menu-tab px-5 py-2.5 rounded-full text-sm font-medium bg-primary text-on-primary transition-colors duration-200" data-tab="hair" type="button">Hair</button>
+<button class="menu-tab px-5 py-2.5 rounded-full text-sm font-medium bg-surface-container text-on-surface-variant hover:bg-surface-container-high transition-colors duration-200" data-tab="skin" type="button">Skin</button>
+<button class="menu-tab px-5 py-2.5 rounded-full text-sm font-medium bg-surface-container text-on-surface-variant hover:bg-surface-container-high transition-colors duration-200" data-tab="nails" type="button">Nails</button>
+<button class="menu-tab px-5 py-2.5 rounded-full text-sm font-medium bg-surface-container text-on-surface-variant hover:bg-surface-container-high transition-colors duration-200" data-tab="spa" type="button">Spa Rituals</button>
+</div>
+<!-- Menu Items Container -->
+<div class="divide-y divide-outline-variant/40 bg-surface-container-lowest rounded-2xl p-6 md:p-8 shadow-sm border border-outline-variant/20" id="menu-list">
+<!-- Populated by JS -->
+</div>
+</div>
+<!-- Right: Featured Seasonal Glow Package Spotlight -->
+<div class="lg:col-span-5">
+<div class="bg-gradient-to-br from-surface-container-lowest via-surface-container to-primary-container/25 rounded-2xl p-8 md:p-10 shadow-xl border border-primary/20 relative overflow-hidden">
+<div class="flex flex-wrap items-center justify-between gap-2 mb-6">
+<div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-tertiary-container text-on-tertiary-container text-xs font-semibold">
+<span class="material-symbols-outlined text-sm" data-icon="auto_awesome">auto_awesome</span>
+<span>Limited Seasonal Offering</span>
+</div>
+<span class="px-3 py-1 rounded-full bg-primary text-on-primary text-xs font-semibold tracking-wide shadow-sm">
+                  Save $55
+                </span>
+</div>
+<h3 class="font-headline text-3xl font-medium text-on-surface mb-3">Seasonal Glow Package</h3>
+<p class="text-sm text-on-surface-variant leading-relaxed mb-6">
+                A three-hour restorative retreat designed to revive luminosity from crown to fingertips.
+              </p>
+<div class="border-t border-outline-variant/40 pt-6 mb-8">
+<ul class="space-y-3.5 text-sm text-on-surface">
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-primary text-lg mt-0.5" data-icon="check_circle">check_circle</span>
+<span>75-min Rosehip &amp; Gua Sha Botanical Facial</span>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-primary text-lg mt-0.5" data-icon="check_circle">check_circle</span>
+<span>Signature Gloss Treatment &amp; Silk Blowout</span>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-primary text-lg mt-0.5" data-icon="check_circle">check_circle</span>
+<span>Restorative Japanese Nail Care &amp; Warm Oil Ritual</span>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-primary text-lg mt-0.5" data-icon="check_circle">check_circle</span>
+<span>Complimentary organic hibiscus tea &amp; take-home mist</span>
+</li>
+</ul>
+</div>
+<div class="flex items-baseline justify-between pt-6 border-t border-outline-variant/40 mb-7">
+<div>
+<span class="text-xs text-on-surface-variant line-through block">$340 value</span>
+<span class="font-headline text-4xl font-semibold text-primary">$285</span>
+</div>
+<span class="text-xs font-medium text-on-surface-variant">180 min · Private Suite</span>
+</div>
+<a class="block w-full text-center bg-primary text-on-primary py-4 rounded-full text-sm font-semibold tracking-wide hover:bg-primary-dim active:scale-95 transition-all duration-150 shadow-md" href="#booking">
+                Reserve Seasonal Package
+              </a>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 5. Meet Our Master Stylists -->
+<section class="py-24 bg-surface-container-low border-t border-outline-variant/20" id="stylists">
+<div class="max-w-7xl mx-auto px-6 md:px-10">
+<div class="text-center max-w-2xl mx-auto mb-14">
+<p class="text-xs font-semibold tracking-widest text-primary uppercase mb-2">The Artisans</p>
+<h2 class="font-headline text-3xl md:text-4xl font-medium text-on-surface tracking-tight mb-3">Meet Our Master Stylists</h2>
+<p class="text-on-surface-variant text-sm">
+            Our collective of senior directors and holistic specialists bring decades of editorial and atelier experience.
+          </p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<!-- Stylist 1 -->
+<div class="bg-surface-container-lowest rounded-2xl overflow-hidden border border-outline-variant/20 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col">
+<div class="aspect-[4/5] overflow-hidden bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="Editorial portrait of a poised female Creative Director in a linen blazer standing in a sunlit luxury beauty salon. Warm ivory and soft rose-mauve tones, natural daylight, serene confident expression, shallow depth of field." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAXjqJgpAkKPK3qGFTM3CTYWeyrbecI27KCG-uwzmW9hZ6v3_U-3P3WZg9WGjrkipzIZ0cAkHw3sJd0k8d8W4SbmBZP5_9G095Q9MAYPh6dDipNT47ezSRTqVZrhY6F_7OJxuytPmtxBNR_3VHzxzRGKQBD702kbSMPppHYAzAZGxG27DxG0B0pW8icWLfgsno7KLacy9ZZvF3aB5b0aG552vOHbKmaNQtqZE6A5-Yki2d8UdlYUtWXy6OGT3KRXg"/>
+</div>
+<div class="p-7 text-center space-y-3 flex-1 flex flex-col justify-between">
+<div>
+<h3 class="font-headline text-2xl font-medium text-on-surface">Camille Laurent</h3>
+<p class="text-xs font-semibold text-primary uppercase tracking-wider mt-1">Creative Director · 14 Years</p>
+<p class="text-sm text-on-surface-variant mt-3">
+                  Specializes in architectural precision cuts, effortless French fringe, and bridal editorial styling.
+                </p>
+</div>
+<a class="mt-4 inline-block w-full py-2.5 rounded-full border border-outline-variant text-on-surface text-sm font-medium hover:bg-primary hover:text-on-primary hover:border-primary transition-colors duration-200" href="#booking">
+                Book with Stylist
+              </a>
+</div>
+</div>
+<!-- Stylist 2 -->
+<div class="bg-surface-container-lowest rounded-2xl overflow-hidden border border-outline-variant/20 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col">
+<div class="aspect-[4/5] overflow-hidden bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="Editorial portrait of a stylish Master Colorist with warm smile in a modern minimalist beauty studio. Soft diffused natural light, warm blush and cream background palette, refined luxury salon aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBmC9a5DBV16dSsNY1dFv9HZAbwirCAOibVj4u2Njv5xwwohUTBpo2Io1FbV134MFo2cvqO0L6XpfeNrR5BqBfI2W10VqNwv-ys43a_PiFyAVgTuggD39eaD2Lk_wGE9EWo7Sg0SH1t4bS0uemR7HYM8tdC8TNch5fVwQKRGdD2WZUv5-9jUks1G7QdP-diw_gLAA8CAfwwZiHQiTgp3hAwRC42NJ5R7EgDlOzaxlL9vIb4M2O19eYnxtEceLXr-g"/>
+</div>
+<div class="p-7 text-center space-y-3 flex-1 flex flex-col justify-between">
+<div>
+<h3 class="font-headline text-2xl font-medium text-on-surface">Elena Vance</h3>
+<p class="text-xs font-semibold text-primary uppercase tracking-wider mt-1">Master Colorist · 11 Years</p>
+<p class="text-sm text-on-surface-variant mt-3">
+                  Renowned for seamless lived-in balayage, sunlit glosses, and ammonia-free botanical color.
+                </p>
+</div>
+<a class="mt-4 inline-block w-full py-2.5 rounded-full border border-outline-variant text-on-surface text-sm font-medium hover:bg-primary hover:text-on-primary hover:border-primary transition-colors duration-200" href="#booking">
+                Book with Stylist
+              </a>
+</div>
+</div>
+<!-- Stylist 3 -->
+<div class="bg-surface-container-lowest rounded-2xl overflow-hidden border border-outline-variant/20 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col">
+<div class="aspect-[4/5] overflow-hidden bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="Editorial portrait of a calm Holistic Esthetician in a soft ivory tunic inside a tranquil spa treatment room. Gentle morning light, warm rose-gold and travertine accents, serene wellness studio atmosphere." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAZQnI9-NUiIlbRta0L8wtkU_6JcAJ0agNRj0B9mvvUWYcfLj4QQt2t0PaFaL75pWGUurfysPi5lN1xU-PtldwkGIlB9L7P0Q4VfISUSmm9sgwVUn6oyNijAOVcsglzuwzknVUmvMvqGq65s7WSrkz2x2t8qDMpa64VQSCzjtpDPXeLqleqbFIJUfepy0p_Rp2ARqnbosWxH3jCFmJAPEht8X4ESAotO6tmDMfrL027L3JhP-C5X6ZMN5pdHNcHiA"/>
+</div>
+<div class="p-7 text-center space-y-3 flex-1 flex flex-col justify-between">
+<div>
+<h3 class="font-headline text-2xl font-medium text-on-surface">Sora Takahashi</h3>
+<p class="text-xs font-semibold text-primary uppercase tracking-wider mt-1">Holistic Esthetician · 9 Years</p>
+<p class="text-sm text-on-surface-variant mt-3">
+                  Expert in buccal facial sculpting, lymphatic drainage, and barrier-repair botanical skincare.
+                </p>
+</div>
+<a class="mt-4 inline-block w-full py-2.5 rounded-full border border-outline-variant text-on-surface text-sm font-medium hover:bg-primary hover:text-on-primary hover:border-primary transition-colors duration-200" href="#booking">
+                Book with Stylist
+              </a>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 5.5. The Atelier Lookbook Visual Gallery -->
+<section class="py-24 bg-surface border-t border-outline-variant/20" id="gallery">
+<div class="max-w-7xl mx-auto px-6 md:px-10">
+<div class="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-4">
+<div>
+<p class="text-xs font-semibold tracking-widest text-primary uppercase mb-2">Visual Archive</p>
+<h2 class="font-headline text-3xl md:text-4xl font-medium text-on-surface tracking-tight">The Atelier Lookbook</h2>
+</div>
+<p class="text-on-surface-variant text-sm max-w-md">
+            Finished artistry, luminous textures, and serene moments captured inside our Mercer Street suites.
+          </p>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+<!-- Lookbook 1: Hair Balayage -->
+<figure class="group relative aspect-[3/4] rounded-2xl overflow-hidden shadow-md border border-outline-variant/20 bg-surface-container">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" data-alt="Sunlit dimensional balayage hair waves" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBus8V2gvUjtP35OYJtg1cDfY-Dr4Cud8ux4bJnQuCCtc5j2pJbddy3dXqBlfck6k1YWd3sfrjNfsQF_7qo76n47_XWTbwORCUwbIz8aEzNFI6BlANOhId_o14JsOq8HMLXFRBoFT7kDXklcMWCRn5avLOudnCBLdc9c_Ey_MTNsbiTvuiAhbLyFprIGk6qVGiWuvGq7ZO0ghOi_CnKh7qYBaNIipJI1fSqmmJEUHCuLCv2gePQb-REIimCOUeDcQ"/>
+<figcaption class="absolute inset-0 bg-gradient-to-t from-on-surface/75 via-on-surface/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
+<span class="text-[10px] font-semibold uppercase tracking-widest text-primary-fixed">Hair Artistry</span>
+<p class="font-headline text-lg text-on-primary mt-0.5">Sunlit Dimensional Balayage</p>
+</figcaption>
+</figure>
+<!-- Lookbook 2: Glowing Skin -->
+<figure class="group relative aspect-[3/4] rounded-2xl overflow-hidden shadow-md border border-outline-variant/20 bg-surface-container">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" data-alt="Botanical facial ritual and glowing skin" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDQik0QHGqw_NhQjVxngT95RWUS5LF_BHBKYuH9VczVUjirOjdqOGGK1wB3BaTzg3-CC2CtaSKfRHNWGciIxpwQpMYY5WWEwCMiaduNKxFiTIngSvekSwhnLAvgw0hkkNBZSbzfSCRguzveoEvaBNs3tg8B0-PZ9a-DKNx0CazMrH4Anm7QeoKTMkhfpTtkagICOejgHfslO9Nwkv_wDEAzm7drRGv3NeljgPFyxkK4DkwauaQdoFRe58cUomBG2A"/>
+<figcaption class="absolute inset-0 bg-gradient-to-t from-on-surface/75 via-on-surface/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
+<span class="text-[10px] font-semibold uppercase tracking-widest text-primary-fixed">Skincare</span>
+<p class="font-headline text-lg text-on-primary mt-0.5">Rosehip &amp; Gua Sha Glow</p>
+</figcaption>
+</figure>
+<!-- Lookbook 3: Minimalist Nail Art -->
+<figure class="group relative aspect-[3/4] rounded-2xl overflow-hidden shadow-md border border-outline-variant/20 bg-surface-container">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" data-alt="Minimalist sheer rose manicure with pearl accents" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDCpboYk30Daj9DiYmOhokQ0WqcmR3L2rhWAIq6deT-YQRVPebLLIJNyhbmcrf1e2FtYcsLyVA7OHKjZn2d-UIEiw9yUZPtNCHCKxNPRt2n_j5VgoG9wWK06egWjbK1ej49l_CuprbPc9PP9QjJGR2QyDipXcemziqDcmAosSRJyXd8jv-va3jYh4U1cKddXhsfkofE9kuEl9CCampSvkzW-lcGhxmHJLYYDCOXINKEtg-Z04Pcx_LESOL0Qxjm_g"/>
+<figcaption class="absolute inset-0 bg-gradient-to-t from-on-surface/75 via-on-surface/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
+<span class="text-[10px] font-semibold uppercase tracking-widest text-primary-fixed">Nail Care</span>
+<p class="font-headline text-lg text-on-primary mt-0.5">Sheer Rose &amp; Pearl Detail</p>
+</figcaption>
+</figure>
+<!-- Lookbook 4: Serene Spa Textures -->
+<figure class="group relative aspect-[3/4] rounded-2xl overflow-hidden shadow-md border border-outline-variant/20 bg-surface-container">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" data-alt="Serene luxury salon interior with arched travertine mirrors" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD6UkP4zcRqda22s4Vb59TOi8rP9uk7dYQCqvQOos9p5KMnO2vIVIieuxo6G2lyO63Mgmc10UJME-3vl_vW21ZRPw8d3UCwLcgNa7NJF4sTgzKlUBV-U6i79IVhKnDi6vWGci9-FHwGKX5VStdwa5JX_ki-tdgdjtFl9Cy5D90Fb92YTikImpziLKJRRTvS2DSlzxgClIBbaBzr0dAArdsIPbz68xieicjYo1tLT41i2gqkFJ_MM3fmmfzHZu2m-w"/>
+<figcaption class="absolute inset-0 bg-gradient-to-t from-on-surface/75 via-on-surface/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
+<span class="text-[10px] font-semibold uppercase tracking-widest text-primary-fixed">Sanctuary</span>
+<p class="font-headline text-lg text-on-primary mt-0.5">Travertine &amp; Linen Suites</p>
+</figcaption>
+</figure>
+</div>
+</div>
+</section>
+<!-- 6. Guest Testimonials & Quick Booking Strip -->
+<section class="py-24 bg-surface-container-low border-t border-outline-variant/20" id="reviews">
+<div class="max-w-7xl mx-auto px-6 md:px-10 space-y-16">
+<!-- Curated 3-Column Client Reviews -->
+<div>
+<div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+<div>
+<p class="text-xs font-semibold tracking-widest text-primary uppercase mb-2">Guest Reflections</p>
+<h2 class="font-headline text-3xl md:text-4xl font-medium text-on-surface tracking-tight">Words From Our Guests</h2>
+</div>
+<div class="flex items-center gap-2 text-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-primary text-lg" data-icon="verified">verified</span>
+<span>4.9 average across 640+ visits</span>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<blockquote class="bg-surface-container-lowest p-7 rounded-2xl shadow-sm border border-outline-variant/20 flex flex-col justify-between space-y-6">
+<div class="space-y-3">
+<div class="flex text-primary gap-0.5">
+<span class="material-symbols-outlined text-base" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-base" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-base" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-base" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-base" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<p class="text-sm text-on-surface leading-relaxed">
+                  "The most tranquil salon experience in the city. Elena gave me the softest, most natural balayage I have ever had, and the hibiscus tea was a lovely touch."
+                </p>
+</div>
+<footer class="text-xs text-on-surface-variant font-medium">
+                — Claire M. · Balayage &amp; Gloss
+              </footer>
+</blockquote>
+<blockquote class="bg-surface-container-lowest p-7 rounded-2xl shadow-sm border border-outline-variant/20 flex flex-col justify-between space-y-6">
+<div class="space-y-3">
+<div class="flex text-primary gap-0.5">
+<span class="material-symbols-outlined text-base" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-base" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-base" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-base" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-base" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<p class="text-sm text-on-surface leading-relaxed">
+                  "Sora’s botanical facial completely transformed my skin before my wedding. My complexion felt calm, lifted, and genuinely radiant for days."
+                </p>
+</div>
+<footer class="text-xs text-on-surface-variant font-medium">
+                — Hannah K. · Botanical Facial
+              </footer>
+</blockquote>
+<blockquote class="bg-surface-container-lowest p-7 rounded-2xl shadow-sm border border-outline-variant/20 flex flex-col justify-between space-y-6">
+<div class="space-y-3">
+<div class="flex text-primary gap-0.5">
+<span class="material-symbols-outlined text-base" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-base" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-base" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-base" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-base" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<p class="text-sm text-on-surface leading-relaxed">
+                  "From the warm travertine interiors to Camille’s precision cut, every detail feels intentional and unhurried. Worth every minute."
+                </p>
+</div>
+<footer class="text-xs text-on-surface-variant font-medium">
+                — Nadia R. · Signature Cut &amp; Nail Care
+              </footer>
+</blockquote>
+</div>
+</div>
+<!-- Sleek Elevated Quick Booking Bar -->
+<div class="bg-surface-container-lowest/95 backdrop-blur-md rounded-2xl p-8 md:p-10 shadow-lg border border-outline-variant/30" id="booking">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
+<div class="lg:col-span-4">
+<p class="text-[10px] font-semibold uppercase tracking-widest text-primary mb-1">Concierge Reservation</p>
+<h3 class="font-headline text-2xl font-medium text-on-surface">Request Your Appointment</h3>
+<p class="text-xs text-on-surface-variant mt-1">Select a treatment and preferred date; our concierge will confirm within 2 hours.</p>
+</div>
+<form class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-3 gap-4 items-end" id="quick-booking-form">
+<div>
+<label class="block text-xs font-medium text-on-surface-variant mb-1.5" for="booking-service">Service</label>
+<select class="w-full rounded-lg border-outline-variant bg-surface text-sm text-on-surface focus:border-primary focus:ring-primary" id="booking-service">
+<option>Hair Styling &amp; Balayage</option>
+<option>Botanical Facial &amp; Skincare</option>
+<option>Luxury Manicure &amp; Nail Art</option>
+<option>Bridal &amp; Event Styling</option>
+<option>Seasonal Glow Package</option>
+</select>
+</div>
+<div>
+<label class="block text-xs font-medium text-on-surface-variant mb-1.5" for="booking-date">Preferred Date</label>
+<input class="w-full rounded-lg border-outline-variant bg-surface text-sm text-on-surface focus:border-primary focus:ring-primary" id="booking-date" required="" type="date"/>
+</div>
+<button class="w-full bg-primary text-on-primary py-2.5 px-6 rounded-full text-sm font-semibold hover:bg-primary-dim active:scale-95 transition-all duration-150 shadow-md" type="submit">
+                Request Booking
+              </button>
+</form>
+</div>
+<p class="hidden mt-4 text-sm font-medium text-primary" id="booking-feedback"></p>
+</div>
+</div>
+</section>
+</main>
+<!-- 7. Footer -->
+<footer class="w-full bg-surface border-t border-outline-variant/30 dark:bg-inverse-surface" id="contact">
+<div class="max-w-7xl mx-auto px-6 md:px-10 py-14 grid grid-cols-1 md:grid-cols-4 gap-8">
+<!-- Column 1: Brand & Address -->
+<div class="space-y-4">
+<a class="text-xl font-headline font-semibold text-on-surface dark:text-inverse-on-surface" href="#">
+          Lumière Atelier
+        </a>
+<p class="text-sm text-on-surface-variant leading-relaxed">
+          418 Mercer Street, Suite 2B<br/>
+          New York, NY 10013
+        </p>
+<p class="text-sm text-on-surface-variant">
+<a class="hover:text-primary transition-colors" href="tel:+12125550194">(212) 555-0194</a>
+</p>
+</div>
+<!-- Column 2: Opening Hours -->
+<div class="space-y-3">
+<h4 class="font-headline text-base font-semibold text-on-surface">Opening Hours</h4>
+<ul class="space-y-1.5 text-sm text-on-surface-variant">
+<li>Tue – Fri: 9:30 AM – 7:30 PM</li>
+<li>Saturday: 9:00 AM – 6:00 PM</li>
+<li>Sunday: 10:00 AM – 5:00 PM</li>
+<li>Monday: Closed</li>
+</ul>
+</div>
+<!-- Column 3: Navigation Links -->
+<div class="space-y-3">
+<h4 class="font-headline text-base font-semibold text-on-surface">Explore</h4>
+<ul class="grid grid-cols-2 gap-2 text-sm">
+<li><a class="text-on-surface-variant hover:text-primary transition-colors" href="#services">Services</a></li>
+<li><a class="text-on-surface-variant hover:text-primary transition-colors" href="#stylists">Stylists</a></li>
+<li><a class="text-on-surface-variant hover:text-primary transition-colors" href="#gallery">Gallery</a></li>
+<li><a class="text-on-surface-variant hover:text-primary transition-colors" href="#packages">Packages</a></li>
+<li><a class="text-on-surface-variant hover:text-primary transition-colors" href="#reviews">Reviews</a></li>
+<li><a class="text-on-surface-variant hover:text-primary transition-colors" href="#contact">Contact</a></li>
+<li><a class="text-on-surface-variant hover:text-primary transition-colors" href="#">Privacy Policy</a></li>
+<li><a class="text-on-surface-variant hover:text-primary transition-colors" href="#">Terms of Service</a></li>
+</ul>
+</div>
+<!-- Column 4: Newsletter Signup -->
+<div class="space-y-3">
+<h4 class="font-headline text-base font-semibold text-on-surface">Atelier Notes</h4>
+<p class="text-sm text-on-surface-variant">
+          Seasonal rituals and private event invitations.
+        </p>
+<form class="flex gap-2" id="newsletter-form">
+<input class="w-full rounded-full border-outline-variant bg-surface-container-lowest px-4 py-2 text-sm text-on-surface focus:border-primary focus:ring-primary" placeholder="Your email" required="" type="email"/>
+<button class="bg-primary text-on-primary px-4 py-2 rounded-full text-sm font-medium hover:bg-primary-dim transition-colors shrink-0" type="submit">
+            Join
+          </button>
+</form>
+<p class="hidden text-xs text-primary font-medium" id="newsletter-feedback"></p>
+</div>
+</div>
+<div class="max-w-7xl mx-auto px-6 md:px-10 py-6 border-t border-outline-variant/30 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-on-surface-variant">
+<p>© 2025 Lumière Atelier. All rights reserved.</p>
+<div class="flex items-center gap-5">
+<a class="hover:text-primary transition-colors" href="#">Instagram</a>
+<a class="hover:text-primary transition-colors" href="#">Pinterest</a>
+</div>
+</div>
+</footer>
+<script>
+    const menuData = {
+      hair: [
+        { name: "Signature Atelier Haircut & Blowout", duration: "60 min", price: "$120", desc: "Tailored consultation, scalp massage, and precision cut." },
+        { name: "Lived-In Dimensional Balayage", duration: "150 min", price: "$245", desc: "Hand-painted sunlit dimension with bond-building gloss." },
+        { name: "Botanical Gloss & Silk Blowout", duration: "60 min", price: "$95", desc: "Ammonia-free shine veil and bouncy round-brush finish." },
+        { name: "Bridal & Editorial Updo", duration: "90 min", price: "$190", desc: "Structured or effortless romantic styling with pin placement." }
+      ],
+      skin: [
+        { name: "Lumière Botanical Glow Facial", duration: "75 min", price: "$145", desc: "Rosehip oil cleanse, enzyme polish, and lymphatic sculpting." },
+        { name: "Buccal & Gua Sha Lift", duration: "90 min", price: "$185", desc: "Deep facial contour release for lifted, radiant skin." },
+        { name: "Barrier-Repair Hydration Infusion", duration: "60 min", price: "$135", desc: "Ceramide misting and LED therapy for sensitive skin." }
+      ],
+      nails: [
+        { name: "Russian Cuticle & Builder Gel Manicure", duration: "60 min", price: "$75", desc: "Ultra-clean cuticle refinement with breathable sheer gel." },
+        { name: "Minimalist Nail Artistry", duration: "60 min", price: "$85", desc: "Micro-French, pearl accents, or delicate tonal brushwork." },
+        { name: "Restorative Pedicure Ritual", duration: "60 min", price: "$80", desc: "Warm mineral soak, heel smoothing, and shea butter wrap." }
+      ],
+      spa: [
+        { name: "Aromatherapy Scalp & Neck Renewal", duration: "45 min", price: "$85", desc: "Warm rosemary oil infusion and tension-melting acupressure." },
+        { name: "Seasonal Glow Package", duration: "180 min", price: "$285", desc: "Facial, gloss blowout, and Japanese nail care in a private suite." }
+      ]
+    };
+
+    const menuList = document.getElementById("menu-list");
+    const tabs = document.querySelectorAll(".menu-tab");
+
+    function renderMenu(category) {
+      const items = menuData[category] || [];
+      menuList.innerHTML = items.map(item => `
+        <div class="py-4 first:pt-0 last:pb-0 flex items-start justify-between gap-4">
+          <div>
+            <h4 class="font-headline text-lg font-medium text-on-surface">${item.name}</h4>
+            <p class="text-xs text-on-surface-variant mt-1">${item.desc}</p>
+          </div>
+          <div class="text-right shrink-0">
+            <span class="font-semibold text-primary text-sm block">${item.price}</span>
+            <span class="text-xs text-on-surface-variant">${item.duration}</span>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    tabs.forEach(tab => {
+      tab.addEventListener("click", () => {
+        tabs.forEach(t => {
+          t.classList.remove("bg-primary", "text-on-primary");
+          t.classList.add("bg-surface-container", "text-on-surface-variant");
+        });
+        tab.classList.remove("bg-surface-container", "text-on-surface-variant");
+        tab.classList.add("bg-primary", "text-on-primary");
+        renderMenu(tab.dataset.tab);
+      });
+    });
+
+    renderMenu("hair");
+
+    document.getElementById("quick-booking-form").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const service = document.getElementById("booking-service").value;
+      const date = document.getElementById("booking-date").value;
+      const feedback = document.getElementById("booking-feedback");
+      feedback.textContent = `Thank you — your request for ${service} on ${date} has been received. Our concierge will confirm shortly.`;
+      feedback.classList.remove("hidden");
+    });
+
+    document.getElementById("newsletter-form").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const feedback = document.getElementById("newsletter-feedback");
+      feedback.textContent = "Welcome to Lumière Atelier Notes.";
+      feedback.classList.remove("hidden");
+      this.reset();
+    });
+  </script>
+</body></html>

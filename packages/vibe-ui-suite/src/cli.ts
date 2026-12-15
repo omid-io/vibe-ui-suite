@@ -9,7 +9,7 @@ import { VISUAL_CHEMISTRIES } from './index';
 import { auditCode } from './audit';
 import { startMcpServer } from './mcp';
 
-const VERSION = '6.6.0';
+const VERSION = '6.7.0';
 
 interface SwarmCliOptions {
   output?: string;

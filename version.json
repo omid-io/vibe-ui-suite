@@ -1,11 +1,11 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "name": "vibe-ui-suite",
-  "version": "6.6.0",
+  "version": "6.7.0",
   "schemaVersion": "1.0.0",
-  "vscodeExtensionVersion": "6.6.0",
-  "cliVersion": "6.6.0",
-  "starterVersion": "6.6.0",
+  "vscodeExtensionVersion": "6.7.0",
+  "cliVersion": "6.7.0",
+  "starterVersion": "6.7.0",
   "supportedVersions": [
     "6.4.x",
     "6.3.x",

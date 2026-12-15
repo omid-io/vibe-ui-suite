@@ -22,7 +22,7 @@ if hasattr(sys.stdout, "reconfigure"):
 if hasattr(sys.stderr, "reconfigure"):
     sys.stderr.reconfigure(encoding="utf-8", errors="replace")
 
-SUITE_VERSION = "6.6.0"
+SUITE_VERSION = "6.7.0"
 
 # ==============================================================================
 # Mathematical WCAG Relative Luminance & Contrast Engine

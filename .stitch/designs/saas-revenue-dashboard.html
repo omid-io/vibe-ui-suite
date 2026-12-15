@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>RevPulse — Revenue Overview</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-primary": "#faf8ff",
+            "on-error": "#fff7f6",
+            "surface-bright": "#faf8fe",
+            "on-surface": "#30323b",
+            "tertiary-dim": "#604a72",
+            "on-secondary": "#faf8ff",
+            "inverse-on-surface": "#9d9ca2",
+            "secondary-fixed-dim": "#cfd3eb",
+            "secondary-container": "#dde1f9",
+            "background": "#faf8fe",
+            "secondary-fixed": "#dde1f9",
+            "on-primary-fixed": "#182853",
+            "surface-variant": "#e1e2ed",
+            "primary-container": "#b3c2f7",
+            "surface-container-high": "#e8e7f1",
+            "on-secondary-fixed": "#393f51",
+            "on-tertiary-fixed-variant": "#604a71",
+            "surface-container-lowest": "#ffffff",
+            "on-primary-fixed-variant": "#374572",
+            "on-error-container": "#6e0a12",
+            "primary-fixed-dim": "#a6b4e8",
+            "error": "#a83836",
+            "on-secondary-fixed-variant": "#565b6f",
+            "on-tertiary": "#fff6fe",
+            "primary": "#4f5d8c",
+            "secondary": "#595e72",
+            "primary-dim": "#43517f",
+            "on-tertiary-fixed": "#422d53",
+            "on-secondary-container": "#4c5164",
+            "outline": "#797a84",
+            "secondary-dim": "#4d5266",
+            "surface-container-highest": "#e1e2ed",
+            "primary-fixed": "#b3c2f7",
+            "error-dim": "#67040d",
+            "on-tertiary-container": "#564067",
+            "on-surface-variant": "#5d5f68",
+            "surface-container": "#eeedf6",
+            "tertiary-fixed-dim": "#d8bceb",
+            "tertiary-container": "#e6cafa",
+            "on-primary-container": "#2d3c68",
+            "outline-variant": "#b0b1bc",
+            "surface-container-low": "#f4f3fa",
+            "inverse-surface": "#0d0e12",
+            "tertiary-fixed": "#e6cafa",
+            "tertiary": "#6d567f",
+            "surface-tint": "#4f5d8c",
+            "on-background": "#30323b",
+            "inverse-primary": "#b3c2f7",
+            "surface": "#faf8fe",
+            "error-container": "#fa746f",
+            "surface-dim": "#d9d9e4"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {},
+          "fontFamily": {
+            "headline": [
+              "Plus Jakarta Sans"
+            ],
+            "display": [
+              "Plus Jakarta Sans"
+            ],
+            "body": [
+              "Inter"
+            ],
+            "label": [
+              "Inter"
+            ]
+          },
+          "fontSize": {}
+        },
+      },
+    }
+  </script>
+<style>
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+    h1, h2, h3, h4, .font-headline {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background antialiased selection:bg-primary-container selection:text-on-primary-container">
+<!-- Mobile Sidebar Backdrop -->
+<div class="fixed inset-0 bg-inverse-surface/40 backdrop-blur-xs z-40 hidden lg:hidden" id="mobile-backdrop" onclick="toggleSidebar()"></div>
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-screen w-64 bg-surface-container-low dark:bg-inverse-surface border-r border-outline-variant dark:border-on-surface-variant z-50 -translate-x-full lg:translate-x-0 transition-transform duration-200" id="sidebar">
+<div class="flex flex-col justify-between h-full px-4 py-6">
+<!-- Top Brand & Navigation -->
+<div class="space-y-6">
+<!-- Brand & Workspace Switcher -->
+<div class="px-2 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-lg bg-primary flex items-center justify-center text-on-primary shadow-sm">
+<span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 1;">bolt</span>
+</div>
+<div>
+<div class="text-xl font-extrabold font-headline text-primary dark:text-inverse-primary tracking-tight leading-none">RevPulse</div>
+<div class="text-xs font-medium text-on-surface-variant mt-1 flex items-center gap-1">
+<span>Acme Corp Workspace</span>
+<span class="material-symbols-outlined text-xs">unfold_more</span>
+</div>
+</div>
+</div>
+<button aria-label="Close navigation" class="lg:hidden p-1 text-on-surface-variant hover:text-on-surface rounded-lg" onclick="toggleSidebar()">
+<span class="material-symbols-outlined text-xl">close</span>
+</button>
+</div>
+<!-- Navigation Links -->
+<nav aria-label="Primary Navigation" class="space-y-1">
+<a class="flex items-center gap-3 px-3 py-2.5 text-sm text-primary dark:text-inverse-primary font-semibold bg-primary-container/30 dark:bg-primary/20 rounded-lg transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span>Overview</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-sm text-on-surface-variant dark:text-surface-variant font-medium rounded-lg hover:bg-surface-container dark:hover:bg-surface-variant/10 hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-xl">subscriptions</span>
+<span>Subscriptions</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-sm text-on-surface-variant dark:text-surface-variant font-medium rounded-lg hover:bg-surface-container dark:hover:bg-surface-variant/10 hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-xl">trending_up</span>
+<span>Revenue &amp; MRR</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-sm text-on-surface-variant dark:text-surface-variant font-medium rounded-lg hover:bg-surface-container dark:hover:bg-surface-variant/10 hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-xl">receipt_long</span>
+<span>Invoices</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-sm text-on-surface-variant dark:text-surface-variant font-medium rounded-lg hover:bg-surface-container dark:hover:bg-surface-variant/10 hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-xl">group</span>
+<span>Customers</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-sm text-on-surface-variant dark:text-surface-variant font-medium rounded-lg hover:bg-surface-container dark:hover:bg-surface-variant/10 hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-xl">analytics</span>
+<span>Churn Analytics</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-sm text-on-surface-variant dark:text-surface-variant font-medium rounded-lg hover:bg-surface-container dark:hover:bg-surface-variant/10 hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-xl">settings</span>
+<span>Settings</span>
+</a>
+</nav>
+</div>
+<!-- Footer User Profile Card -->
+<div class="pt-4 border-t border-outline-variant/50">
+<a class="flex items-center justify-between px-3 py-2.5 rounded-xl bg-surface-container-lowest/80 hover:bg-surface-container transition-colors duration-150" href="#">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-primary-container flex items-center justify-center text-on-primary-container">
+<span class="material-symbols-outlined text-xl">account_circle</span>
+</div>
+<div>
+<div class="text-sm font-semibold text-on-surface leading-tight">Alex Morgan</div>
+<div class="text-xs text-on-surface-variant">VP of Finance</div>
+</div>
+</div>
+<span class="material-symbols-outlined text-base text-on-surface-variant">more_vert</span>
+</a>
+</div>
+</div>
+</aside>
+<!-- Main Content Wrapper -->
+<div class="lg:pl-64 min-h-screen flex flex-col">
+<!-- TopNavBar -->
+<header class="sticky top-0 w-full z-30 bg-surface/95 dark:bg-inverse-surface/95 backdrop-blur-md shadow-sm">
+<div class="flex flex-wrap justify-between items-center gap-4 w-full px-6 py-3">
+<!-- Left: Mobile Menu + Page Title -->
+<div class="flex items-center gap-3">
+<button aria-label="Open navigation" class="lg:hidden p-2 -ml-2 rounded-lg text-on-surface-variant hover:bg-surface-container transition-colors" onclick="toggleSidebar()">
+<span class="material-symbols-outlined text-xl">menu</span>
+</button>
+<div>
+<h1 class="text-lg font-extrabold font-headline text-on-surface dark:text-inverse-on-surface tracking-tight leading-tight">Revenue Overview</h1>
+<p class="text-xs text-on-surface-variant hidden sm:block">Real-time recurring revenue, retention, and subscription health</p>
+</div>
+</div>
+<!-- Right: Segmented Date Range, Search, Export, Notifications -->
+<div class="flex items-center gap-3 flex-wrap">
+<!-- Segmented Date Range Selector -->
+<div aria-label="Date range" class="hidden md:flex items-center bg-surface-container p-1 rounded-lg" role="group">
+<button class="date-range-btn px-2.5 py-1 text-xs font-medium rounded-md text-on-surface-variant hover:text-on-surface transition-all duration-150" onclick="setDateRange(this, '7D')" type="button">7D</button>
+<button class="date-range-btn px-2.5 py-1 text-xs font-semibold rounded-md bg-surface-container-lowest text-primary shadow-xs transition-all duration-150" onclick="setDateRange(this, '30D')" type="button">30D</button>
+<button class="date-range-btn px-2.5 py-1 text-xs font-medium rounded-md text-on-surface-variant hover:text-on-surface transition-all duration-150" onclick="setDateRange(this, 'Q4')" type="button">Q4</button>
+<button class="date-range-btn px-2.5 py-1 text-xs font-medium rounded-md text-on-surface-variant hover:text-on-surface transition-all duration-150" onclick="setDateRange(this, 'YTD')" type="button">YTD</button>
+</div>
+<!-- Global Search Input -->
+<div class="relative hidden sm:block">
+<span class="material-symbols-outlined text-base text-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none">search</span>
+<input class="pl-9 pr-3 py-1.5 w-52 lg:w-64 text-xs bg-surface-container-low border border-outline-variant/60 rounded-lg text-on-surface placeholder:text-on-surface-variant/70 focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary transition-all" placeholder="Search customers, invoices..." type="text"/>
+</div>
+<!-- Primary Action: Export Report -->
+<button class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-primary text-on-primary text-xs font-semibold hover:bg-primary-dim transition-all duration-150 active:scale-95 shadow-xs" onclick="handleExport()" type="button">
+<span class="material-symbols-outlined text-base">download</span>
+<span>Export Report</span>
+</button>
+<!-- Notification Bell -->
+<button aria-label="Notifications" class="relative p-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all duration-150 active:scale-95" type="button">
+<span class="material-symbols-outlined text-xl">notifications</span>
+<span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-error ring-2 ring-surface"></span>
+</button>
+</div>
+</div>
+</header>
+<!-- Main Dashboard Canvas -->
+<main class="flex-1 p-6 space-y-6 max-w-[1600px] w-full mx-auto">
+<!-- 3. KPI Summary Row (4-column Bento Grid) -->
+<section aria-label="Key Performance Indicators" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+<!-- KPI 1: MRR -->
+<div class="bg-surface-container-lowest rounded-xl p-5 border border-outline-variant/40 shadow-xs hover:border-primary/40 transition-colors">
+<div class="flex items-center justify-between mb-3">
+<span class="text-xs font-medium text-on-surface-variant">Monthly Recurring Revenue</span>
+<div class="w-8 h-8 rounded-lg bg-primary-container/40 text-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-lg">payments</span>
+</div>
+</div>
+<div class="flex items-baseline justify-between gap-2">
+<span class="text-2xl font-extrabold font-headline text-on-surface tracking-tight">$142,850</span>
+<span class="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-full text-xs font-semibold bg-primary-container/50 text-on-primary-container">
+<span class="material-symbols-outlined text-xs">arrow_upward</span>
+              +14.2%
+            </span>
+</div>
+<p class="text-xs text-on-surface-variant mt-2">vs. $125,088 last month</p>
+</div>
+<!-- KPI 2: ARR -->
+<div class="bg-surface-container-lowest rounded-xl p-5 border border-outline-variant/40 shadow-xs hover:border-primary/40 transition-colors">
+<div class="flex items-center justify-between mb-3">
+<span class="text-xs font-medium text-on-surface-variant">Annual Recurring Revenue</span>
+<div class="w-8 h-8 rounded-lg bg-secondary-container text-on-secondary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-lg">account_balance</span>
+</div>
+</div>
+<div class="flex items-baseline justify-between gap-2">
+<span class="text-2xl font-extrabold font-headline text-on-surface tracking-tight">$1,714,200</span>
+<span class="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-full text-xs font-semibold bg-primary-container/50 text-on-primary-container">
+<span class="material-symbols-outlined text-xs">arrow_upward</span>
+              +18.6%
+            </span>
+</div>
+<p class="text-xs text-on-surface-variant mt-2">Run-rate annualized</p>
+</div>
+<!-- KPI 3: NRR -->
+<div class="bg-surface-container-lowest rounded-xl p-5 border border-outline-variant/40 shadow-xs hover:border-primary/40 transition-colors">
+<div class="flex items-center justify-between mb-3">
+<span class="text-xs font-medium text-on-surface-variant">Net Revenue Retention</span>
+<div class="w-8 h-8 rounded-lg bg-tertiary-container/60 text-on-tertiary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-lg">verified</span>
+</div>
+</div>
+<div class="flex items-baseline justify-between gap-2">
+<span class="text-2xl font-extrabold font-headline text-on-surface tracking-tight">114.8%</span>
+<span class="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-full text-xs font-semibold bg-tertiary-container/70 text-on-tertiary-container">
+<span class="material-symbols-outlined text-xs">trending_up</span>
+              +2.4%
+            </span>
+</div>
+<p class="text-xs text-on-surface-variant mt-2">Net expansion cohort</p>
+</div>
+<!-- KPI 4: Monthly Churn Rate -->
+<div class="bg-surface-container-lowest rounded-xl p-5 border border-outline-variant/40 shadow-xs hover:border-primary/40 transition-colors">
+<div class="flex items-center justify-between mb-3">
+<span class="text-xs font-medium text-on-surface-variant">Monthly Churn Rate</span>
+<div class="w-8 h-8 rounded-lg bg-surface-container text-on-surface-variant flex items-center justify-center">
+<span class="material-symbols-outlined text-lg">person_remove</span>
+</div>
+</div>
+<div class="flex items-baseline justify-between gap-2">
+<span class="text-2xl font-extrabold font-headline text-on-surface tracking-tight">1.84%</span>
+<span class="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-full text-xs font-semibold bg-primary-container/50 text-on-primary-container">
+<span class="material-symbols-outlined text-xs">arrow_downward</span>
+              -0.35%
+            </span>
+</div>
+<p class="text-xs text-on-surface-variant mt-2">Improvement vs. prior 30d</p>
+</div>
+</section>
+<!-- 4. Primary Analytics Section (Asymmetric 12-column Grid: 8 + 4) -->
+<section class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+<!-- Left (8 columns): MRR Growth & Net New Revenue -->
+<div class="lg:col-span-8 bg-surface-container-lowest rounded-xl p-6 border border-outline-variant/40 shadow-xs flex flex-col justify-between">
+<div class="flex flex-wrap items-start justify-between gap-4 mb-6">
+<div>
+<h2 class="text-base font-bold font-headline text-on-surface">MRR Growth &amp; Net New Revenue</h2>
+<p class="text-xs text-on-surface-variant mt-0.5">Breakdown of New Business, Expansion, Contraction, and Churned MRR</p>
+</div>
+<!-- Monthly / Quarterly Toggle Tabs -->
+<div class="inline-flex items-center bg-surface-container p-1 rounded-lg">
+<button class="px-3 py-1 text-xs font-semibold rounded-md bg-surface-container-lowest text-primary shadow-xs transition-all" id="tab-monthly" onclick="switchChartPeriod('monthly')" type="button">Monthly</button>
+<button class="px-3 py-1 text-xs font-medium rounded-md text-on-surface-variant hover:text-on-surface transition-all" id="tab-quarterly" onclick="switchChartPeriod('quarterly')" type="button">Quarterly</button>
+</div>
+</div>
+<!-- Chart Legend -->
+<div class="flex flex-wrap items-center gap-5 mb-5 text-xs">
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-xs bg-primary"></span>
+<span class="text-on-surface-variant font-medium">New Business</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-xs bg-tertiary"></span>
+<span class="text-on-surface-variant font-medium">Expansion</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-xs bg-secondary-fixed-dim"></span>
+<span class="text-on-surface-variant font-medium">Contraction</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-xs bg-error-container"></span>
+<span class="text-on-surface-variant font-medium">Churned MRR</span>
+</div>
+<div class="flex items-center gap-2 ml-auto">
+<span class="w-4 h-0.5 bg-on-primary-fixed rounded-full"></span>
+<span class="text-on-surface font-semibold">Net New MRR</span>
+</div>
+</div>
+<!-- Interactive Stacked Bar + Trend Line Chart Container -->
+<div class="relative w-full h-64 select-none" id="mrr-chart-container">
+<!-- Y-Axis Gridlines -->
+<div class="absolute inset-0 flex flex-col justify-between pointer-events-none text-[11px] text-on-surface-variant/70">
+<div class="flex items-center gap-2"><span class="w-10 text-right">$25k</span><div class="flex-1 border-b border-dashed border-outline-variant/40"></div></div>
+<div class="flex items-center gap-2"><span class="w-10 text-right">$18k</span><div class="flex-1 border-b border-dashed border-outline-variant/40"></div></div>
+<div class="flex items-center gap-2"><span class="w-10 text-right">$12k</span><div class="flex-1 border-b border-dashed border-outline-variant/40"></div></div>
+<div class="flex items-center gap-2"><span class="w-10 text-right">$6k</span><div class="flex-1 border-b border-dashed border-outline-variant/40"></div></div>
+<div class="flex items-center gap-2"><span class="w-10 text-right">$0</span><div class="flex-1 border-b border-outline-variant/60"></div></div>
+</div>
+<!-- Bars & SVG Area Overlay -->
+<div class="absolute inset-y-2 left-12 right-2 flex items-end justify-between gap-2 pt-2 pb-5" id="chart-bars">
+<!-- Populated by JS -->
+</div>
+</div>
+</div>
+<!-- Right (4 columns): Revenue by Subscription Tier -->
+<div class="lg:col-span-4 bg-surface-container-lowest rounded-xl p-6 border border-outline-variant/40 shadow-xs flex flex-col justify-between">
+<div>
+<h2 class="text-base font-bold font-headline text-on-surface">Revenue by Subscription Tier</h2>
+<p class="text-xs text-on-surface-variant mt-0.5">Active MRR distribution across plans</p>
+</div>
+<!-- Donut Chart -->
+<div class="my-6 flex items-center justify-center">
+<div class="relative w-44 h-44 flex items-center justify-center">
+<svg class="w-full h-full -rotate-90" viewbox="0 0 100 100">
+<!-- Background Ring -->
+<circle class="stroke-surface-container" cx="50" cy="50" fill="transparent" r="38" stroke-width="14"></circle>
+<!-- Enterprise: 58% (circumference = 2 * pi * 38 = 238.76) -> 138.48 -->
+<circle class="stroke-primary transition-all duration-500" cx="50" cy="50" fill="transparent" r="38" stroke-dasharray="138.48 238.76" stroke-dashoffset="0" stroke-width="14"></circle>
+<!-- Growth: 31% -> 74.02 -->
+<circle class="stroke-tertiary transition-all duration-500" cx="50" cy="50" fill="transparent" r="38" stroke-dasharray="74.02 238.76" stroke-dashoffset="-138.48" stroke-width="14"></circle>
+<!-- Starter: 11% -> 26.26 -->
+<circle class="stroke-primary-container transition-all duration-500" cx="50" cy="50" fill="transparent" r="38" stroke-dasharray="26.26 238.76" stroke-dashoffset="-212.50" stroke-width="14"></circle>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center text-center">
+<span class="text-[11px] font-medium text-on-surface-variant">Total MRR</span>
+<span class="text-xl font-extrabold font-headline text-on-surface">$142.8k</span>
+<span class="text-[11px] text-primary font-semibold">1,248 active</span>
+</div>
+</div>
+</div>
+<!-- Tier Progress Bars -->
+<div class="space-y-4">
+<!-- Enterprise -->
+<div>
+<div class="flex items-center justify-between text-xs mb-1.5">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-primary"></span>
+<span class="font-semibold text-on-surface">Enterprise</span>
+<span class="text-on-surface-variant">(142)</span>
+</div>
+<div class="font-semibold text-on-surface">$82,400 <span class="text-on-surface-variant font-normal">· 58%</span></div>
+</div>
+<div class="w-full h-2 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-primary rounded-full" style="width: 58%"></div>
+</div>
+</div>
+<!-- Growth -->
+<div>
+<div class="flex items-center justify-between text-xs mb-1.5">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-tertiary"></span>
+<span class="font-semibold text-on-surface">Growth</span>
+<span class="text-on-surface-variant">(486)</span>
+</div>
+<div class="font-semibold text-on-surface">$44,250 <span class="text-on-surface-variant font-normal">· 31%</span></div>
+</div>
+<div class="w-full h-2 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-tertiary rounded-full" style="width: 31%"></div>
+</div>
+</div>
+<!-- Starter -->
+<div>
+<div class="flex items-center justify-between text-xs mb-1.5">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-primary-container"></span>
+<span class="font-semibold text-on-surface">Starter</span>
+<span class="text-on-surface-variant">(620)</span>
+</div>
+<div class="font-semibold text-on-surface">$16,200 <span class="text-on-surface-variant font-normal">· 11%</span></div>
+</div>
+<div class="w-full h-2 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-primary-container rounded-full" style="width: 11%"></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 5. Recent Subscription Activity Table -->
+<section class="bg-surface-container-lowest rounded-xl border border-outline-variant/40 shadow-xs overflow-hidden">
+<!-- Table Header & Controls -->
+<div class="p-5 flex flex-wrap items-center justify-between gap-4 border-b border-outline-variant/40">
+<div>
+<h2 class="text-base font-bold font-headline text-on-surface">Recent Invoices &amp; Subscription Events</h2>
+<p class="text-xs text-on-surface-variant mt-0.5">Live billing events, plan upgrades, and payment statuses</p>
+</div>
+<div class="flex flex-wrap items-center gap-3">
+<!-- Filter Pills -->
+<div aria-label="Filter invoices" class="flex items-center gap-1.5 bg-surface-container p-1 rounded-lg" role="group">
+<button class="filter-pill px-3 py-1 text-xs font-semibold rounded-md bg-surface-container-lowest text-primary shadow-xs transition-all" onclick="filterTable('All', this)" type="button">All</button>
+<button class="filter-pill px-3 py-1 text-xs font-medium rounded-md text-on-surface-variant hover:text-on-surface transition-all" onclick="filterTable('Paid', this)" type="button">Paid</button>
+<button class="filter-pill px-3 py-1 text-xs font-medium rounded-md text-on-surface-variant hover:text-on-surface transition-all" onclick="filterTable('Past Due', this)" type="button">Past Due</button>
+<button class="filter-pill px-3 py-1 text-xs font-medium rounded-md text-on-surface-variant hover:text-on-surface transition-all" onclick="filterTable('Upgraded', this)" type="button">Upgraded</button>
+</div>
+<!-- Table Search -->
+<div class="relative">
+<span class="material-symbols-outlined text-base text-on-surface-variant absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none">search</span>
+<input class="pl-8 pr-3 py-1.5 w-44 text-xs bg-surface-container-low border border-outline-variant/60 rounded-lg text-on-surface placeholder:text-on-surface-variant/70 focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary" id="table-search" oninput="searchTable(this.value)" placeholder="Filter customer..." type="text"/>
+</div>
+</div>
+</div>
+<!-- Responsive Table -->
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low/70 text-[11px] font-semibold text-on-surface-variant uppercase tracking-wider border-b border-outline-variant/40">
+<th class="py-3 px-5">Customer &amp; Organization</th>
+<th class="py-3 px-4">Plan Tier</th>
+<th class="py-3 px-4">Billing Cycle</th>
+<th class="py-3 px-4">Amount</th>
+<th class="py-3 px-4">Status</th>
+<th class="py-3 px-4">Date</th>
+<th class="py-3 px-5 text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/30 text-sm" id="invoice-table-body">
+<!-- Row 1 -->
+<tr class="invoice-row hover:bg-surface-container-low/50 transition-colors" data-customer="Vanguard Systems" data-event="Paid" data-status="Paid">
+<td class="py-3.5 px-5">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-primary-container/50 text-on-primary-container font-bold text-xs flex items-center justify-center">VS</div>
+<div>
+<div class="font-semibold text-on-surface text-xs">Vanguard Systems</div>
+<div class="text-[11px] text-on-surface-variant">billing@vanguardsys.io</div>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-semibold bg-primary-container/40 text-on-primary-container">Enterprise</span>
+</td>
+<td class="py-3.5 px-4 text-xs text-on-surface-variant">Annual</td>
+<td class="py-3.5 px-4 text-xs font-semibold text-on-surface">$14,400.00</td>
+<td class="py-3.5 px-4">
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-primary-container/50 text-on-primary-container">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>Paid
+                  </span>
+</td>
+<td class="py-3.5 px-4 text-xs text-on-surface-variant">Oct 24, 2024</td>
+<td class="py-3.5 px-5 text-right">
+<button aria-label="Row actions" class="p-1 rounded-md text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors">
+<span class="material-symbols-outlined text-lg">more_horiz</span>
+</button>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="invoice-row hover:bg-surface-container-low/50 transition-colors" data-customer="Northstar Logistics" data-event="Upgraded" data-status="Paid">
+<td class="py-3.5 px-5">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-tertiary-container/60 text-on-tertiary-container font-bold text-xs flex items-center justify-center">NL</div>
+<div>
+<div class="font-semibold text-on-surface text-xs">Northstar Logistics</div>
+<div class="text-[11px] text-on-surface-variant">ap@northstar.co</div>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-semibold bg-tertiary-container/60 text-on-tertiary-container">Growth</span>
+</td>
+<td class="py-3.5 px-4 text-xs text-on-surface-variant">Monthly</td>
+<td class="py-3.5 px-4 text-xs font-semibold text-on-surface">$1,250.00</td>
+<td class="py-3.5 px-4">
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-primary-container/50 text-on-primary-container">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>Paid
+                  </span>
+</td>
+<td class="py-3.5 px-4 text-xs text-on-surface-variant">Oct 24, 2024</td>
+<td class="py-3.5 px-5 text-right">
+<button aria-label="Row actions" class="p-1 rounded-md text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors">
+<span class="material-symbols-outlined text-lg">more_horiz</span>
+</button>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="invoice-row hover:bg-surface-container-low/50 transition-colors" data-customer="Kinetix Labs" data-event="Past Due" data-status="Past Due">
+<td class="py-3.5 px-5">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-error-container/30 text-on-error-container font-bold text-xs flex items-center justify-center">KL</div>
+<div>
+<div class="font-semibold text-on-surface text-xs">Kinetix Labs</div>
+<div class="text-[11px] text-on-surface-variant">finance@kinetixlabs.ai</div>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-semibold bg-tertiary-container/60 text-on-tertiary-container">Growth</span>
+</td>
+<td class="py-3.5 px-4 text-xs text-on-surface-variant">Monthly</td>
+<td class="py-3.5 px-4 text-xs font-semibold text-on-surface">$890.00</td>
+<td class="py-3.5 px-4">
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-error-container/30 text-on-error-container">
+<span class="w-1.5 h-1.5 rounded-full bg-error"></span>Past Due
+                  </span>
+</td>
+<td class="py-3.5 px-4 text-xs text-on-surface-variant">Oct 23, 2024</td>
+<td class="py-3.5 px-5 text-right">
+<button aria-label="Row actions" class="p-1 rounded-md text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors">
+<span class="material-symbols-outlined text-lg">more_horiz</span>
+</button>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="invoice-row hover:bg-surface-container-low/50 transition-colors" data-customer="Aether Health" data-event="Upgraded" data-status="Trialing">
+<td class="py-3.5 px-5">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-secondary-container text-on-secondary-container font-bold text-xs flex items-center justify-center">AH</div>
+<div>
+<div class="font-semibold text-on-surface text-xs">Aether Health</div>
+<div class="text-[11px] text-on-surface-variant">ops@aetherhealth.com</div>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-semibold bg-primary-container/40 text-on-primary-container">Enterprise</span>
+</td>
+<td class="py-3.5 px-4 text-xs text-on-surface-variant">Annual</td>
+<td class="py-3.5 px-4 text-xs font-semibold text-on-surface">$18,000.00</td>
+<td class="py-3.5 px-4">
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-secondary-container text-on-secondary-container">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>Trialing
+                  </span>
+</td>
+<td class="py-3.5 px-4 text-xs text-on-surface-variant">Oct 22, 2024</td>
+<td class="py-3.5 px-5 text-right">
+<button aria-label="Row actions" class="p-1 rounded-md text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors">
+<span class="material-symbols-outlined text-lg">more_horiz</span>
+</button>
+</td>
+</tr>
+<!-- Row 5 -->
+<tr class="invoice-row hover:bg-surface-container-low/50 transition-colors" data-customer="Solstice Media" data-event="Paid" data-status="Paid">
+<td class="py-3.5 px-5">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-surface-container text-on-surface-variant font-bold text-xs flex items-center justify-center">SM</div>
+<div>
+<div class="font-semibold text-on-surface text-xs">Solstice Media</div>
+<div class="text-[11px] text-on-surface-variant">accounts@solsticemedia.tv</div>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-semibold bg-surface-container text-on-surface-variant">Starter</span>
+</td>
+<td class="py-3.5 px-4 text-xs text-on-surface-variant">Monthly</td>
+<td class="py-3.5 px-4 text-xs font-semibold text-on-surface">$290.00</td>
+<td class="py-3.5 px-4">
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-primary-container/50 text-on-primary-container">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>Paid
+                  </span>
+</td>
+<td class="py-3.5 px-4 text-xs text-on-surface-variant">Oct 21, 2024</td>
+<td class="py-3.5 px-5 text-right">
+<button aria-label="Row actions" class="p-1 rounded-md text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors">
+<span class="material-symbols-outlined text-lg">more_horiz</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination -->
+<div class="px-5 py-3.5 border-t border-outline-variant/40 flex flex-wrap items-center justify-between gap-3 bg-surface-container-low/40 text-xs text-on-surface-variant">
+<div>Showing <span class="font-semibold text-on-surface">1–5</span> of <span class="font-semibold text-on-surface">148</span> events</div>
+<div class="flex items-center gap-1.5">
+<button class="px-2.5 py-1 rounded-md border border-outline-variant/60 bg-surface-container-lowest text-on-surface-variant hover:text-on-surface disabled:opacity-40" disabled="" type="button">Previous</button>
+<button class="px-2.5 py-1 rounded-md bg-primary text-on-primary font-semibold" type="button">1</button>
+<button class="px-2.5 py-1 rounded-md hover:bg-surface-container text-on-surface-variant" type="button">2</button>
+<button class="px-2.5 py-1 rounded-md hover:bg-surface-container text-on-surface-variant" type="button">3</button>
+<span class="px-1">...</span>
+<button class="px-2.5 py-1 rounded-md hover:bg-surface-container text-on-surface-variant" type="button">30</button>
+<button class="px-2.5 py-1 rounded-md border border-outline-variant/60 bg-surface-container-lowest text-on-surface hover:bg-surface-container" type="button">Next</button>
+</div>
+</div>
+</section>
+</main>
+</div>
+<!-- Toast Notification for Export -->
+<div class="fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 px-4 py-3 rounded-xl bg-inverse-surface text-on-primary text-xs font-medium shadow-lg" id="toast">
+<span class="material-symbols-outlined text-base text-primary-container">check_circle</span>
+<span>Revenue report exported as CSV.</span>
+</div>
+<script>
+    // Mobile Sidebar Toggle
+    function toggleSidebar() {
+      const sidebar = document.getElementById('sidebar');
+      const backdrop = document.getElementById('mobile-backdrop');
+      sidebar.classList.toggle('-translate-x-full');
+      backdrop.classList.toggle('hidden');
+    }
+
+    // Segmented Date Range Selector
+    function setDateRange(btn, range) {
+      document.querySelectorAll('.date-range-btn').forEach(b => {
+        b.classList.remove('bg-surface-container-lowest', 'text-primary', 'font-semibold', 'shadow-xs');
+        b.classList.add('text-on-surface-variant', 'font-medium');
+      });
+      btn.classList.add('bg-surface-container-lowest', 'text-primary', 'font-semibold', 'shadow-xs');
+      btn.classList.remove('text-on-surface-variant', 'font-medium');
+    }
+
+    // Export Toast
+    function handleExport() {
+      const toast = document.getElementById('toast');
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 3000);
+    }
+
+    // MRR Chart Data & Rendering
+    const chartData = {
+      monthly: [
+        { label: 'Nov', newBiz: 9.2, exp: 3.1, contr: 1.2, churn: 1.8 },
+        { label: 'Dec', newBiz: 10.5, exp: 3.6, contr: 1.0, churn: 1.5 },
+        { label: 'Jan', newBiz: 11.1, exp: 4.0, contr: 1.4, churn: 1.9 },
+        { label: 'Feb', newBiz: 10.8, exp: 4.2, contr: 1.1, churn: 1.6 },
+        { label: 'Mar', newBiz: 12.4, exp: 4.8, contr: 1.3, churn: 1.4 },
+        { label: 'Apr', newBiz: 13.0, exp: 5.1, contr: 1.2, churn: 1.5 },
+        { label: 'May', newBiz: 12.7, exp: 5.4, contr: 1.5, churn: 1.7 },
+        { label: 'Jun', newBiz: 14.2, exp: 5.8, contr: 1.1, churn: 1.3 },
+        { label: 'Jul', newBiz: 14.8, exp: 6.1, contr: 1.2, churn: 1.4 },
+        { label: 'Aug', newBiz: 15.5, exp: 6.4, contr: 1.0, churn: 1.2 },
+        { label: 'Sep', newBiz: 16.2, exp: 6.9, contr: 1.3, churn: 1.5 },
+        { label: 'Oct', newBiz: 17.8, exp: 7.4, contr: 1.1, churn: 1.2 }
+      ],
+      quarterly: [
+        { label: 'Q1 24', newBiz: 32.4, exp: 11.8, contr: 3.5, churn: 4.9 },
+        { label: 'Q2 24', newBiz: 39.9, exp: 16.3, contr: 4.0, churn: 4.6 },
+        { label: 'Q3 24', newBiz: 46.5, exp: 19.4, contr: 3.5, churn: 4.1 },
+        { label: 'Q4 24', newBiz: 52.0, exp: 22.1, contr: 3.1, churn: 3.6 }
+      ]
+    };
+
+    function renderChart(period) {
+      const container = document.getElementById('chart-bars');
+      const data = chartData[period];
+      const maxVal = period === 'monthly' ? 26 : 78;
+      container.innerHTML = '';
+
+      data.forEach(item => {
+        const totalPos = item.newBiz + item.exp;
+        const netNew = (totalPos - item.contr - item.churn).toFixed(1);
+        const newH = Math.round((item.newBiz / maxVal) * 100);
+        const expH = Math.round((item.exp / maxVal) * 100);
+        const contrH = Math.round((item.contr / maxVal) * 100);
+        const churnH = Math.round((item.churn / maxVal) * 100);
+
+        const col = document.createElement('div');
+        col.className = 'group relative flex-1 h-full flex flex-col items-center justify-end';
+        col.innerHTML = `
+          <div class="hidden group-hover:flex flex-col absolute -top-12 left-1/2 -translate-x-1/2 z-20 px-2.5 py-1.5 rounded-lg bg-inverse-surface text-on-primary text-[10px] whitespace-nowrap shadow-md pointer-events-none">
+            <span class="font-bold">${item.label}: +$${netNew}k Net</span>
+            <span class="text-primary-container">New: $${item.newBiz}k · Exp: $${item.exp}k</span>
+          </div>
+          <div class="w-full max-w-[28px] flex flex-col-reverse gap-0.5 items-center h-full justify-start pt-2">
+            <div class="w-full bg-primary rounded-t-xs transition-all duration-300 group-hover:opacity-90" style="height: ${newH}%"></div>
+            <div class="w-full bg-tertiary rounded-t-xs transition-all duration-300 group-hover:opacity-90" style="height: ${expH}%"></div>
+            <div class="w-full bg-secondary-fixed-dim rounded-t-xs transition-all duration-300" style="height: ${contrH}%"></div>
+            <div class="w-full bg-error-container rounded-t-xs transition-all duration-300" style="height: ${churnH}%"></div>
+          </div>
+          <span class="text-[11px] font-medium text-on-surface-variant mt-1.5">${item.label}</span>
+        `;
+        container.appendChild(col);
+      });
+    }
+
+    function switchChartPeriod(period) {
+      const mBtn = document.getElementById('tab-monthly');
+      const qBtn = document.getElementById('tab-quarterly');
+      if (period === 'monthly') {
+        mBtn.className = 'px-3 py-1 text-xs font-semibold rounded-md bg-surface-container-lowest text-primary shadow-xs transition-all';
+        qBtn.className = 'px-3 py-1 text-xs font-medium rounded-md text-on-surface-variant hover:text-on-surface transition-all';
+      } else {
+        qBtn.className = 'px-3 py-1 text-xs font-semibold rounded-md bg-surface-container-lowest text-primary shadow-xs transition-all';
+        mBtn.className = 'px-3 py-1 text-xs font-medium rounded-md text-on-surface-variant hover:text-on-surface transition-all';
+      }
+      renderChart(period);
+    }
+
+    // Table Filtering
+    let currentFilter = 'All';
+    let currentSearch = '';
+
+    function applyTableFilters() {
+      const rows = document.querySelectorAll('.invoice-row');
+      rows.forEach(row => {
+        const status = row.getAttribute('data-status');
+        const eventType = row.getAttribute('data-event');
+        const customer = row.getAttribute('data-customer').toLowerCase();
+
+        const matchesFilter = currentFilter === 'All' || status === currentFilter || eventType === currentFilter;
+        const matchesSearch = customer.includes(currentSearch.toLowerCase());
+
+        row.style.display = (matchesFilter && matchesSearch) ? '' : 'none';
+      });
+    }
+
+    function filterTable(filter, btn) {
+      currentFilter = filter;
+      document.querySelectorAll('.filter-pill').forEach(b => {
+        b.classList.remove('bg-surface-container-lowest', 'text-primary', 'font-semibold', 'shadow-xs');
+        b.classList.add('text-on-surface-variant', 'font-medium');
+      });
+      btn.classList.add('bg-surface-container-lowest', 'text-primary', 'font-semibold', 'shadow-xs');
+      btn.classList.remove('text-on-surface-variant', 'font-medium');
+      applyTableFilters();
+    }
+
+    function searchTable(query) {
+      currentSearch = query;
+      applyTableFilters();
+    }
+
+    // Initialize chart on load
+    renderChart('monthly');
+  </script>
+</body></html>

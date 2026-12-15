@@ -9,6 +9,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [6.7.0] - 2026-12-15
+
+### Curated Vault Wiring, Aceternity/Orior Patterns, Universal Motion & Fast-Path Swarm
+- **Internal Component Vaults & Galaxy Extractor (`agents/`, `vibe_core/galaxy_engine.py`, `vibe_cli.py`)**:
+  - Replaced regex `<style>` extraction with `_ComponentExtractorParser(HTMLParser)` preserving all `<style>` blocks, inline/external `<script>` attributes, and non-JS scripts (`importmap`, `application/ld+json`), and removed 500-char CSS truncation in `vibe_cli.py inspire --extract`.
+  - Wired mandatory consumption of curated internal vaults (`modern_vibe_components.md`, `living_micro_interactions.md`, `physics_transitions_catalog.md`, `bold_compositions.md`) alongside `vibe_cli.py inspire --extract` in `vibe-trend-hunter` and `vibe-master-builder`.
+- **Visual Polish Overhaul & High-Craft Patterns (`skills/ui-kit/references/bold_compositions.md`, `vibe-art-director.md`)**:
+  - Replaced rigid anti-card cap with the `Anti-Generic-Box` rule, encouraging richly styled photographic showcase cards alongside editorial sections.
+  - Added Trendy Layered Hero, Tinted Glassmorphism (`.vibe-tinted-glass`), Multi-Layer Colored Shadows (`.vibe-luxe-card`), Universal Entrance/Scroll/Hover Motion (`[data-reveal]`), Aceternity-inspired patterns (Fanned 3-Card Arc, Photo+Floating UI Overlay, Dark Spotlight Bento in Light Theme, Tactile 3D-Bevel CTA), and Orior-inspired patterns (Scroll Callout Pins, Polarity-Inverting Navbar, Sticky Morphing Rail).
+  - Enforced structure-preserving RTL (RTL governs text reading flow, never layout timidity) and preservation of high-impact visual mechanics via GPU-composited properties.
+- **Media Integrity, 3-Tier Browser Hierarchy & Swarm Speed (`asset_director.py`, `generator.py`, `vibe-ui-agent/AGENT.md`, `packages/vibe-ui-suite/src/cli.ts`)**:
+  - Enforced URL/XSS media validation (`_validate_media_url`), photoless data-first dashboard defaults (`PHOTOLESS_DEFAULT_HERO_DOMAINS`), and `installAgents()` support in `npx vibe-ui-suite init` / `sync`.
+  - Standardized 3-tier browser acquisition hierarchy (Built-in Harness -> Isolated Profileless -> User-Authorized Main Browser) and streamlined swarm speed (`flash` for trend-hunter/tech-auditor, parallel image generation in Phase 2, and fast-exit on Pass 1).
+
+---
+
 ## [6.6.0] - 2026-12-15
 
 ### Visual Quality Phase 0/1, Safe-Bold Compositions & Dual-Mode Sovereign Swarm
