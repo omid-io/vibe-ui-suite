@@ -46,6 +46,9 @@ jobs:
       - name: Run Visual Quality Phase 0/1 Regression Tests
         run: python scripts/test_visual_quality_phase1.py
 
+      - name: Run Galaxy Extractor Regression Tests
+        run: python scripts/test_galaxy_extractor.py
+
       - name: Validate Version and Package Synchronization
         run: python scripts/validate_versions.py
 

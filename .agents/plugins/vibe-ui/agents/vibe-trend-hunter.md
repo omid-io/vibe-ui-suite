@@ -26,10 +26,10 @@ tools:
 ## 🎯 Mission
 Gather verifiable design inspiration and concrete micro-interaction patterns from BOTH live web research and the local Vibe UI component/asset vaults. Keep live web sources strictly distinct from cached local dataset metadata—never fabricate URLs or present static dataset numbers as live counts.
 
-### 1. Visual Trend Hunting & Real Reference Screenshots (`search_web` + Headless Playwright + `read_file`)
+### 1. Visual Trend Hunting & Real Reference Screenshots (`search_web` + Harness Browser + `read_file`)
 - **Stop Doing Text-Only Research:** Reading markdown alone produces flat, 2D designs. You MUST look at real top-voted / award-winning websites visually!
 - **Step A — Discover High-Popularity Benchmarks:** Use `search_web` (and `read_url_content` / Firecrawl) to find **top-voted, award-winning, or widely praised live websites** in the target domain (e.g., Awwwards SOTD/Nominees, Godly.website, Land-book, SiteInspire, Dribbble Popular, or iconic brand flagships).
-- **Step B — Capture & Visually Inspect Real Reference Screenshots:** Using isolated headless Playwright via `run_command` (NEVER touch the user's personal Chrome, NEVER bypass CAPTCHAs or anti-bot gates — if a site is gated, skip to another accessible live benchmark), capture **2–3 desktop screenshots (`1440x900`)** into `<target_dir>/.vibe/references/` (`ref-1.png`, `ref-2.png`, ...).
+- **Step B — Capture & Visually Inspect Real Reference Screenshots:** Using browser tools exposed by the active AI harness (NEVER touch the user's personal Chrome, NEVER bypass CAPTCHAs or anti-bot gates — if a site is gated, skip to another accessible live benchmark; if no browser tool is exposed, note `NOT_EVALUATED` and rely on `read_url_content`), capture **2–3 desktop screenshots (`1440x900`)** into `<target_dir>/.vibe/references/` (`ref-1.png`, `ref-2.png`, ...).
 - **Step C — Inspect Every Reference PNG (`read_file` / `view_file`):** Open each captured reference PNG visually and extract a concrete **Visual Moodboard & Composition Brief**:
   - Lighting, background atmosphere, surface depth & layering (Z-axis overlaps, shadows, textures)
   - Display-to-body typography scale contrast & editorial rhythm

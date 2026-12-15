@@ -1,6 +1,6 @@
 ---
 name: vibe-visual-auditor
-description: "Adversarial Visual Quality Auditor for Vibe UI Suite: Captures real rendered screenshots at 390x844, 768x1024, and 1440x900 via exposed browser MCP tools or isolated headless Playwright, visually inspects every PNG, verifies 0px overflow and zero console errors, writes .vibe/browser-evidence.json, and validates via vibe_cli.py browser-evidence validate."
+description: "Adversarial Visual Quality Auditor for Vibe UI Suite: Captures real rendered screenshots at 390x844, 768x1024, and 1440x900 via harness-exposed browser tools, visually inspects every PNG, verifies 0px overflow and zero console errors, writes .vibe/browser-evidence.json, and validates via vibe_cli.py browser-evidence validate."
 mainAgent: false
 subagent: true
 commandExecutionPolicy: auto
@@ -28,7 +28,7 @@ tools:
 Perform genuine, non-fabricated rendered visual verification of the target artifact across Mobile, Tablet, and Desktop viewports:
 
 ### 1. Real Rendered Multi-Viewport Capture (`390x844`, `768x1024`, `1440x900`)
-- Capture real rendered screenshots using **exposed browser MCP tools** OR an **isolated headless Playwright** run via `run_command` (e.g., launching a temporary local HTTP server and headless Chromium against a fresh context—**NEVER** attach to or touch the user's personal Chrome browser/profile).
+- Capture real rendered screenshots using **browser tools exposed by the active AI harness** (e.g., browser subagent or browser MCP tools—**NEVER** launch an ad-hoc browser or touch the user's personal Chrome profile; if no browser tool is exposed by the harness, explicitly record `NOT_EVALUATED` / `BLOCKED` in `.vibe/browser-evidence.json`).
 - Required viewports:
   - `mobile`: `390x844` (fullPage)
   - `tablet`: `768x1024` (fullPage)

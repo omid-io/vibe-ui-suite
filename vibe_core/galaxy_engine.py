@@ -289,13 +289,30 @@ class GalaxyEngine:
         with open(file_path, "r", encoding="utf-8", errors="ignore") as f:
             raw_content = f.read()
 
-        # Split CSS, JS, and HTML (collect all <style> and inline <script> blocks)
+        # Split CSS, JS, and HTML (collect all <style> and inline/external <script> blocks)
         css_matches = [m.strip() for m in STYLE_PATTERN.findall(raw_content) if m.strip()]
         css_content = "\n\n".join(css_matches)
-        script_pattern = re.compile(r"<script\b[^>]*>(.*?)</script>", re.DOTALL | re.IGNORECASE)
-        js_matches = [m.strip() for m in script_pattern.findall(raw_content) if m.strip()]
+        script_pattern = re.compile(r"<script\b([^>]*)>(.*?)</script>", re.DOTALL | re.IGNORECASE)
+        js_matches = []
+        external_scripts = []
+        preserved_non_js_scripts = []
+        for attrs, body in script_pattern.findall(raw_content):
+            src_m = re.search(r'\bsrc\s*=\s*["\']([^"\']+)["\']', attrs, re.IGNORECASE)
+            type_m = re.search(r'\btype\s*=\s*["\']([^"\']+)["\']', attrs, re.IGNORECASE)
+            script_type = (type_m.group(1).strip().lower() if type_m else "")
+            if script_type and script_type not in {"text/javascript", "application/javascript", "module"}:
+                preserved_non_js_scripts.append(f"<script{attrs}>{body}</script>")
+                continue
+            if src_m:
+                external_scripts.append({"src": src_m.group(1), "type": script_type or "classic"})
+            if body.strip():
+                js_matches.append(body.strip())
+
         js_content = "\n\n".join(js_matches)
-        html_content = script_pattern.sub("", STYLE_PATTERN.sub("", raw_content)).strip()
+        html_without_styles = STYLE_PATTERN.sub("", raw_content)
+        html_content = script_pattern.sub("", html_without_styles).strip()
+        if preserved_non_js_scripts:
+            html_content = (html_content + "\n" + "\n".join(preserved_non_js_scripts)).strip()
 
         return {
             "name": item["name"],
@@ -307,6 +324,7 @@ class GalaxyEngine:
             "html": html_content,
             "css": css_content,
             "js": js_content,
+            "external_scripts": external_scripts,
             "raw": raw_content
         }
 

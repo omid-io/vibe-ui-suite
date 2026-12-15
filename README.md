@@ -99,11 +99,12 @@ flowchart TD
     P6 -- "PASS" --> Delivery(["✨ Verified Production Artifact + Dual-Viewport Screenshots"])
 ```
 
-### ⚡ One-Liner Swarm Quickstart
-Run the complete swarm from your terminal, Cursor, Claude Code, or Antigravity:
+### ⚡ Dual-Mode Quickstart: Local Prototype Engine vs. Full LLM Agent Swarm
+- **Full Custom Designs & Production Apps:** Invoke **`@vibe-ui-agent`** inside Antigravity, Cursor, or Claude Code to run the **6-Agent LLM Sovereign Swarm** (`vibe-concept-architect` -> `vibe-trend-hunter` -> `vibe-art-director` -> `vibe-master-builder` -> `vibe-tech-auditor` & `vibe-visual-auditor`).
+- **Quick Static Prototypes & CI Smoke Tests (Deterministic Local Prototype Engine):**
 
 ```bash
-# Direct execution via npx (Zero Setup)
+# Direct execution via npx (Local Prototype Engine — deterministic Python generator, no LLM subagents)
 npx vibe-ui-suite swarm "Modern Dark Luxury Real Estate Showcase"
 
 # Or via Python CLI
