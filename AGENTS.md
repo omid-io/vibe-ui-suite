@@ -54,3 +54,9 @@ Whenever publishing or releasing this suite:
 - Agents and swarm orchestrators must **NEVER mention, quote, or announce version numbers** in greetings, chat introductions, status banners, or conversational responses unless the user explicitly asks for the version.
 - Version numbers belong exclusively in canonical machine manifests (`version.manifest.json`, `package.json`), CLI `--version` output, and release changelogs.
 - Agent specification files, frontmatter descriptions, prompt headers, and README documentation must never hardcode version numbers (`README.md`, `README.fa.md`, and package READMEs remain strictly evergreen).
+
+---
+
+## 6. Continuous GitHub Sync Mandate (Push Without Unrequested Release)
+- Always commit and push verified code/documentation changes to `origin main` at the conclusion of every task so GitHub stays up to date.
+- Do **NOT** bump versions, create release tags, or trigger multi-registry publishing (NPM / Open-VSX / Visual Studio Marketplace) unless the user explicitly asks to publish/release.
