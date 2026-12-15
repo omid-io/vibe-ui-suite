@@ -10,6 +10,7 @@ ROOT_DIR = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT_DIR))
 
 from vibe_core.asset_director import AssetDirector
+from vibe_core.generator import InterfaceGenerator
 
 
 def check(condition: bool, message: str) -> None:
@@ -78,6 +79,23 @@ def main() -> int:
     check("&quot; onerror=&quot;alert(1)" in markup, "Alt attribute was not escaped")
     check('data-asset-id="hero&quot; onload=&quot;alert(1)"' in markup, "Asset ID attribute was not escaped")
     check(f'alt="{hostile_alt}"' not in markup, "Raw hostile alt attribute remains")
+
+    # The full HTML generator must escape both image attributes and visible hero captions.
+    html_output = InterfaceGenerator().generate_html({
+        "genome": {"domain": "beauty_salon_studio", "style": "clean_stripe", "layout": {}},
+        "intent": {
+            "product_domain": "beauty_salon_studio",
+            "language": "en",
+            "blueprint": {"mock_data": {"en": {"headline": "Studio", "subheadline": "A considered studio."}}},
+        },
+        "media_manifest": {"hero": {
+            "asset_id": "html-hero",
+            "url": "https://cdn.example.test/hero.jpg",
+            "alt": hostile_alt,
+        }},
+    })
+    check(f'alt="{hostile_alt}"' not in html_output, "HTML generator emitted an unescaped image alt attribute")
+    check(f'<bdi>{hostile_alt}</bdi>' not in html_output, "HTML generator emitted an unescaped hero caption")
 
     print("[PASS] Data-first domains do not receive default stock-photo heroes.")
     print("[PASS] Explicit project-owned assets retain provenance metadata.")

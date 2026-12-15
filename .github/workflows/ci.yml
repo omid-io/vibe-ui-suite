@@ -120,8 +120,8 @@ jobs:
           ./node_modules/.bin/vibe-ui-suite sync
           ! grep -q 'stale-local-copy' .claude/agents/vibe-ui-agent.md
           ! grep -q 'stale-plugin-copy' .agents/plugins/vibe-ui/agents/vibe-ui-agent.md
-          cmp agents/vibe-ui-agent.md .claude/agents/vibe-ui-agent.md
-          cmp agents/vibe-ui-agent.md .agents/plugins/vibe-ui/agents/vibe-ui-agent.md
+          cmp node_modules/vibe-ui-suite/agents/vibe-ui-agent.md .claude/agents/vibe-ui-agent.md
+          cmp node_modules/vibe-ui-suite/agents/vibe-ui-agent.md .agents/plugins/vibe-ui/agents/vibe-ui-agent.md
           ./node_modules/.bin/vibe-ui-suite swarm "Minimalist Tech Blog" --output swarm_output.html --json > swarm-result.json
           test -s ./swarm_output.html
           BEFORE_SHA="$(sha256sum swarm_output.html | cut -d ' ' -f 1)"

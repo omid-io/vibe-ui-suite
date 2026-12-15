@@ -11,6 +11,11 @@ from html import escape as html_escape
 from urllib.parse import urlsplit
 
 class AssetDirector:
+    """
+    Directs visual asset composition, responsive aspect ratios, and curated editorial photography.
+    Ensures media containers adhere to luxury editorial standards: WCAG AAA contrast overlays,
+    proper object-fit, responsive aspect ratios, and domain-appropriate photography for all 24 canonical domains.
+    """
     # Data-first products should not receive stock photography as a decorative default.
     PHOTOLESS_DEFAULT_HERO_DOMAINS = {
         "fintech_banking", "crypto_trading_web3", "devops_cloud_terminal",
@@ -18,11 +23,6 @@ class AssetDirector:
         "cybersecurity_identity_auth",
     }
 
-    """
-    Directs visual asset composition, responsive aspect ratios, and curated editorial photography.
-    Ensures media containers adhere to luxury editorial standards: WCAG AAA contrast overlays,
-    proper object-fit, responsive aspect ratios, and domain-appropriate photography for all 24 canonical domains.
-    """
 
     # Domain media specifications with curated high-resolution Unsplash photography
     DOMAIN_MEDIA_SPECS: Dict[str, Dict[str, Any]] = {
