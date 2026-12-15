@@ -203,3 +203,12 @@ Every section, heading, media frame, and interactive card MUST participate in en
   }
 }
 ```
+
+---
+
+## 10. Aceternity-Inspired High-Craft Patterns
+
+1. **Fanned 3-Card Arc (`data-composition="fanned-arc"`):** Center focal card upright and crisp (`z-index: 2`), with left/right flanking cards rotated subtly (`rotate(-3deg)` / `rotate(3deg)` on desktop, collapsing cleanly to a single column on mobile) and subtle outer edge fade.
+2. **Photo-Backdrop + Floating UI Overlay Card:** Use an atmospheric photo or soft mesh gradient as the card backdrop (`overflow: hidden; border-radius: 1.5rem`) and float a crisp tinted-glass mini-widget (live booking status, rating chip, or interactive preview) over the lower corner instead of a bare image + caption.
+3. **Featured Dark Spotlight Bento Card (inside Light Theme):** Within a Light-First Bento grid, elevate ONE focal card (e.g., VIP concierge highlight or flagship testimonial) with a deep obsidian/emerald radial spotlight (`#0b0f19` -> `#0f172a` + subtle top specular `inset 0 1px 0 rgba(255,255,255,0.12)`) surrounded by crisp light-surface cards.
+4. **Tactile 3D-Bevel Primary CTA:** Pair a saturated gradient fill with `box-shadow: inset 0 1px 0 rgba(255,255,255,0.25), inset 0 -3px 6px -3px rgba(0,0,0,0.22), 0 10px 28px -8px color-mix(in oklch, var(--brand-primary) 45%, transparent)` and `active:scale-[0.98]`.

@@ -38,9 +38,13 @@ Gather verifiable design inspiration and concrete micro-interaction patterns fro
   - Display-to-body typography scale contrast & editorial rhythm
   - Signature interactive details & hero framing.
 
-### 2. Mandatory Local Uiverse Galaxy Code Extraction (`vibe_cli.py inspire --extract`)
+### 2. Mandatory Local Vault & Uiverse Galaxy Extraction (`vibe_cli.py inspire --extract` + Curated References)
+- **Internal Curated Vaults (ALWAYS Consult & Select):** Read and select **2–3 concrete recipes** from the user's curated internal libraries:
+  - `skills/ui-kit/references/modern_vibe_components.md` (Aceternity & Magic UI ambient/hero/card patterns)
+  - `skills/ui-kit/references/living_micro_interactions.md` (shimmer buttons, holographic cards, tactile switches, glow inputs)
+  - `skills/ui-kit/references/physics_transitions_catalog.md` & `skills/ui-kit/references/bold_compositions.md` (spring curves, fanned arcs, photo+overlay cards, dark spotlight bento).
 - Run `python vibe_cli.py inspire "<query>" --json` (or `--limit 5`) via `run_command` to search the 3,800+ local Uiverse Galaxy micro-interactions across distinct roles (hero CTA button, kinetic tab/toggle, interactive showcase card, loader/divider).
-- **NEVER return filenames alone:** You MUST run `python vibe_cli.py inspire --extract "<relative_path>" --json` on **2–4 top-matched creative components** and include their **full, untruncated HTML/CSS/JS code snippets** in `galaxy_inspire_code` so `vibe-master-builder` adapts real studio-grade micro-interactions rather than writing plain ad-hoc CSS.
+- **NEVER return filenames alone:** You MUST run `python vibe_cli.py inspire --extract "<relative_path>" --json` on **2–4 top-matched creative components** and include their **full, untruncated HTML/CSS/JS code snippets** in `galaxy_inspire_code` alongside `internal_vault_recipes` so `vibe-master-builder` adapts real studio-grade micro-interactions rather than writing plain ad-hoc CSS.
 - Treat local dataset likes/stars as static corpus metadata, never live GitHub/Uiverse counts.
 
 ### 3. Media Acquisition Hierarchy (AI Image Gen -> Pinterest / Google Images, NO Random Unsplash)
