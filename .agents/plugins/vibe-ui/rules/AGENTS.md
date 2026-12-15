@@ -58,5 +58,5 @@ Whenever publishing or releasing this suite:
 ---
 
 ## 6. Continuous GitHub Sync Mandate (Push Without Unrequested Release)
-- Always commit and push verified code/documentation changes to `origin main` at the conclusion of every task so GitHub stays up to date.
+- Within the `vibe-ui-suite` repository, always commit and push verified code/documentation changes to `origin main` at the conclusion of every task so GitHub stays up to date (for external client projects, ask before pushing).
 - Do **NOT** bump versions, create release tags, or trigger multi-registry publishing (NPM / Open-VSX / Visual Studio Marketplace) unless the user explicitly asks to publish/release.
