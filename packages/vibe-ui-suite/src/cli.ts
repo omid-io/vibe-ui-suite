@@ -320,6 +320,18 @@ async function handleSync(options: CliOptions) {
     }
   }
 
+  // Refresh already-installed agent definitions; do not create agent folders in projects that have not installed them.
+  const hasInstalledAgents =
+    fs.existsSync(path.join(cwd, '.claude', 'agents')) ||
+    fs.existsSync(path.join(cwd, '.agents', 'plugins', 'vibe-ui', 'agents'));
+  if (hasInstalledAgents) {
+    console.log('\\n\\x1b[36mSynchronizing installed Vibe UI agent definitions:\\x1b[0m');
+    const agentRes = installAgents(cwd, { ...options, force: true });
+    if (agentRes.installed.length > 0) {
+      console.log(`  \\x1b[32m✔\\x1b[0m Updated ${agentRes.installed.length} agent definition(s).`);
+    }
+  }
+
   if (updatedCount === 0) {
     console.log('  \x1b[33mNo existing AI rule files found in current directory.\x1b[0m');
     console.log('  Run \x1b[32mnpx vibe-ui-suite init\x1b[0m to initialize contracts from scratch.');

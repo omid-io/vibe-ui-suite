@@ -46,6 +46,9 @@ jobs:
       - name: Run Visual Quality Phase 0/1 Regression Tests
         run: python scripts/test_visual_quality_phase1.py
 
+      - name: Run Media Asset Safety & Domain Policy Tests
+        run: python scripts/test_media_asset_safety.py
+
       - name: Run Galaxy Extractor Regression Tests
         run: python scripts/test_galaxy_extractor.py
 
@@ -107,6 +110,18 @@ jobs:
           npm install "$TARBALL"
           ./node_modules/.bin/vibe-ui-suite --help
           ./node_modules/.bin/vibe-ui-suite list
+          ./node_modules/.bin/vibe-ui-suite init --yes --editor 4
+          test -s AGENTS.md
+          test -s .claude/agents/vibe-ui-agent.md
+          test -s .agents/plugins/vibe-ui/agents/vibe-ui-agent.md
+          # Prove sync repairs drift in installed agent definitions rather than leaving stale copies.
+          printf '\n<!-- stale-local-copy -->\n' >> .claude/agents/vibe-ui-agent.md
+          printf '\n<!-- stale-plugin-copy -->\n' >> .agents/plugins/vibe-ui/agents/vibe-ui-agent.md
+          ./node_modules/.bin/vibe-ui-suite sync
+          ! grep -q 'stale-local-copy' .claude/agents/vibe-ui-agent.md
+          ! grep -q 'stale-plugin-copy' .agents/plugins/vibe-ui/agents/vibe-ui-agent.md
+          cmp agents/vibe-ui-agent.md .claude/agents/vibe-ui-agent.md
+          cmp agents/vibe-ui-agent.md .agents/plugins/vibe-ui/agents/vibe-ui-agent.md
           ./node_modules/.bin/vibe-ui-suite swarm "Minimalist Tech Blog" --output swarm_output.html --json > swarm-result.json
           test -s ./swarm_output.html
           BEFORE_SHA="$(sha256sum swarm_output.html | cut -d ' ' -f 1)"

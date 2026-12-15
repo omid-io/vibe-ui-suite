@@ -7,8 +7,17 @@ providing rich, domain-calibrated visual inspiration via high-fidelity Unsplash 
 """
 
 from typing import Dict, Any, Optional
+from html import escape as html_escape
+from urllib.parse import urlsplit
 
 class AssetDirector:
+    # Data-first products should not receive stock photography as a decorative default.
+    PHOTOLESS_DEFAULT_HERO_DOMAINS = {
+        "fintech_banking", "crypto_trading_web3", "devops_cloud_terminal",
+        "saas_b2b_enterprise", "ai_developer_platform", "logistics_supply_chain",
+        "cybersecurity_identity_auth",
+    }
+
     """
     Directs visual asset composition, responsive aspect ratios, and curated editorial photography.
     Ensures media containers adhere to luxury editorial standards: WCAG AAA contrast overlays,
@@ -222,6 +231,36 @@ class AssetDirector:
         return spec
 
     @staticmethod
+    def _validate_media_url(value: Any) -> tuple[Optional[str], Optional[str]]:
+        """Allow secure remote images or project-local assets; reject executable/ambiguous URLs."""
+        raw = str(value or "").strip()
+        if not raw:
+            return None, "missing_url"
+        if any(ord(char) < 32 for char in raw) or any(char.isspace() for char in raw):
+            return None, "whitespace_or_control_character"
+        if any(char in raw for char in ('"', "'", "<", ">", "\\")):
+            return None, "unsafe_attribute_character"
+        try:
+            parsed = urlsplit(raw)
+        except ValueError:
+            return None, "malformed_url"
+        if parsed.scheme:
+            if parsed.scheme.lower() != "https" or not parsed.hostname:
+                return None, "only_https_remote_assets_are_allowed"
+            if parsed.username or parsed.password:
+                return None, "embedded_credentials_not_allowed"
+            return raw, None
+        if raw.startswith("//"):
+            return None, "protocol_relative_url_not_allowed"
+        path = parsed.path
+        allowed_local = path.startswith("/assets/") or path.startswith("assets/") or path.startswith("./assets/")
+        if not allowed_local:
+            return None, "local_url_must_reference_assets_directory"
+        if any(part == ".." for part in path.split("/")):
+            return None, "path_traversal_not_allowed"
+        return raw, None
+
+    @staticmethod
     def _media_identity(asset: Dict[str, Any]) -> tuple[str, str]:
         asset_id = str(asset.get("asset_id") or asset.get("photo_id") or "").strip().lower()
         url = str(asset.get("url") or asset.get("src") or "").strip()
@@ -245,6 +284,7 @@ class AssetDirector:
         }
         seen_ids, seen_urls = set(), set()
         rejected_duplicates = []
+        rejected_invalid_assets = []
         unique_count = 0
 
         def accept(role: str, value: Any) -> Optional[Dict[str, Any]]:
@@ -254,11 +294,15 @@ class AssetDirector:
             candidate = {"url": value} if isinstance(value, str) else dict(value) if isinstance(value, dict) else None
             if not candidate:
                 return None
-            url = str(candidate.get("url") or candidate.get("src") or "").strip()
+            raw_url = candidate.get("url") or candidate.get("src") or ""
+            url, url_error = self._validate_media_url(raw_url)
             asset_id = str(candidate.get("asset_id") or candidate.get("photo_id") or "").strip()
-            if not url and not asset_id:
+            if url_error:
+                rejected_invalid_assets.append({
+                    "role": role, "asset_id": asset_id or None, "reason": url_error
+                })
                 return None
-            identity_id, identity_url = self._media_identity(candidate)
+            identity_id, identity_url = self._media_identity({"asset_id": asset_id, "url": url})
             if (identity_id and identity_id in seen_ids) or (identity_url and identity_url in seen_urls):
                 rejected_duplicates.append({"role": role, "asset_id": asset_id or None, "url": url or None})
                 return None
@@ -267,19 +311,30 @@ class AssetDirector:
             if identity_url:
                 seen_urls.add(identity_url)
             unique_count += 1
+            provenance = {
+                key: str(candidate.get(key) or "").strip()
+                for key in ("source", "source_url", "license", "creator", "attribution")
+                if str(candidate.get(key) or "").strip()
+            }
             return {
                 "asset_id": asset_id or None,
-                "url": url or None,
+                "url": url,
                 "alt": str(candidate.get("alt") or ""),
                 "role": role,
+                "provenance": provenance,
+                "provenance_status": "declared" if provenance else "unspecified",
             }
 
         hero_input = slots_input.get("hero")
-        if hero_input is None:
+        canonical_domain = spec.get("canonical_id", domain_id)
+        allow_default_photo = canonical_domain not in self.PHOTOLESS_DEFAULT_HERO_DOMAINS
+        if hero_input is None and allow_default_photo:
             hero_input = {
                 "asset_id": spec.get("photo_id"),
                 "url": spec.get("unsplash_url"),
                 "alt": spec.get("alt") or spec.get("caption", ""),
+                "source": "domain_default_catalog",
+                "source_url": spec.get("unsplash_url"),
             } if spec.get("unsplash_url") else None
         slots["hero"] = accept("hero", hero_input)
 
@@ -304,6 +359,8 @@ class AssetDirector:
             "domain": domain_id,
             "slots": slots,
             "rejected_duplicates": rejected_duplicates,
+            "rejected_invalid_assets": rejected_invalid_assets,
+            "default_hero_policy": "disabled" if not allow_default_photo else "domain_photography",
             "unique_asset_count": unique_count,
         }
 
@@ -333,6 +390,10 @@ class AssetDirector:
         image_url = asset.get("url") if isinstance(asset, dict) else None
         image_alt = (asset.get("alt") or caption) if isinstance(asset, dict) else caption
         asset_id = (asset.get("asset_id") or "") if isinstance(asset, dict) else ""
+        safe_image_url = html_escape(str(image_url), quote=True) if image_url else ""
+        safe_image_alt = html_escape(str(image_alt), quote=True)
+        safe_asset_id = html_escape(str(asset_id), quote=True)
+        safe_caption = html_escape(str(caption))
         curated_url = str(spec.get("unsplash_url") or "").split("?", 1)[0].rstrip("/")
         selected_url = str(image_url or "").split("?", 1)[0].rstrip("/")
         is_curated_asset = bool(selected_url and curated_url and selected_url == curated_url)
@@ -356,7 +417,7 @@ class AssetDirector:
             picture_source = f'<source srcSet="{hero_webp}" type="image/webp" />' if hero_webp else ""
             image_markup = (
                 f'<picture className="absolute inset-0 w-full h-full">{picture_source}'
-                f'<img src="{image_url}" data-asset-id="{asset_id}" alt="{image_alt}" '
+                f'<img src="{safe_image_url}" data-asset-id="{safe_asset_id}" alt="{safe_image_alt}" '
                 f'loading="{loading}"{fetch_priority} decoding="async" '
                 f'className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105 opacity-80" />'
                 f'</picture>'
@@ -380,6 +441,6 @@ class AssetDirector:
             </span>
           </div>
           <div className="z-10 -mx-4 -mb-4 p-4 text-white">
-            <p className="text-xs font-semibold text-white/95 leading-snug drop-shadow-sm"><bdi>{caption}</bdi></p>
+            <p className="text-xs font-semibold text-white/95 leading-snug drop-shadow-sm"><bdi>{safe_caption}</bdi></p>
           </div>
         </div>'''

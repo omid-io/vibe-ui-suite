@@ -111,7 +111,10 @@ def main() -> int:
         "Duplicate media identity should not occupy a second portfolio slot.",
     )
 
-    hero_jsx = director.generate_media_container_jsx("fintech_banking")
+    hero_jsx = director.generate_media_container_jsx(
+        "beauty_clinical_wellness",
+        media_plan={"slots": {"hero": {"url": "https://cdn.example.test/hero.jpg", "alt": "Hero"}}},
+    )
     _check('loading="eager"' in hero_jsx, "Hero image should load eagerly.")
     _check('fetchPriority="high"' in hero_jsx, "Hero image should receive high fetch priority.")
     _check('loading="lazy"' not in hero_jsx, "Hero media must not be lazy-loaded.")
