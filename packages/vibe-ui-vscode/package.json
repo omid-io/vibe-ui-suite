@@ -27,7 +27,12 @@
     "onView:vibe-ui.chemistryExplorer",
     "onCommand:vibe-ui.auditContrast",
     "onCommand:vibe-ui.insertAdapter",
-    "onCommand:vibe-ui.openShowcase"
+    "onCommand:vibe-ui.openShowcase",
+    "onCommand:vibe-ui.provisionWorkspace",
+    "onCommand:vibe-ui.inspectActiveFile",
+    "onLanguage:html",
+    "onLanguage:typescriptreact",
+    "onLanguage:javascriptreact"
   ],
   "contributes": {
     "viewsContainers": {
@@ -63,12 +68,27 @@
         "command": "vibe-ui.openShowcase",
         "title": "Open Live Component Showcase",
         "category": "Vibe UI"
+      },
+      {
+        "command": "vibe-ui.provisionWorkspace",
+        "title": "Provision Full Swarm (Agents, Skills & Rules)",
+        "category": "Vibe UI"
+      },
+      {
+        "command": "vibe-ui.inspectActiveFile",
+        "title": "Run Full CLI Inspect on Active File",
+        "category": "Vibe UI"
       }
     ],
     "menus": {
       "editor/context": [
         {
           "command": "vibe-ui.auditContrast",
+          "when": "resourceExtname =~ /\\.(tsx|jsx|html|vue|svelte)$/",
+          "group": "vibe-ui"
+        },
+        {
+          "command": "vibe-ui.inspectActiveFile",
           "when": "resourceExtname =~ /\\.(tsx|jsx|html|vue|svelte)$/",
           "group": "vibe-ui"
         }

@@ -52,4 +52,29 @@ if (diagnostics.length > 0) {
 }
 program.emit();
 
-console.log('✅ vibe-ui-vscode build complete: dist/extension.js generated!');
+// Bundle lightweight agents & skills markdown into ./bundled for offline IDE provisioning
+function copyMarkdownTree(srcDir, destDir) {
+  if (!fs.existsSync(srcDir)) return 0;
+  fs.mkdirSync(destDir, { recursive: true });
+  let count = 0;
+  for (const entry of fs.readdirSync(srcDir, { withFileTypes: true })) {
+    const srcPath = path.join(srcDir, entry.name);
+    const destPath = path.join(destDir, entry.name);
+    if (entry.isDirectory()) {
+      count += copyMarkdownTree(srcPath, destPath);
+    } else if (entry.name.endsWith('.md')) {
+      fs.copyFileSync(srcPath, destPath);
+      count++;
+    }
+  }
+  return count;
+}
+
+const bundledDir = path.join(__dirname, 'bundled');
+if (fs.existsSync(bundledDir)) {
+  fs.rmSync(bundledDir, { recursive: true, force: true });
+}
+const agentsCopied = copyMarkdownTree(path.resolve(__dirname, '../../agents'), path.join(bundledDir, 'agents'));
+const skillsCopied = copyMarkdownTree(path.resolve(__dirname, '../../skills'), path.join(bundledDir, 'skills'));
+
+console.log(`✅ vibe-ui-vscode build complete: dist/extension.js + ${agentsCopied} agent specs + ${skillsCopied} skill docs bundled!`);
